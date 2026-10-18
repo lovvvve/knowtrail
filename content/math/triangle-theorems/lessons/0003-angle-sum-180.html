@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第3课 · 三个角拼成一条直线：三角形的内角和｜知径</title>
+<meta name="description" content="跟松鼠果果把三角形的三个角撕下来拼一拼，发现它们正好拼成一个平角：三角形的内角和是 180°。学会已知两个角求第三个角，并说清一个三角形为什么不能有两个直角。提供离线练习与独立打印版。">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/angle-lab.css">
+<style>
+  #t3-stage .t3-piece { transform-box: view-box; transform-origin: 0 0; transition: transform 1.3s cubic-bezier(.4, 0, .2, 1); }
+  #t3-stage .t3-piece path { stroke-width: 4; }
+  #t3-stage .t3-piece .arc { stroke-width: 5; }
+  #t3-stage .t3-piece-a { transform: translate(440px, 560px) rotate(0deg) translate(-440px, -560px); }
+  #t3-stage .t3-piece-b { transform: translate(800px, 560px) rotate(0deg) translate(-800px, -560px); }
+  #t3-stage .t3-piece-c { transform: translate(560px, 250px) rotate(0deg) translate(-560px, -250px); }
+  #t3-stage.past-tear .t3-piece-a { transform: translate(405px, 592px) rotate(0deg) translate(-440px, -560px); }
+  #t3-stage.past-tear .t3-piece-b { transform: translate(835px, 592px) rotate(0deg) translate(-800px, -560px); }
+  #t3-stage.past-tear .t3-piece-c { transform: translate(560px, 212px) rotate(0deg) translate(-560px, -250px); }
+  #t3-stage.past-join .t3-piece-a { transform: translate(1080px, 600px) rotate(-111.16deg) translate(-440px, -560px); }
+  #t3-stage.past-join .t3-piece-b { transform: translate(1080px, 600px) rotate(127.75deg) translate(-800px, -560px); transition-delay: .3s; }
+  #t3-stage.past-join .t3-piece-c { transform: translate(1080px, 600px) rotate(-163.41deg) translate(-560px, -250px); transition-delay: .6s; }
+  #t3-stage .vtri { fill: #f6e3c8; stroke: #172033; stroke-width: 6; stroke-linejoin: round; }
+  #t3-stage .vtri.alt { fill: #d9e9f7; }
+  #t3-stage .vtri.third { fill: #dcefdc; }
+  #t3-stage .vline { stroke: #172033; stroke-width: 8; stroke-linecap: round; fill: none; }
+  #t3-stage .vnum { font-size: 34px; font-weight: 900; fill: #172033; }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+<script src="../assets/triangle-lab.js" defer></script>
+<script src="../assets/angle-lab.js" defer></script>
+<script src="../../multi-digit-multiplication/assets/cartoon-video.js" defer></script>
+</head>
+<body data-lesson-id="triangle-0003" data-lesson-version="1"><a class="skip-link" href="#lesson-main">跳到课程内容</a>
+<div class="lesson-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="0001-triangle-stability.html">01 拉不动的三角形</a><a href="0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="0003-angle-sum-180.html" aria-current="page">03 三个角拼成一条直线</a><a href="0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="0005-triangle-area.html">05 两个三角形拼一拼</a><a href="0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<header class="lesson-header">
+<p class="eyebrow">知径 · 三角形的定理 · 第 3 / 7 课</p>
+<h1>三个角拼成一条直线<br>三角形的内角和</h1>
+<p class="lede">把一张三角形纸片的三个角撕下来，拼在一起，会拼成什么？今天你会发现：不管三角形长什么样，三个角加起来总是一样多。</p>
+<div class="lesson-meta"><span class="pill">12–15 分钟</span><span class="pill">核心</span><span class="pill">含 2 分钟动画视频</span>
+</div>
+</header>
+<noscript>
+<p class="callout">互动功能和动画视频需要开启 JavaScript。可以阅读下面的“视频文字稿”，或使用<a href="../printable/0003-angle-sum-180.html">独立打印课程</a>完成同样的学习。</p>
+</noscript>
+<div class="progress-wrap screen-only">
+<div class="progress-label"><span data-progress-label>0/8 项互动任务已完成</span><span>活动进度不等于掌握</span>
+</div><progress data-progress max="100" value="0" aria-label="互动任务进度">0%</progress>
+</div>
+<main id="lesson-main">
+<section class="lesson-section"><span class="section-kicker">今天的目标</span>
+<h2>三个角加起来是多少</h2>
+<p class="goal-box">你能用撕角拼角说明：三角形的三个角拼在一起，正好是一个平角，所以三角形的内角和是 180°；知道两个角，能算出第三个角；还能说清一个三角形为什么不能有两个直角。</p>
+<p>本课不用量角器，度数直接写在图上，你只要会加减。三角形里面的三个角，叫它的<strong>内角</strong>。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">01 · 诊断</span>
+<h2>先热热身</h2>
+<p>这三题是今天要用到的旧本领。</p>
+<form data-mastery-stage data-milestone-id="diagnostic" data-checkpoint data-checkpoint-id="diagnostic" data-hint="第 1 题：比直角小的角是哪一种？第 2 题看三角形里最大的那个角；第 3 题先算 180 − 60，再减 50。" data-success="三题都对！角的名字和三位数减法你都会，今天就用它们研究三角形的三个角。">
+<div class="exercise"><label for="diagnostic-1">1. 比直角小的角叫</label> <select class="blank" id="diagnostic-1" name="diagnostic-1" required data-correct="锐角"><option value="">选一选</option><option>锐角</option><option>直角</option><option>钝角</option></select></div>
+<div class="exercise"><label for="diagnostic-2">2. 有一个角是钝角的三角形叫</label> <select class="blank" id="diagnostic-2" name="diagnostic-2" required data-correct="钝角三角形"><option value="">选一选</option><option>锐角三角形</option><option>直角三角形</option><option>钝角三角形</option></select></div>
+<div class="exercise"><label for="diagnostic-3">3. 180 − 60 − 50 = <input class="blank" id="diagnostic-3" name="diagnostic-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="热身题第3空" data-correct="70"></label></div>
+<button class="primary-button" type="submit">检查热身题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>最小补救：直角、平角和“度”</summary>
+<p>角的大小用“度”来表示，写作 °。三角板上那个方方正正的角是<strong>直角</strong>，是 90°。两个直角并排拼在一起，外面两条边连成了一条直线，这个角叫<strong>平角</strong>，是 90° + 90° = 180°。比直角小的是锐角；比直角大、比平角小的是钝角。</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 260 118" role="img" aria-label="一条直线中间立起一条竖线，左右各是一个直角，各 90 度；两个直角合起来是一个平角，180 度。">
+<line x1="20" y1="90" x2="240" y2="90" stroke="#172033" stroke-width="4" stroke-linecap="round"/>
+<line x1="130" y1="90" x2="130" y2="15" stroke="#172033" stroke-width="4" stroke-linecap="round"/>
+<path class="right-mark" d="M130,74 H114 V90"/>
+<path class="right-mark" d="M130,74 H146 V90"/>
+<text x="84" y="62" text-anchor="middle" font-size="16">直角 90°</text>
+<text x="176" y="62" text-anchor="middle" font-size="16">直角 90°</text>
+<text x="130" y="112" text-anchor="middle" font-size="16">合起来：平角 180°</text>
+</svg>
+</figure>
+<p>三角形按角分：三个角都是锐角的叫锐角三角形；有一个直角的叫直角三角形；有一个钝角的叫钝角三角形。减法不顺：180 − 60 − 50，先算 180 − 60 = 120，再算 120 − 50 = 70。</p>
+</details>
+</section>
+
+<section class="lesson-section" id="video"><span class="section-kicker">02 · 动画视频</span>
+<h2>看果果撕纸角（约 2 分钟）</h2>
+<p>边看边想：三个角拼在一起，会比一条直线多、少，还是正好？视频中途会停下来问你一个问题。</p>
+<figure class="cartoon-video" data-cartoon-video aria-labelledby="video-title">
+<figcaption id="video-title" class="sr-only">动画视频：果果撕纸角——三角形的内角和</figcaption>
+<div class="video-frame" data-video-frame tabindex="0" role="group" aria-label="动画画面。按空格键播放或暂停，按左右方向键切换上一幕、下一幕。">
+<svg id="t3-stage" class="video-stage vstage" data-video-stage viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="t3-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7fb"/><stop offset="1" stop-color="#fffaf2"/></linearGradient>
+<marker id="t3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c0392b"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#t3-wall)"/>
+<rect x="0" y="640" width="1280" height="80" fill="#d9b48a"/>
+<path d="M0,640 H1280" stroke="#a87b4f" stroke-width="6"/>
+<g transform="translate(205 690)"><g data-character="squirrel"></g></g>
+
+<g class="vl pop" data-from="intro" data-until="intro">
+<rect x="440" y="170" width="790" height="270" rx="36" fill="#fffaf0" stroke="#5b3a8c" stroke-width="6"/>
+<text x="835" y="290" text-anchor="middle" font-size="80" font-weight="900" fill="#422a68">三个角拼成一条直线</text>
+<text x="835" y="385" text-anchor="middle" font-size="48" font-weight="800" fill="#9a4a12">三角形的内角和 · 第 3 课</text>
+</g>
+
+<g class="vl" data-from="review" data-until="review">
+<line class="vline" x1="520" y1="520" x2="1140" y2="520"/>
+<line class="vline" x1="830" y1="520" x2="830" y2="230"/>
+<path d="M830,476 H786 V520" fill="none" stroke="#1f5fa8" stroke-width="7"/>
+<path d="M830,476 H874 V520" fill="none" stroke="#c0392b" stroke-width="7"/>
+<text class="label" x="680" y="300" text-anchor="middle" font-size="50" fill="#1f5fa8">直角 90°</text>
+<text class="label" x="980" y="300" text-anchor="middle" font-size="50" fill="#c0392b">直角 90°</text>
+<g class="vl pop" data-from="review" data-until="review" data-delay="4.5">
+<path d="M670,520 A160,160 0 0 1 990,520" fill="none" stroke="#2f7d3f" stroke-width="7" stroke-dasharray="16 12"/>
+<text class="label" x="830" y="600" text-anchor="middle" font-size="54" fill="#2f7d3f">平角 = 90° + 90° = 180°</text>
+</g>
+</g>
+
+<g class="vl" data-from="paper" data-until="join">
+<polygon class="vtri" points="440,560 800,560 560,250"/>
+<g class="vl" data-from="tear" data-until="join">
+<path d="M440,560 L530,560 A90,90 0 0 0 472.5,476.1 Z" fill="#fffaf2" stroke="#8a93a6" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M800,560 L744.9,488.9 A90,90 0 0 0 710,560 Z" fill="#fffaf2" stroke="#8a93a6" stroke-width="4" stroke-dasharray="10 8"/>
+<path d="M560,250 L527.5,333.9 A90,90 0 0 0 615.1,321.2 Z" fill="#fffaf2" stroke="#8a93a6" stroke-width="4" stroke-dasharray="10 8"/>
+</g>
+<g class="t3-piece t3-piece-a">
+<path class="wedge-1" d="M440,560 L530,560 A90,90 0 0 0 472.5,476.1 Z"/>
+<path class="arc angle-1" d="M480,560 A40,40 0 0 0 454.4,522.7"/>
+</g>
+<g class="t3-piece t3-piece-b">
+<path class="wedge-2" d="M800,560 L744.9,488.9 A90,90 0 0 0 710,560 Z"/>
+<path class="arc angle-2" d="M775.5,528.4 A40,40 0 0 0 760,560"/>
+<path class="arc angle-2" d="M769.4,520.5 A50,50 0 0 0 750,560"/>
+</g>
+<g class="t3-piece t3-piece-c">
+<path class="wedge-3" d="M560,250 L527.5,333.9 A90,90 0 0 0 615.1,321.2 Z"/>
+<path class="arc angle-3" d="M545.6,287.3 A40,40 0 0 0 584.5,281.6"/>
+<path class="arc angle-3" d="M541.9,296.6 A50,50 0 0 0 590.6,289.5"/>
+<path class="arc angle-3" d="M538.3,306 A60,60 0 0 0 596.7,297.4"/>
+</g>
+<text class="vl label" data-from="tear" data-until="tear" data-delay="2" x="835" y="130" text-anchor="middle" font-size="44" fill="#536078">不用剪刀，用手撕</text>
+</g>
+
+<line class="vl vline" data-from="tear" data-until="right" x1="950" y1="600" x2="1210" y2="600"/>
+<text class="vl pop label" data-from="join" data-until="join" data-delay="2.5" x="1080" y="470" text-anchor="middle" font-size="52" fill="#2f7d3f">平角 180°</text>
+
+<g class="vl" data-from="ask" data-until="obtuse">
+<polygon class="vtri alt" points="530,560 910,560 450,330"/>
+<path class="wedge-1" stroke-width="3" d="M530,560 L590,560 A60,60 0 0 0 510.3,503.3 Z"/>
+<path class="wedge-2" stroke-width="3" d="M910,560 L856.3,533.2 A60,60 0 0 0 850,560 Z"/>
+<path class="wedge-3" stroke-width="3" d="M450,330 L469.7,386.7 A60,60 0 0 0 503.7,356.8 Z"/>
+<text class="vnum" x="552" y="532" text-anchor="middle" dominant-baseline="middle">1</text>
+<text class="vnum" x="868" y="550" text-anchor="middle" dominant-baseline="middle">2</text>
+<text class="vnum" x="477" y="362" text-anchor="middle" dominant-baseline="middle">3</text>
+</g>
+<g class="vl" data-from="ask" data-until="ask">
+<text class="label" x="835" y="170" text-anchor="middle" font-size="54" fill="#172033">钝角三角形：三个角拼起来呢？</text>
+<text class="label" x="1080" y="520" text-anchor="middle" font-size="120" fill="#5b3a8c">?</text>
+</g>
+<g class="vl pop" data-from="obtuse" data-until="obtuse" data-delay="2">
+<path class="wedge-2" stroke-width="3" d="M1080,600 L1170,600 A90,90 0 0 0 1160.5,559.8 Z"/>
+<path class="wedge-3" stroke-width="3" d="M1080,600 L1160.5,559.8 A90,90 0 0 0 1109.6,515 Z"/>
+<path class="wedge-1" stroke-width="3" d="M1080,600 L1109.6,515 A90,90 0 0 0 990,600 Z"/>
+<text class="vnum" x="1146" y="585" text-anchor="middle" dominant-baseline="middle">2</text>
+<text class="vnum" x="1120" y="555" text-anchor="middle" dominant-baseline="middle">3</text>
+<text class="vnum" x="1048" y="555" text-anchor="middle" dominant-baseline="middle">1</text>
+<text class="label" x="1080" y="470" text-anchor="middle" font-size="48" fill="#2f7d3f">还是 180°</text>
+</g>
+<text class="vl label" data-from="obtuse" data-until="obtuse" x="835" y="170" text-anchor="middle" font-size="50" fill="#172033">大角大，另外两个角就小</text>
+
+<g class="vl" data-from="right" data-until="right">
+<polygon class="vtri third" points="480,560 860,560 480,290"/>
+<path class="wedge-1" stroke-width="3" d="M480,560 L540,560 A60,60 0 0 0 480,500 Z"/>
+<path class="right-mark" stroke-width="4" d="M480,532 H508 V560"/>
+<path class="wedge-2" stroke-width="3" d="M860,560 L811.1,525.2 A60,60 0 0 0 800,560 Z"/>
+<path class="wedge-3" stroke-width="3" d="M480,290 L480,350 A60,60 0 0 0 528.9,324.8 Z"/>
+<text class="label" x="560" y="520" text-anchor="middle" font-size="36" fill="#c0392b">90°</text>
+<text class="label" x="760" y="535" text-anchor="middle" font-size="36" fill="#1f5fa8">35°</text>
+<text class="label" x="530" y="390" text-anchor="middle" font-size="36" fill="#2f7d3f">55°</text>
+<g class="vl pop" data-from="right" data-until="right" data-delay="2">
+<path class="wedge-2" stroke-width="3" d="M1080,600 L1170,600 A90,90 0 0 0 1153.4,547.9 Z"/>
+<path class="wedge-3" stroke-width="3" d="M1080,600 L1153.4,547.9 A90,90 0 0 0 1080,510 Z"/>
+<path class="wedge-1" stroke-width="3" d="M1080,600 L1080,510 A90,90 0 0 0 990,600 Z"/>
+<path class="right-mark" stroke-width="4" d="M1080,572 H1052 V600"/>
+</g>
+<text class="vl pop label" data-from="right" data-until="right" data-delay="4.5" x="835" y="170" text-anchor="middle" font-size="54" fill="#172033">35° + 55° + 90° = 180°</text>
+</g>
+
+<g class="vl" data-from="rule" data-until="rule">
+<text class="label" x="835" y="170" text-anchor="middle" font-size="70" fill="#422a68">三角形的内角和 = 180°</text>
+<text class="label" x="835" y="250" text-anchor="middle" font-size="40" fill="#536078">大的、小的、什么形状都一样</text>
+<polygon class="vtri" points="450,560 590,560 500,440"/>
+<polygon class="vtri third" points="640,580 900,580 640,300"/>
+<polygon class="vtri alt" points="960,560 1200,560 900,400"/>
+<text class="label" x="513" y="525" text-anchor="middle" font-size="30" fill="#172033">180°</text>
+<text class="label" x="725" y="495" text-anchor="middle" font-size="40" fill="#172033">180°</text>
+<text class="label" x="1025" y="515" text-anchor="middle" font-size="34" fill="#172033">180°</text>
+</g>
+
+<g class="vl" data-from="find" data-until="find">
+<polygon class="vtri" points="500,560 940,560 760.7,249.4"/>
+<text class="label" x="568" y="530" text-anchor="middle" font-size="40" fill="#c0392b">50°</text>
+<text class="label" x="872" y="526" text-anchor="middle" font-size="40" fill="#1f5fa8">60°</text>
+<text class="label" x="755" y="330" text-anchor="middle" font-size="48" fill="#2f7d3f">?</text>
+<text class="vl pop label" data-from="find" data-until="find" data-delay="3.5" x="835" y="160" text-anchor="middle" font-size="62" fill="#172033">180° − 50° − 60° = 70°</text>
+<g class="vl pop" data-from="find" data-until="find" data-delay="7.5">
+<rect x="703" y="288" width="108" height="80" rx="12" fill="#f6e3c8"/>
+<text class="label" x="757" y="330" text-anchor="middle" dominant-baseline="middle" font-size="42" fill="#2f7d3f">70°</text>
+</g>
+</g>
+
+<g class="vl" data-from="two-right" data-until="two-right">
+<line class="vline" x1="600" y1="560" x2="940" y2="560"/>
+<line class="vline" x1="600" y1="560" x2="600" y2="250" marker-end="url(#t3-arrow)"/>
+<line class="vline" x1="940" y1="560" x2="940" y2="250" marker-end="url(#t3-arrow)"/>
+<path d="M600,520 H640 V560" fill="none" stroke="#c0392b" stroke-width="6"/>
+<path d="M940,520 H900 V560" fill="none" stroke="#c0392b" stroke-width="6"/>
+<text class="label" x="670" y="500" text-anchor="middle" font-size="40" fill="#c0392b">90°</text>
+<text class="label" x="870" y="500" text-anchor="middle" font-size="40" fill="#c0392b">90°</text>
+<text class="label" x="835" y="160" text-anchor="middle" font-size="54" fill="#172033">90° + 90° = 180°</text>
+<text class="vl pop label" data-from="two-right" data-until="two-right" data-delay="4" x="770" y="330" text-anchor="middle" font-size="40" fill="#c0392b">两条边永远碰不到</text>
+</g>
+
+<g class="vl rise" data-from="recap" data-until="recap" data-delay=".3">
+<rect x="440" y="70" width="800" height="170" rx="24" fill="#fffaf0" stroke="#c0392b" stroke-width="5"/>
+<text x="480" y="140" font-size="48" font-weight="900" fill="#c0392b">① 撕下三个角，拼成一个平角</text>
+<text x="480" y="208" font-size="42" font-weight="800" fill="#172033">尖尖对在一起，边挨着边</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="3">
+<rect x="440" y="270" width="800" height="170" rx="24" fill="#fffaf0" stroke="#1f5fa8" stroke-width="5"/>
+<text x="480" y="340" font-size="48" font-weight="900" fill="#1f5fa8">② 三角形的内角和 = 180°</text>
+<text x="480" y="408" font-size="42" font-weight="800" fill="#172033">大小、形状都不影响</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="5.5">
+<rect x="440" y="470" width="800" height="170" rx="24" fill="#fffaf0" stroke="#2f7d3f" stroke-width="5"/>
+<text x="480" y="540" font-size="48" font-weight="900" fill="#2f7d3f">③ 第三个角 = 180° − 两个角</text>
+<text x="480" y="608" font-size="42" font-weight="800" fill="#172033">所以最多一个直角或钝角</text>
+</g>
+</svg>
+<button class="video-start" type="button" data-video-start aria-label="播放动画视频"><span>▶ 播放动画视频</span></button>
+</div>
+<p class="video-caption" data-video-caption aria-live="polite"></p>
+<div class="video-prompt" data-video-prompt="obtuse" hidden>
+<article class="quiz-card" data-quiz data-quiz-id="video-obtuse" data-checkpoint data-checkpoint-id="video-obtuse">
+<p class="quiz-prompt">视频暂停了：钝角三角形的三个角拼在一起，会怎样？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="钝角大，可另外两个角就变得很小。想一想锐角三角形拼出来是什么，再猜一次。">超过一条直线</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！大角大，另外两个角就小，拼起来还是正好一条直线，是一个平角。接着看视频验证。">正好一条直线</button>
+<button class="choice" type="button" data-choice data-hint="三个角里有一个比直角还大的角，拼起来并不会变少。接着想：大角大了，另外两个角会怎样？">不到一条直线</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+<button class="primary-button spaced-top" type="button" data-video-continue hidden>继续播放 ▶</button>
+</article>
+</div>
+<div class="video-controls">
+<button class="primary-button" type="button" data-video-play>▶ 播放</button>
+<button class="secondary-button" type="button" data-video-prev>◀ 上一幕</button>
+<button class="secondary-button" type="button" data-video-next>下一幕 ▶</button>
+<input type="range" min="0" max="109" step="0.1" value="0" data-video-seek aria-label="视频进度">
+<span class="video-time" data-video-time>0:00 / 1:49</span>
+<label>速度 <select data-video-speed><option value="0.75">慢一点</option><option value="1" selected>正常</option><option value="1.25">快一点</option></select></label>
+<button class="secondary-button" type="button" data-video-voice aria-pressed="true">🔊 朗读：开</button>
+</div>
+<p class="video-voice-note" data-video-voice-note></p>
+<ol class="video-chapters" data-video-chapters aria-label="视频章节"></ol>
+<details class="video-transcript">
+<summary>视频文字稿（不看动画也能读）</summary>
+<ol data-video-shots>
+<li data-shot="intro" data-duration="7" data-chapter="开场" data-pose="wave">嗨！我是松鼠果果。今天我们来研究三角形里面的三个角。</li>
+<li data-shot="review" data-duration="9" data-pose="point">先复习：三角板上方方正正的角是直角，90 度。两个直角拼在一起，正好成一条直线，叫平角，是 180 度。</li>
+<li data-shot="paper" data-duration="8" data-chapter="撕一撕" data-pose="point">这是一张锐角三角形纸片。我给三个角画上记号：一条弧、两条弧、三条弧。</li>
+<li data-shot="tear" data-duration="9" data-pose="point">把三个角撕下来。不用剪刀，用手撕，别撕掉记号。</li>
+<li data-shot="join" data-duration="10" data-pose="cheer">把三个角的尖尖对在一起，边挨着边拼起来……正好拼成一条直线！是一个平角，180 度。</li>
+<li data-shot="ask" data-duration="8" data-pose="think" data-prompt="obtuse">换一个钝角三角形，它有一个特别大的角。暂停想一想：三个角拼起来会怎样？</li>
+<li data-shot="obtuse" data-duration="10" data-chapter="换一换" data-pose="point">大角大，另外两个角就小。拼起来，还是正好一条直线，还是 180 度。</li>
+<li data-shot="right" data-duration="9" data-pose="point">直角三角形也一样：另外两个角拼起来正好是一个直角，35 + 55 = 90，再加上 90 度，就是 180 度。</li>
+<li data-shot="rule" data-duration="8" data-chapter="规律" data-pose="cheer">不管三角形多大、什么形状，三个内角加起来都是 180 度。这叫三角形的内角和。</li>
+<li data-shot="find" data-duration="11" data-pose="point">知道两个角，就能求第三个角。一个角 50 度，一个角 60 度，第三个角就是 180 − 50 − 60 = 70 度。</li>
+<li data-shot="two-right" data-duration="10" data-pose="surprised">一个三角形能有两个直角吗？两个直角已经 180 度了，第三个角没有位置，两条边永远碰不到！所以不行。</li>
+<li data-shot="recap" data-duration="10" data-chapter="小结" data-pose="wave">记住：三个角拼成一个平角，内角和是 180 度。知道两个角，用 180 减去它们，就是第三个角。下次见！</li>
+</ol>
+</details>
+</figure>
+<p class="source-note">动画由本页代码实时绘制，不联网、不上传。可以拖动进度条、点章节重看某一段；选“慢一点”或“朗读”（设备有离线中文语音时可用）。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">03 · 讲解</span>
+<h2>三个角拼成一个平角</h2>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 220 122" role="img" aria-label="左边一个三角形，三个角分别画一条、两条、三条弧；右边把三个角撕下来，尖尖对在一点拼在直线上，正好是一个平角。">
+<polygon class="tri" points="10,100 110,100 40,30"/>
+<path class="arc angle-1" d="M26,100 A16,16 0 0 0 16.3,85.3"/>
+<path class="arc angle-2" d="M98.7,88.7 A16,16 0 0 0 94,100"/>
+<path class="arc angle-2" d="M94.4,84.4 A22,22 0 0 0 88,100"/>
+<path class="arc angle-3" d="M34.5,42.9 A14,14 0 0 0 49.9,39.9"/>
+<path class="arc angle-3" d="M32.5,47.5 A19,19 0 0 0 53.4,43.4"/>
+<path class="arc angle-3" d="M30.5,52.1 A24,24 0 0 0 57,47"/>
+<line x1="130" y1="100" x2="215" y2="100" stroke="#172033" stroke-width="3"/>
+<path class="wedge-1" stroke-width="2" d="M172,100 L202,100 A30,30 0 0 0 183.8,72.4 Z"/>
+<path class="wedge-3" stroke-width="2" d="M172,100 L183.8,72.4 A30,30 0 0 0 150.8,78.8 Z"/>
+<path class="wedge-2" stroke-width="2" d="M172,100 L150.8,78.8 A30,30 0 0 0 142,100 Z"/>
+<text x="191" y="94" text-anchor="middle" font-size="12">1</text>
+<text x="170" y="84" text-anchor="middle" font-size="12">3</text>
+<text x="152" y="95" text-anchor="middle" font-size="12">2</text>
+<text x="172" y="117" text-anchor="middle" font-size="12">平角 180°</text>
+</svg>
+<figcaption>示意图：三个角分别画一、二、三条弧，撕下后拼在一起正好铺满直线的一边。</figcaption>
+</figure>
+<ol class="step-list">
+<li><strong>做记号</strong>：在三个角上分别画一条、两条、三条弧，撕下来也认得出。</li>
+<li><strong>撕下来</strong>：用手撕，不用剪刀；每个角都要留下它的尖尖。</li>
+<li><strong>拼起来</strong>：三个尖尖对在同一个点，边挨着边。三个角正好拼成一条直线，也就是一个平角，180°。</li>
+</ol>
+<p class="callout"><strong>三角形的内角和是 180°。</strong>锐角三角形、直角三角形、钝角三角形都一样，和三角形的大小无关。</p>
+<h3>知道两个角，求第三个角</h3>
+<div class="formula-steps" role="group" aria-label="例题：两个角是 35 度和 85 度">
+<p>两个角是 35° 和 85°：</p>
+<p>180° − 35° − 85° = 60°</p>
+<p>验算：35° + 85° + 60° = 180° ✓</p>
+</div>
+<h3>从 180° 还能知道三件事</h3>
+<div class="rule-grid">
+<article class="rule">
+<h3>不能有两个直角</h3>
+<p>两个直角已经是 90° + 90° = 180°，第三个角没有位置了。画一画：底边两端都立起直角，两条边一样朝上，永远碰不到。</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 220 124" role="img" aria-label="一条底边，两端各立起一条和底边成直角的边，两条边平行向上，永远不会相交。">
+<defs><marker id="t3-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#172033"/></marker></defs>
+<line x1="50" y1="110" x2="170" y2="110" stroke="#172033" stroke-width="3"/>
+<line x1="50" y1="110" x2="50" y2="22" stroke="#172033" stroke-width="3" marker-end="url(#t3-up)"/>
+<line x1="170" y1="110" x2="170" y2="22" stroke="#172033" stroke-width="3" marker-end="url(#t3-up)"/>
+<path class="right-mark" d="M50,96 H64 V110"/>
+<path class="right-mark" d="M170,96 H156 V110"/>
+<text x="78" y="88" text-anchor="middle" font-size="13">90°</text>
+<text x="142" y="88" text-anchor="middle" font-size="13">90°</text>
+<text x="110" y="45" text-anchor="middle" font-size="13">碰不到</text>
+</svg>
+</figure>
+</article>
+<article class="rule">
+<h3>不能有两个钝角</h3>
+<p>钝角比 90° 大，两个钝角加起来就比 180° 还多，三个角放不下。所以每个三角形<strong>至少有两个锐角</strong>。</p>
+</article>
+<article class="rule">
+<h3>直角三角形的两个锐角</h3>
+<p>直角占了 90°，剩下的两个锐角加起来是 180° − 90° = 90°。一个锐角 30°，另一个就是 90° − 30° = 60°。</p>
+</article>
+</div>
+<details>
+<summary>拓展：量出来是 179° 或 181°，规律变了吗？</summary>
+<p>没有变。用量角器量角时，角的边画得粗一点、量角器放歪一点，读数就会差 1° 左右，这叫<strong>测量误差</strong>。撕角拼角也会因为撕得不整齐留一点小缝。所以要用多个三角形反复验证；初中还会用推理证明它一定是 180°。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">04 · 实验台</span>
+<h2>拼一拼，看一看</h2>
+<p>点按钮换三角形，或拖动滑杆移动上面的顶点；再按“撕下来拼一拼”。<strong>任务：锐角、直角、钝角三角形各拼一次。</strong></p>
+<div class="geo-lab" data-angle-lab data-checkpoint data-checkpoint-id="angle-lab">
+<svg class="geo-svg" data-angle-svg viewBox="0 0 600 420" role="img" aria-label="三角形拼角实验台"></svg>
+<div class="lab-buttons" role="group" aria-label="选一种三角形">
+<button class="secondary-button" type="button" data-angle-shape="acute" aria-pressed="false">锐角三角形</button>
+<button class="secondary-button" type="button" data-angle-shape="right" aria-pressed="false">直角三角形</button>
+<button class="secondary-button" type="button" data-angle-shape="obtuse" aria-pressed="false">钝角三角形</button>
+</div>
+<div class="lab-row"><label for="angle-apex">移动顶点：<output data-angle-kind>锐角三角形</output></label><input id="angle-apex" type="range" min="60" max="540" step="10" value="260" data-angle-apex></div>
+<div class="lab-buttons">
+<button class="primary-button" type="button" data-angle-tear>撕下来拼一拼</button>
+<button class="secondary-button" type="button" data-angle-reset disabled>放回去</button>
+</div>
+<p class="lab-readout" data-angle-readout aria-live="polite"></p>
+<ul class="lab-goals">
+<li data-goal="acute">拼一次锐角三角形</li>
+<li data-goal="right">拼一次直角三角形</li>
+<li data-goal="obtuse">拼一次钝角三角形</li>
+</ul>
+<p class="feedback" data-lab-feedback aria-live="polite">三种三角形都拼过以后，就能完成这项活动。</p>
+<button class="primary-button" type="button" data-complete-checkpoint data-completed-label="已完成拼角实验 ✓" disabled aria-disabled="true">完成拼角实验</button>
+</div>
+<p class="source-note">图上的度数是“量出来”的整数，三个数加起来正好 180。真实测量可能差 1° 左右，见上面的拓展。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">05 · 找一找</span>
+<h2>用 180° 想一想</h2>
+<div class="quiz-list">
+<article class="quiz-card" data-quiz data-quiz-id="third-angle" data-checkpoint data-checkpoint-id="quiz-third-angle">
+<p class="quiz-prompt">一个三角形的两个角是 70° 和 40°，第三个角是多少？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="验算一下：70° + 40° + 80° = 190°，超过 180° 了。">80°</button>
+<button class="choice" type="button" data-choice data-hint="验算一下：70° + 40° + 60° = 170°，还不到 180°。">60°</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！180° − 70° − 40° = 70°。验算：70° + 40° + 70° = 180°。">70°</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+<article class="quiz-card" data-quiz data-quiz-id="most-right" data-checkpoint data-checkpoint-id="quiz-most-right">
+<p class="quiz-prompt">一个三角形里，最多能有几个直角？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！两个直角就已经 180° 了，第三个角没有位置，两条边也碰不到。所以最多一个直角。">一个</button>
+<button class="choice" type="button" data-choice data-hint="两个直角是 90° + 90° = 180°，第三个角还剩多少？两条边会碰到吗？">两个</button>
+<button class="choice" type="button" data-choice data-hint="三个直角是 270°，比内角和 180° 多太多了。">三个</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">06 · 练习</span>
+<h2>从模仿到会用</h2>
+<p>度数只填数字，“°”已经写好。可以在纸上先算再填。</p>
+<form data-mastery-stage data-milestone-id="practice" data-checkpoint data-checkpoint-id="practice" data-hint="有错的空已经标出。求第三个角：180 减去已知的两个角；直角三角形：90 减去已知的锐角；第 5 题先把两个角加起来，和 180 比一比。" data-success="这组都对了！接下来合上提示，用新题独立检查。">
+<p class="mini-label">A · 模仿：求第三个角</p>
+<div class="exercise"><label for="practice-1">1. 两个角是 50° 和 60°，第三个角是 <input class="blank" id="practice-1" name="practice-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第1空，度数" data-correct="70">°</label></div>
+<div class="exercise"><label for="practice-2">2. 两个角是 100° 和 30°，第三个角是 <input class="blank" id="practice-2" name="practice-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第2空，度数" data-correct="50">°</label></div>
+<p class="mini-label">B · 应用</p>
+<div class="exercise"><label for="practice-3">3. 直角三角形的一个锐角是 25°，另一个锐角是 <input class="blank" id="practice-3" name="practice-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第3空，度数" data-correct="65">°</label></div>
+<div class="exercise"><label for="practice-4">4. 三个角一样大的三角形，每个角是 <input class="blank" id="practice-4" name="practice-4" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第4空，度数" data-correct="60">°</label></div>
+<p class="mini-label">C · 挑战</p>
+<div class="exercise"><label for="practice-5">5. 有人说他画了一个三角形，其中两个角是 95° 和 92°。这</label> <select class="blank" id="practice-5" name="practice-5" required data-correct="画不出来"><option value="">选一选</option><option>画得出来</option><option>画不出来</option></select></div>
+<button class="primary-button" type="submit">检查练习</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>再给一个线索</summary>
+<p>第 4 题：三个角一样大，就是把 180° 平均分成 3 份。第 5 题：95° 和 92° 都是钝角，95 + 92 是多少？比 180 大还是小？</p>
+</details>
+<details>
+<summary>做完后核对思路</summary>
+<p>五空依次为 70、50、65、60、画不出来。180 − 50 − 60 = 70；180 − 100 − 30 = 50；90 − 25 = 65；180 ÷ 3 = 60；95 + 92 = 187，已经超过 180，第三个角没有位置，而且两个钝角本来就不行。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">07 · 独立检查</span>
+<h2>合上提示，再试新题</h2>
+<p>先在纸上算，再填答案。不看上面的讲解。</p>
+<form data-mastery-stage data-milestone-id="independent" data-checkpoint data-checkpoint-id="independent" data-hint="有错的空已经标出。先想用 180 还是 90 去减；算完把三个角加起来验算，看是不是 180。" data-success="四题都对！最后，把理由讲给陪学者听。">
+<div class="exercise"><label for="independent-1">1. 两个角是 45° 和 75°，第三个角是 <input class="blank" id="independent-1" name="independent-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第1空，度数" data-correct="60">°</label></div>
+<div class="exercise"><label for="independent-2">2. 两个角是 120° 和 35°，第三个角是 <input class="blank" id="independent-2" name="independent-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第2空，度数" data-correct="25">°</label></div>
+<div class="exercise"><label for="independent-3">3. 直角三角形的一个锐角是 52°，另一个锐角是 <input class="blank" id="independent-3" name="independent-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第3空，度数" data-correct="38">°</label></div>
+<div class="exercise"><label for="independent-4">4. 一个三角形有两个角都是直角，这种三角形</label> <select class="blank" id="independent-4" name="independent-4" required data-correct="不可能有"><option value="">选一选</option><option>可能有</option><option>不可能有</option></select></div>
+<button class="primary-button" type="submit">检查独立题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<form class="retrieval-form spaced-top" data-teachback-form data-milestone-id="explanation" data-checkpoint data-checkpoint-id="explanation" data-hint="请先让孩子不看提示讲一遍，再由陪学者按下面两点核对后勾选。" data-success="讲清楚了！今天的目标完成。隔两三天用纸笔版 C 区再检查一次。">
+<div class="callout"><strong>讲给陪学者听：</strong>怎么知道三角形的内角和是 180°？一个三角形为什么不能有两个直角？</div>
+<label class="check-row"><input type="checkbox" name="explained">孩子独立讲到两点：① 把三个角撕下来拼在一起，正好是一条直线，也就是平角，平角是 180°；② 两个直角已经 180°，第三个角没有位置，两条边一样朝上，碰不到。</label>
+<button class="primary-button" type="submit">陪学者确认</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>做完后核对思路</summary>
+<p>四题依次为 60、25、38、不可能有。180 − 45 − 75 = 60；180 − 120 − 35 = 25；90 − 52 = 38；两个直角已经 180°。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">08 · 反馈与下一步</span>
+<h2>错在哪一步，就回到哪一步</h2>
+<ul>
+<li><strong>减法算错</strong>：分两步减，先 180 − 第一个角，再减第二个角；算完把三个角加起来验算。</li>
+<li><strong>以为钝角三角形的内角和更大</strong>：回看视频“换一换”一段，大角大了，另外两个角就小了。</li>
+<li><strong>直角三角形用 180 去减一个锐角</strong>：别忘了直角也占了 90°，可以用 90 减，或用 180 − 90 − 锐角。</li>
+<li><strong>觉得能有两个直角</strong>：回看视频“规律”一段的最后一幕，或在实验台里试着把顶点移到让两个角都是直角，看看会发生什么。</li>
+</ul>
+<p>四个独立题全对并且讲清理由，就可以进入<a href="0004-isosceles-equilateral-angles.html">第 4 课：对折看底角</a>，用 180° 算等腰三角形的角。隔两三天，用<a href="../printable/0003-angle-sum-180.html">纸笔版的 C 区新题</a>再检查一次；整个单元的掌握标准见<a href="../reference/triangle-theorems-list.html#mastery">定理清单</a>。</p>
+<p>有哪里没看懂，回来告诉教学助手：“我在第 3 课，卡在……”，并把你算的式子抄下来。</p>
+<p class="source-note">推荐观看：国家中小学智慧教育平台<a href="https://basic.smartedu.cn/syncClassroom/classActivity?activityId=209012c4-6307-ffa7-2f8f-1f1edbd6fa0c">“三角形的内角和”同步课（人教版四年级下册）</a>，演示量角、撕拼、折拼几种方法，也讨论了测量误差；播放可能需要家长账号登录。陪学者选读：<a href="https://openstax.org/books/prealgebra-2e/pages/9-3-use-properties-of-angles-triangles-and-the-pythagorean-theorem">OpenStax Prealgebra 2e §9.3</a>（“the sum of the measures of the angles is 180°”）。人教版四年级下册 p.65 用剪拼得出“三角形的内角和是 180°”；上海新版三年级上册 p.34 议一议“可能是两个直角、一个锐角吗？”。核验日期：2026-10-18；动画、情境和题目为原创，英文材料不要求孩子阅读。</p>
+</section>
+</main>
+<footer class="lesson-footer">
+<p>本机只保存活动完成标记；不上传作答。先会解释，再进入下一课。</p><a href="../printable/0003-angle-sum-180.html">打开纸笔版</a> · <a href="../reference/triangle-theorems-list.html">查看定理清单</a> · <a href="0004-isosceles-equilateral-angles.html">下一课：对折看底角</a>
+</footer>
+<div class="action-row screen-only">
+<button type="button" class="secondary-button" data-reset-progress>清除本课活动进度</button>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第4课 · 对折看底角：等腰三角形和等边三角形的角｜知径</title>
+<meta name="description" content="跟松鼠果果做三角旗，认识等腰三角形的腰、底、顶角和底角，用对折说明两个底角相等；再用内角和 180° 算出底角、顶角，知道等边三角形每个角都是 60°。提供离线练习与独立打印版。">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/angle-lab.css">
+<style>
+  #t4-stage .vtri { fill: #f6e3c8; stroke: #172033; stroke-width: 6; stroke-linejoin: round; }
+  #t4-stage .vtri.alt { fill: #d9e9f7; }
+  #t4-stage .vtri.third { fill: #dcefdc; }
+  #t4-stage .vtri.ghost { fill: none; stroke: #8a93a6; stroke-dasharray: 18 12; }
+  #t4-stage .arc { stroke-width: 6; }
+  #t4-stage .tick { stroke-width: 6; }
+  #t4-stage .rope { stroke: #7d4a1c; stroke-width: 6; stroke-linecap: round; }
+  #t4-stage .axis { stroke: #172033; stroke-width: 5; stroke-dasharray: 16 12; }
+  #t4-stage .t4-fold { transform-box: view-box; transform-origin: 0 0; transform: translate(780px, 0px) scale(1, 1) translate(-780px, 0px); transition: transform 1.6s cubic-bezier(.4, 0, .2, 1); }
+  #t4-stage.past-fold .t4-fold { transform: translate(780px, 0px) scale(-1, 1) translate(-780px, 0px); }
+  #t4-stage .t4-fold polygon { fill-opacity: .85; }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+<script src="../assets/triangle-lab.js" defer></script>
+<script src="../assets/angle-lab.js" defer></script>
+<script src="../../multi-digit-multiplication/assets/cartoon-video.js" defer></script>
+</head>
+<body data-lesson-id="triangle-0004" data-lesson-version="1"><a class="skip-link" href="#lesson-main">跳到课程内容</a>
+<div class="lesson-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="0001-triangle-stability.html">01 拉不动的三角形</a><a href="0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="0004-isosceles-equilateral-angles.html" aria-current="page">04 对折看底角</a><a href="0005-triangle-area.html">05 两个三角形拼一拼</a><a href="0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<header class="lesson-header">
+<p class="eyebrow">知径 · 三角形的定理 · 第 4 / 7 课</p>
+<h1>对折看底角<br>等腰三角形和等边三角形的角</h1>
+<p class="lede">三角旗为什么左右一模一样？把等腰三角形对折，你会发现它的两个底角正好重合。再加上上一课的 180°，就能算出它的每一个角。</p>
+<div class="lesson-meta"><span class="pill">12–15 分钟</span><span class="pill">核心</span><span class="pill">含 2 分钟动画视频</span>
+</div>
+</header>
+<noscript>
+<p class="callout">互动功能和动画视频需要开启 JavaScript。可以阅读下面的“视频文字稿”，或使用<a href="../printable/0004-isosceles-equilateral-angles.html">独立打印课程</a>完成同样的学习。</p>
+</noscript>
+<div class="progress-wrap screen-only">
+<div class="progress-label"><span data-progress-label>0/8 项互动任务已完成</span><span>活动进度不等于掌握</span>
+</div><progress data-progress max="100" value="0" aria-label="互动任务进度">0%</progress>
+</div>
+<main id="lesson-main">
+<section class="lesson-section"><span class="section-kicker">今天的目标</span>
+<h2>两个底角一样大</h2>
+<p class="goal-box">你能指出等腰三角形的腰、底、顶角、底角，用对折说明两个底角相等；能说出等边三角形每个角都是 60°；知道顶角能求底角，知道底角能求顶角。</p>
+<p>本课要用到第 3 课的规律：三角形的内角和是 180°。还没学的话，先去<a href="0003-angle-sum-180.html">第 3 课</a>。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">01 · 诊断</span>
+<h2>先热热身</h2>
+<p>这三题是今天要用到的旧本领。</p>
+<form data-mastery-stage data-milestone-id="diagnostic" data-checkpoint data-checkpoint-id="diagnostic" data-hint="第 1、2 题回想第 3 课：三个角拼成一个平角；第 3 题想一想“腰”这个字。" data-success="三题都对！内角和、求第三个角你都会，今天就用它们研究等腰三角形。">
+<div class="exercise"><label for="diagnostic-1">1. 三角形的内角和是 <input class="blank" id="diagnostic-1" name="diagnostic-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="热身题第1空，度数" data-correct="180">°</label></div>
+<div class="exercise"><label for="diagnostic-2">2. 一个三角形的两个角是 30° 和 80°，第三个角是 <input class="blank" id="diagnostic-2" name="diagnostic-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="热身题第2空，度数" data-correct="70">°</label></div>
+<div class="exercise"><label for="diagnostic-3">3. 有两条边相等的三角形叫</label> <select class="blank" id="diagnostic-3" name="diagnostic-3" required data-correct="等腰三角形"><option value="">选一选</option><option>等腰三角形</option><option>等边三角形</option><option>直角三角形</option></select></div>
+<button class="primary-button" type="submit">检查热身题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>最小补救：内角和与等腰三角形的名字</summary>
+<p>三角形的三个角撕下来能拼成一个平角，所以内角和是 180°；求第三个角就用 180° 减去另外两个角：180° − 30° − 80° = 70°。</p>
+<p>有两条边相等的三角形叫<strong>等腰三角形</strong>。相等的两条边叫<strong>腰</strong>，另一条边叫<strong>底</strong>；两条腰夹着的角叫<strong>顶角</strong>，底边两端的两个角叫<strong>底角</strong>。三条边都相等的叫<strong>等边三角形</strong>。</p>
+</details>
+</section>
+
+<section class="lesson-section" id="video"><span class="section-kicker">02 · 动画视频</span>
+<h2>看果果做三角旗（约 2 分钟）</h2>
+<p>边看边想：等腰三角形的两个底角有什么关系？顶角变大时底角怎么变？视频中途会停下来问你一个问题。</p>
+<figure class="cartoon-video" data-cartoon-video aria-labelledby="video-title">
+<figcaption id="video-title" class="sr-only">动画视频：果果做三角旗——等腰三角形和等边三角形的角</figcaption>
+<div class="video-frame" data-video-frame tabindex="0" role="group" aria-label="动画画面。按空格键播放或暂停，按左右方向键切换上一幕、下一幕。">
+<svg id="t4-stage" class="video-stage vstage" data-video-stage viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="t4-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f1fb"/><stop offset="1" stop-color="#fffaf2"/></linearGradient>
+<marker id="t4-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b3a8c"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#t4-wall)"/>
+<rect x="0" y="640" width="1280" height="80" fill="#d9b48a"/>
+<path d="M0,640 H1280" stroke="#a87b4f" stroke-width="6"/>
+<g transform="translate(205 690)"><g data-character="squirrel"></g></g>
+
+<g class="vl pop" data-from="intro" data-until="intro">
+<rect x="440" y="170" width="790" height="270" rx="36" fill="#fffaf0" stroke="#5b3a8c" stroke-width="6"/>
+<text x="835" y="295" text-anchor="middle" font-size="96" font-weight="900" fill="#422a68">对折看底角</text>
+<text x="835" y="385" text-anchor="middle" font-size="44" font-weight="800" fill="#9a4a12">等腰三角形和等边三角形 · 第 4 课</text>
+</g>
+
+<g class="vl" data-from="names" data-until="names">
+<polygon class="vtri" points="780,170 656.9,508.3 903.1,508.3"/>
+<line class="tick" x1="705.3" y1="334.4" x2="731.6" y2="343.9"/>
+<line class="tick" x1="828.4" y1="343.9" x2="854.7" y2="334.4"/>
+<path class="arc angle-1" d="M765,211.3 A44,44 0 0 0 795,211.3"/>
+<path class="arc angle-2" d="M696.9,508.3 A40,40 0 0 0 670.6,470.7"/>
+<path class="arc angle-2" d="M706.9,508.3 A50,50 0 0 0 674,461.3"/>
+<path class="arc angle-2" d="M889.4,470.7 A40,40 0 0 0 863.1,508.3"/>
+<path class="arc angle-2" d="M886,461.3 A50,50 0 0 0 853.1,508.3"/>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="1.5" x="670" y="345" text-anchor="middle" font-size="48" fill="#172033">腰</text>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="1.5" x="890" y="345" text-anchor="middle" font-size="48" fill="#172033">腰</text>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="3" x="780" y="575" text-anchor="middle" font-size="48" fill="#172033">底</text>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="5" x="780" y="145" text-anchor="middle" font-size="44" fill="#c0392b">顶角</text>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="7" x="595" y="530" text-anchor="middle" font-size="44" fill="#1f5fa8">底角</text>
+<text class="vl pop label" data-from="names" data-until="names" data-delay="7" x="965" y="530" text-anchor="middle" font-size="44" fill="#1f5fa8">底角</text>
+</g>
+
+<g class="vl" data-from="turn" data-until="turn">
+<line class="rope" x1="440" y1="200" x2="1120" y2="200"/>
+<polygon class="vtri third" points="470,200 520,200 495,250"/>
+<polygon class="vtri third" points="1040,200 1090,200 1065,250"/>
+<polygon class="vtri" points="656.9,200 903.1,200 780,538.3"/>
+<line class="tick" x1="705.3" y1="373.9" x2="731.6" y2="364.4"/>
+<line class="tick" x1="828.4" y1="364.4" x2="854.7" y2="373.9"/>
+<path class="arc angle-2" d="M670.6,237.6 A40,40 0 0 0 696.9,200"/>
+<path class="arc angle-2" d="M674,247 A50,50 0 0 0 706.9,200"/>
+<path class="arc angle-2" d="M863.1,200 A40,40 0 0 0 889.4,237.6"/>
+<path class="arc angle-2" d="M853.1,200 A50,50 0 0 0 886,247"/>
+<text class="label" x="605" y="262" text-anchor="middle" font-size="40" fill="#1f5fa8">底角</text>
+<text class="label" x="955" y="262" text-anchor="middle" font-size="40" fill="#1f5fa8">底角</text>
+<text class="label" x="780" y="595" text-anchor="middle" font-size="40" fill="#c0392b">顶角</text>
+<text class="label" x="835" y="125" text-anchor="middle" font-size="50" fill="#172033">转一转，底角还是底角</text>
+</g>
+
+<g class="vl" data-from="fold" data-until="equal">
+<polygon class="vtri" points="780,170 780,508.3 656.9,508.3"/>
+<line class="tick" x1="705.3" y1="334.4" x2="731.6" y2="343.9"/>
+<path class="arc angle-1" d="M765,211.3 A44,44 0 0 0 780,214"/>
+<g data-focus="equal">
+<path class="arc angle-2" d="M696.9,508.3 A40,40 0 0 0 670.6,470.7"/>
+<path class="arc angle-2" d="M706.9,508.3 A50,50 0 0 0 674,461.3"/>
+</g>
+<g class="t4-fold">
+<polygon class="vtri alt" points="780,170 780,508.3 903.1,508.3"/>
+<path class="arc angle-1" d="M780,214 A44,44 0 0 0 795,211.3"/>
+<line class="tick" x1="828.4" y1="343.9" x2="854.7" y2="334.4"/>
+<g data-focus="equal">
+<path class="arc angle-2" d="M889.4,470.7 A40,40 0 0 0 863.1,508.3"/>
+<path class="arc angle-2" d="M886,461.3 A50,50 0 0 0 853.1,508.3"/>
+</g>
+</g>
+<line class="axis" x1="780" y1="135" x2="780" y2="545"/>
+<text class="label" x="780" y="600" text-anchor="middle" font-size="38" fill="#536078">对称轴</text>
+<text class="vl pop label" data-from="equal" data-until="equal" data-delay="1" x="835" y="110" text-anchor="middle" font-size="54" fill="#1f5fa8">两个底角重合 → 相等</text>
+</g>
+
+<g class="vl" data-from="ask" data-until="smaller">
+<polygon class="vtri" points="560,300 481.3,516.1 638.7,516.1"/>
+<text class="label" x="560" y="280" text-anchor="middle" font-size="40" fill="#c0392b">40°</text>
+</g>
+<g class="vl" data-from="ask" data-until="ask">
+<polygon class="vtri ghost" points="990,400 790.8,515 1189.2,515"/>
+<text class="label" x="790" y="565" text-anchor="middle" font-size="52" fill="#5b3a8c">?</text>
+<text class="label" x="1190" y="565" text-anchor="middle" font-size="52" fill="#5b3a8c">?</text>
+<path d="M670,430 H780" stroke="#5b3a8c" stroke-width="7" marker-end="url(#t4-arrow)"/>
+<text class="label" x="835" y="170" text-anchor="middle" font-size="54" fill="#172033">顶角变大，底角会怎样？</text>
+</g>
+<g class="vl" data-from="smaller" data-until="smaller">
+<text class="label" x="470" y="555" text-anchor="middle" font-size="40" fill="#1f5fa8">70°</text>
+<text class="label" x="650" y="555" text-anchor="middle" font-size="40" fill="#1f5fa8">70°</text>
+<polygon class="vtri alt" points="980,368 803.8,515.8 1156.2,515.8"/>
+<text class="label" x="980" y="345" text-anchor="middle" font-size="40" fill="#c0392b">100°</text>
+<text class="label" x="800" y="560" text-anchor="middle" font-size="40" fill="#1f5fa8">40°</text>
+<text class="label" x="1160" y="560" text-anchor="middle" font-size="40" fill="#1f5fa8">40°</text>
+<text class="label" x="835" y="170" text-anchor="middle" font-size="54" fill="#172033">顶角变大，底角变小</text>
+</g>
+
+<g class="vl" data-from="calc" data-until="calc">
+<text class="label" x="835" y="200" text-anchor="middle" font-size="62" fill="#172033">180° − 40° = 140°</text>
+<text class="vl pop label" data-from="calc" data-until="calc" data-delay="4" x="835" y="300" text-anchor="middle" font-size="62" fill="#1f5fa8">140° ÷ 2 = 70°</text>
+<polygon class="vtri" points="835,410 763.2,607.3 906.8,607.3"/>
+<text class="label" x="835" y="392" text-anchor="middle" font-size="38" fill="#c0392b">40°</text>
+<text class="vl pop label" data-from="calc" data-until="calc" data-delay="7" x="715" y="622" text-anchor="middle" font-size="38" fill="#1f5fa8">70°</text>
+<text class="vl pop label" data-from="calc" data-until="calc" data-delay="7" x="955" y="622" text-anchor="middle" font-size="38" fill="#1f5fa8">70°</text>
+</g>
+
+<g class="vl" data-from="back" data-until="back">
+<text class="label" x="835" y="200" text-anchor="middle" font-size="62" fill="#172033">65° + 65° = 130°</text>
+<text class="vl pop label" data-from="back" data-until="back" data-delay="4.5" x="835" y="300" text-anchor="middle" font-size="62" fill="#c0392b">180° − 130° = 50°</text>
+<polygon class="vtri" points="835,415 746.3,605.3 923.7,605.3"/>
+<text class="label" x="835" y="397" text-anchor="middle" font-size="40" fill="#c0392b">?</text>
+<text class="label" x="700" y="622" text-anchor="middle" font-size="38" fill="#1f5fa8">65°</text>
+<text class="label" x="970" y="622" text-anchor="middle" font-size="38" fill="#1f5fa8">65°</text>
+</g>
+
+<g class="vl" data-from="equilateral" data-until="also">
+<polygon class="vtri third" points="670,580 1000,580 835,294.2"/>
+<line class="tick" x1="740.4" y1="430.1" x2="764.6" y2="444.1"/>
+<line class="tick" x1="905.4" y1="444.1" x2="929.6" y2="430.1"/>
+<line class="tick" x1="835" y1="566" x2="835" y2="594"/>
+<text class="label" x="725" y="562" text-anchor="middle" font-size="36" fill="#2f7d3f">60°</text>
+<text class="label" x="945" y="562" text-anchor="middle" font-size="36" fill="#2f7d3f">60°</text>
+<text class="label" x="835" y="372" text-anchor="middle" font-size="36" fill="#2f7d3f">60°</text>
+</g>
+<text class="vl pop label" data-from="equilateral" data-until="equilateral" data-delay="3" x="835" y="180" text-anchor="middle" font-size="56" fill="#172033">等边三角形：180° ÷ 3 = 60°</text>
+<text class="vl pop label" data-from="also" data-until="also" x="835" y="180" text-anchor="middle" font-size="42" fill="#172033">它也有两条边相等，所以也是等腰三角形</text>
+
+<g class="vl rise" data-from="recap" data-until="recap" data-delay=".3">
+<rect x="440" y="70" width="800" height="170" rx="24" fill="#fffaf0" stroke="#1f5fa8" stroke-width="5"/>
+<text x="480" y="140" font-size="48" font-weight="900" fill="#1f5fa8">① 等腰三角形：两个底角相等</text>
+<text x="480" y="208" font-size="42" font-weight="800" fill="#172033">对折后两个底角重合</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="3">
+<rect x="440" y="270" width="800" height="170" rx="24" fill="#fffaf0" stroke="#c0392b" stroke-width="5"/>
+<text x="480" y="340" font-size="48" font-weight="900" fill="#c0392b">② 底角 =（180° − 顶角）÷ 2</text>
+<text x="480" y="408" font-size="42" font-weight="800" fill="#172033">顶角 = 180° − 底角 × 2</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="5.5">
+<rect x="440" y="470" width="800" height="170" rx="24" fill="#fffaf0" stroke="#2f7d3f" stroke-width="5"/>
+<text x="480" y="540" font-size="48" font-weight="900" fill="#2f7d3f">③ 等边三角形：每个角 60°</text>
+<text x="480" y="608" font-size="42" font-weight="800" fill="#172033">它也是等腰三角形</text>
+</g>
+</svg>
+<button class="video-start" type="button" data-video-start aria-label="播放动画视频"><span>▶ 播放动画视频</span></button>
+</div>
+<p class="video-caption" data-video-caption aria-live="polite"></p>
+<div class="video-prompt" data-video-prompt="apex-bigger" hidden>
+<article class="quiz-card" data-quiz data-quiz-id="video-apex-bigger" data-checkpoint data-checkpoint-id="video-apex-bigger">
+<p class="quiz-prompt">视频暂停了：等腰三角形的顶角变大，两个底角会怎样？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="三个角加起来总是 180°。顶角多占了一些，两个底角还能保持不变吗？">底角一直不变</button>
+<button class="choice" type="button" data-choice data-hint="顶角和底角一起变大，三个角的和就会超过 180°。再想一想。">底角跟着变大</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！三个角加起来总是 180°，顶角多占了，两个底角平分剩下的度数，就变小了。接着看视频。">底角跟着变小</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+<button class="primary-button spaced-top" type="button" data-video-continue hidden>继续播放 ▶</button>
+</article>
+</div>
+<div class="video-controls">
+<button class="primary-button" type="button" data-video-play>▶ 播放</button>
+<button class="secondary-button" type="button" data-video-prev>◀ 上一幕</button>
+<button class="secondary-button" type="button" data-video-next>下一幕 ▶</button>
+<input type="range" min="0" max="113" step="0.1" value="0" data-video-seek aria-label="视频进度">
+<span class="video-time" data-video-time>0:00 / 1:53</span>
+<label>速度 <select data-video-speed><option value="0.75">慢一点</option><option value="1" selected>正常</option><option value="1.25">快一点</option></select></label>
+<button class="secondary-button" type="button" data-video-voice aria-pressed="true">🔊 朗读：开</button>
+</div>
+<p class="video-voice-note" data-video-voice-note></p>
+<ol class="video-chapters" data-video-chapters aria-label="视频章节"></ol>
+<details class="video-transcript">
+<summary>视频文字稿（不看动画也能读）</summary>
+<ol data-video-shots>
+<li data-shot="intro" data-duration="7" data-chapter="认一认" data-pose="wave">嗨！我是松鼠果果。我要做一串三角旗。今天研究等腰三角形的角。</li>
+<li data-shot="names" data-duration="11" data-pose="point">三角旗是等腰三角形：两条相等的边叫腰，另一条边叫底。两腰夹着的角叫顶角，底边两端的两个角叫底角。</li>
+<li data-shot="turn" data-duration="8" data-pose="think">把旗子挂起来，底角跑到上面了，可它还是底角：看的是它在底边的两端，不是在下面。</li>
+<li data-shot="fold" data-duration="10" data-chapter="折一折" data-pose="point">沿着顶角的正中间对折，两条腰叠在一起，左右两半正好重合。中间这条折痕叫对称轴。</li>
+<li data-shot="equal" data-duration="9" data-pose="cheer">两个底角也正好重合，说明等腰三角形的两个底角相等！</li>
+<li data-shot="ask" data-duration="8" data-pose="think" data-prompt="apex-bigger">如果把顶角变大，旗子会变得又扁又宽。暂停想一想：两个底角会怎样？</li>
+<li data-shot="smaller" data-duration="10" data-pose="point">顶角变大，底角就变小。因为三个角加起来总是 180 度，两个底角要平分剩下的度数。</li>
+<li data-shot="calc" data-duration="11" data-chapter="算一算" data-pose="point">顶角 40 度：180 − 40 = 140，两个底角平分，140 ÷ 2 = 70，每个底角 70 度。</li>
+<li data-shot="back" data-duration="10" data-pose="point">反过来，底角 65 度：两个底角一共 65 + 65 = 130 度，180 − 130 = 50，顶角是 50 度。</li>
+<li data-shot="equilateral" data-duration="11" data-chapter="等边" data-pose="surprised">三条边都相等的是等边三角形。它的三个角也一样大：180 ÷ 3 = 60，每个角都是 60 度。</li>
+<li data-shot="also" data-duration="8" data-pose="point">等边三角形当然也有两条边相等，所以它也是等腰三角形。</li>
+<li data-shot="recap" data-duration="10" data-chapter="小结" data-pose="wave">记住：等腰三角形两个底角相等；底角等于 180 减顶角再除以 2；等边三角形每个角 60 度。下次见！</li>
+</ol>
+</details>
+</figure>
+<p class="source-note">动画由本页代码实时绘制，不联网、不上传。可以拖动进度条、点章节重看某一段；选“慢一点”或“朗读”（设备有离线中文语音时可用）。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">03 · 讲解</span>
+<h2>认一认，折一折</h2>
+<div class="geo-row">
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 225" role="img" aria-label="一个顶角朝上的等腰三角形。两条腰上各有一条短线表示相等，底在下面；顶角画一条弧，两个底角各画两条弧。">
+<polygon class="tri" points="150,25 91.9,185 208.1,185"/>
+<line class="tick" x1="112.5" y1="101.9" x2="129.4" y2="108.1"/>
+<line class="tick" x1="170.6" y1="108.1" x2="187.5" y2="101.9"/>
+<path class="arc angle-1" d="M141.8,47.6 A24,24 0 0 0 158.2,47.6"/>
+<path class="arc angle-2" d="M113.9,185 A22,22 0 0 0 99.4,164.3"/>
+<path class="arc angle-2" d="M120.9,185 A29,29 0 0 0 101.8,157.8"/>
+<path class="arc angle-2" d="M200.6,164.3 A22,22 0 0 0 186.1,185"/>
+<path class="arc angle-2" d="M198.2,157.8 A29,29 0 0 0 179.1,185"/>
+<text x="150" y="14" text-anchor="middle" font-size="14">顶角</text>
+<text x="96" y="104" text-anchor="middle" font-size="14">腰</text>
+<text x="204" y="104" text-anchor="middle" font-size="14">腰</text>
+<text x="150" y="205" text-anchor="middle" font-size="14">底</text>
+<text x="70" y="203" text-anchor="middle" font-size="14">底角</text>
+<text x="230" y="203" text-anchor="middle" font-size="14">底角</text>
+</svg>
+<figcaption>顶角朝上的三角旗</figcaption>
+</figure>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 225" role="img" aria-label="同一面三角旗挂在绳子上，顶角朝下。两个底角在上面绳子的两端，仍然各画两条弧。">
+<line x1="20" y1="35" x2="280" y2="35" stroke="#7d4a1c" stroke-width="3"/>
+<polygon class="tri" points="91.9,35 208.1,35 150,195"/>
+<line class="tick" x1="112.5" y1="118.1" x2="129.4" y2="111.9"/>
+<line class="tick" x1="170.6" y1="111.9" x2="187.5" y2="118.1"/>
+<path class="arc angle-1" d="M158.2,172.4 A24,24 0 0 0 141.8,172.4"/>
+<path class="arc angle-2" d="M99.4,55.7 A22,22 0 0 0 113.9,35"/>
+<path class="arc angle-2" d="M101.8,62.3 A29,29 0 0 0 120.9,35"/>
+<path class="arc angle-2" d="M186.1,35 A22,22 0 0 0 200.6,55.7"/>
+<path class="arc angle-2" d="M179.1,35 A29,29 0 0 0 198.2,62.3"/>
+<text x="150" y="25" text-anchor="middle" font-size="14">底</text>
+<text x="66" y="62" text-anchor="middle" font-size="14">底角</text>
+<text x="234" y="62" text-anchor="middle" font-size="14">底角</text>
+<text x="150" y="215" text-anchor="middle" font-size="14">顶角</text>
+</svg>
+<figcaption>挂起来：底角在上面，还是底角</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>腰</strong>：相等的两条边（画同样的短线）。<strong>底</strong>：另一条边。</li>
+<li><strong>顶角</strong>：两条腰夹着的角。<strong>底角</strong>：底边两端的两个角。认底角看的是“在底边两端”，不是“在下面”。</li>
+</ul>
+<h3>对折：两个底角重合</h3>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 225" role="img" aria-label="等腰三角形中间画一条竖直的虚线作对称轴，箭头表示把右半边翻折到左半边，两个底角重合。">
+<defs><marker id="t4-fold-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#5b3a8c"/></marker></defs>
+<polygon class="tri" points="150,25 150,185 91.9,185"/>
+<polygon class="tri alt" points="150,25 150,185 208.1,185"/>
+<line class="tick" x1="112.5" y1="101.9" x2="129.4" y2="108.1"/>
+<line class="tick" x1="170.6" y1="108.1" x2="187.5" y2="101.9"/>
+<path class="arc angle-2" d="M113.9,185 A22,22 0 0 0 99.4,164.3"/>
+<path class="arc angle-2" d="M120.9,185 A29,29 0 0 0 101.8,157.8"/>
+<path class="arc angle-2" d="M200.6,164.3 A22,22 0 0 0 186.1,185"/>
+<path class="arc angle-2" d="M198.2,157.8 A29,29 0 0 0 179.1,185"/>
+<line class="height-line" x1="150" y1="12" x2="150" y2="198"/>
+<path d="M196,140 Q150,100 108,140" fill="none" stroke="#5b3a8c" stroke-width="3" marker-end="url(#t4-fold-arrow)"/>
+<text x="150" y="216" text-anchor="middle" font-size="14">对称轴</text>
+</svg>
+<figcaption>沿对称轴对折：右边的腰盖住左边的腰，右边的底角盖住左边的底角。</figcaption>
+</figure>
+<p class="callout"><strong>等腰三角形的两个底角相等。</strong>对折后两半完全重合，两个底角也就一样大。</p>
+<h3>用 180° 算角</h3>
+<div class="rule-grid">
+<article class="rule">
+<h3>知道顶角，求底角</h3>
+<p>底角 =（180° − 顶角）÷ 2</p>
+<div class="formula-steps" role="group" aria-label="例题：顶角 50 度">
+<p>顶角 50°：180° − 50° = 130°</p>
+<p>130° ÷ 2 = 65°，每个底角 65°</p>
+</div>
+</article>
+<article class="rule">
+<h3>知道底角，求顶角</h3>
+<p>顶角 = 180° − 底角 × 2</p>
+<div class="formula-steps" role="group" aria-label="例题：底角 35 度">
+<p>底角 35°：35° × 2 = 70°</p>
+<p>180° − 70° = 110°，顶角 110°</p>
+</div>
+</article>
+</div>
+<p>验算：50° + 65° + 65° = 180°；110° + 35° + 35° = 180°。顶角是 90° 时，底角是（180° − 90°）÷ 2 = 45°，这叫<strong>等腰直角三角形</strong>。两个底角加起来要小于 180°，所以底角一定是锐角。</p>
+<h3>等边三角形</h3>
+<div class="geo-row">
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 225" role="img" aria-label="一个等边三角形，三条边各有一条短线表示相等，三个角都标着 60 度。">
+<polygon class="tri third" points="70,190 230,190 150,51.4"/>
+<line class="tick" x1="102.2" y1="116.2" x2="117.8" y2="125.2"/>
+<line class="tick" x1="182.2" y1="125.2" x2="197.8" y2="116.2"/>
+<line class="tick" x1="150" y1="181" x2="150" y2="199"/>
+<path class="arc angle-1" d="M92,190 A22,22 0 0 0 81,170.9"/>
+<path class="arc angle-1" d="M219,170.9 A22,22 0 0 0 208,190"/>
+<path class="arc angle-1" d="M139,70.4 A22,22 0 0 0 161,70.4"/>
+<text x="104" y="178" text-anchor="middle" font-size="14">60°</text>
+<text x="196" y="178" text-anchor="middle" font-size="14">60°</text>
+<text x="150" y="100" text-anchor="middle" font-size="14">60°</text>
+</svg>
+<figcaption>三条边相等，三个角也相等</figcaption>
+</figure>
+<div>
+<p>三条边都相等的三角形叫<strong>等边三角形</strong>（又叫正三角形）。怎么对折都重合，所以三个角一样大：180° ÷ 3 = <strong>60°</strong>。</p>
+<p class="callout">等边三角形也有两条边相等，所以<strong>等边三角形也是等腰三角形</strong>。反过来，等腰三角形不一定是等边三角形。</p>
+</div>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">04 · 实验台</span>
+<h2>变一变，折一折</h2>
+<p>拖动滑杆改变顶角，再按“沿对称轴对折”。<strong>任务：对折一次；找到三条边都相等的等腰三角形；找到底角是 45° 的等腰三角形。</strong></p>
+<div class="geo-lab" data-fold-lab data-checkpoint data-checkpoint-id="fold-lab">
+<svg class="geo-svg" data-fold-svg viewBox="0 0 400 280" role="img" aria-label="等腰三角形对折实验台"></svg>
+<div class="lab-row"><label for="fold-apex">顶角：<output data-fold-apex-label>40°</output></label><input id="fold-apex" type="range" min="20" max="160" step="10" value="40" data-fold-apex></div>
+<div class="lab-buttons"><button class="primary-button" type="button" data-fold-toggle aria-pressed="false">沿对称轴对折</button></div>
+<p class="lab-readout" data-fold-readout aria-live="polite"></p>
+<ul class="lab-goals">
+<li data-goal="fold">对折一次，看两个底角是不是重合</li>
+<li data-goal="equilateral">找到三条边都相等的等腰三角形</li>
+<li data-goal="right-45">找到底角是 45° 的等腰三角形</li>
+</ul>
+<p class="feedback" data-lab-feedback aria-live="polite">完成三个小任务后，就能完成这项活动。</p>
+<button class="primary-button" type="button" data-complete-checkpoint data-completed-label="已完成对折实验 ✓" disabled aria-disabled="true">完成对折实验</button>
+</div>
+<p class="source-note">图中竖直的虚线是对称轴。实验台里两条腰的长度不变，只改变顶角；顶角每次变 10°，两个底角都是整度数。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">05 · 找一找</span>
+<h2>用底角相等想一想</h2>
+<div class="quiz-list">
+<article class="quiz-card" data-quiz data-quiz-id="base-from-top" data-checkpoint data-checkpoint-id="quiz-base-from-top">
+<p class="quiz-prompt">等腰三角形的顶角是 80°，每个底角是多少度？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！180° − 80° = 100°，100° ÷ 2 = 50°。验算：80° + 50° + 50° = 180°。">50°</button>
+<button class="choice" type="button" data-choice data-hint="验算一下：80° + 40° + 40° = 160°，还不到 180°。">40°</button>
+<button class="choice" type="button" data-choice data-hint="验算一下：80° + 60° + 60° = 200°，超过 180° 了。">60°</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+<article class="quiz-card" data-quiz data-quiz-id="equilateral-isosceles" data-checkpoint data-checkpoint-id="quiz-equilateral-isosceles">
+<p class="quiz-prompt">下面哪一句话是对的？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="等边三角形三条边都相等，当然就有两条边相等。再想想等腰三角形是怎样定义的。">等边三角形不是等腰三角形</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！等边三角形三条边都相等，其中任意两条边相等，所以它也是等腰三角形。">等边三角形也是等腰三角形</button>
+<button class="choice" type="button" data-choice data-hint="顶角 40° 的三角旗是等腰三角形，可它的底比腰短，三条边并不都相等。">等腰三角形都是等边三角形</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">06 · 练习</span>
+<h2>从模仿到会用</h2>
+<p>度数只填数字，“°”已经写好。可以在纸上先算再填。</p>
+<form data-mastery-stage data-milestone-id="practice" data-checkpoint data-checkpoint-id="practice" data-hint="有错的空已经标出。求底角：先 180 − 顶角，再 ÷ 2；求顶角：先底角 × 2，再用 180 去减。第 6 题把两个底角加起来，和 180 比一比。" data-success="这组都对了！接下来合上提示，用新题独立检查。">
+<p class="mini-label">A · 模仿：知道顶角，求底角</p>
+<div class="exercise"><label for="practice-1">1. 等腰三角形的顶角是 40°，每个底角是 <input class="blank" id="practice-1" name="practice-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第1空，度数" data-correct="70">°</label></div>
+<div class="exercise"><label for="practice-2">2. 等腰三角形的顶角是 120°，每个底角是 <input class="blank" id="practice-2" name="practice-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第2空，度数" data-correct="30">°</label></div>
+<p class="mini-label">B · 应用：反过来求，或用等边三角形</p>
+<div class="exercise"><label for="practice-3">3. 等腰三角形的底角是 70°，顶角是 <input class="blank" id="practice-3" name="practice-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第3空，度数" data-correct="40">°</label></div>
+<div class="exercise"><label for="practice-4">4. 等腰三角形的底角是 45°，顶角是 <input class="blank" id="practice-4" name="practice-4" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第4空，度数" data-correct="90">°</label></div>
+<div class="exercise"><label for="practice-5">5. 等边三角形的每个角是 <input class="blank" id="practice-5" name="practice-5" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第5空，度数" data-correct="60">°</label></div>
+<p class="mini-label">C · 挑战</p>
+<div class="exercise"><label for="practice-6">6. 有人说他画了一个底角是 95° 的等腰三角形。这样的三角形</label> <select class="blank" id="practice-6" name="practice-6" required data-correct="画不出来"><option value="">选一选</option><option>画得出来</option><option>画不出来</option></select></div>
+<button class="primary-button" type="submit">检查练习</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>再给一个线索</summary>
+<p>第 2 题：180 − 120 = 60，两个底角平分 60°。第 4 题：两个底角一共 90°，顶角是 180 − 90。第 6 题：两个底角一样大，95 + 95 是多少？</p>
+</details>
+<details>
+<summary>做完后核对思路</summary>
+<p>六空依次为 70、30、40、90、60、画不出来。（180 − 40）÷ 2 = 70；（180 − 120）÷ 2 = 30；180 − 70 × 2 = 40；180 − 45 × 2 = 90，这是等腰直角三角形；180 ÷ 3 = 60；两个 95° 的底角加起来 190°，已经超过 180°。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">07 · 独立检查</span>
+<h2>合上提示，再试新题</h2>
+<p>先在纸上算，再填答案。不看上面的讲解。</p>
+<form data-mastery-stage data-milestone-id="independent" data-checkpoint data-checkpoint-id="independent" data-hint="有错的空已经标出。先想清楚已知的是顶角还是底角；算完把三个角加起来验算，看是不是 180。" data-success="四题都对！最后，把理由讲给陪学者听。">
+<div class="exercise"><label for="independent-1">1. 等腰三角形的顶角是 100°，每个底角是 <input class="blank" id="independent-1" name="independent-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第1空，度数" data-correct="40">°</label></div>
+<div class="exercise"><label for="independent-2">2. 等腰三角形的底角是 25°，顶角是 <input class="blank" id="independent-2" name="independent-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第2空，度数" data-correct="130">°</label></div>
+<div class="exercise"><label for="independent-3">3. 等腰直角三角形的每个底角是 <input class="blank" id="independent-3" name="independent-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第3空，度数" data-correct="45">°</label></div>
+<div class="exercise"><label for="independent-4">4. 一个三角形三条边都相等，它的每个角是 <input class="blank" id="independent-4" name="independent-4" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第4空，度数" data-correct="60">°</label></div>
+<button class="primary-button" type="submit">检查独立题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<form class="retrieval-form spaced-top" data-teachback-form data-milestone-id="explanation" data-checkpoint data-checkpoint-id="explanation" data-hint="请先让孩子不看提示讲一遍，再由陪学者按下面两点核对后勾选。" data-success="讲清楚了！今天的目标完成。隔两三天用纸笔版 C 区再检查一次。">
+<div class="callout"><strong>讲给陪学者听：</strong>为什么等腰三角形的两个底角相等？如果顶角是 70°，底角怎么算？</div>
+<label class="check-row"><input type="checkbox" name="explained">孩子独立讲到两点：① 沿对称轴对折，两条腰重合，两个底角也重合，所以相等；② 180° − 70° = 110°，两个底角平分，110° ÷ 2 = 55°。</label>
+<button class="primary-button" type="submit">陪学者确认</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>做完后核对思路</summary>
+<p>四题依次为 40、130、45、60。（180 − 100）÷ 2 = 40；180 − 25 × 2 = 130；（180 − 90）÷ 2 = 45；180 ÷ 3 = 60。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">08 · 反馈与下一步</span>
+<h2>错在哪一步，就回到哪一步</h2>
+<ul>
+<li><strong>底角算成 180 − 顶角</strong>（忘了 ÷ 2）：回看视频“算一算”第一幕，剩下的度数要两个底角平分。</li>
+<li><strong>顶角算成 180 − 底角</strong>（只减了一个底角）：回看“算一算”第二幕，两个底角都要减掉。</li>
+<li><strong>认错底角</strong>（以为下面的角才是底角）：回看“认一认”，底角在底边的两端。</li>
+<li><strong>以为等边三角形不是等腰三角形</strong>：回看“等边”一段的最后一幕。</li>
+</ul>
+<p>四个独立题全对并且讲清理由，就可以进入<a href="0005-triangle-area.html">第 5 课：两个三角形拼一拼</a>，学三角形的面积。隔两三天，用<a href="../printable/0004-isosceles-equilateral-angles.html">纸笔版的 C 区新题</a>再检查一次；整个单元的掌握标准见<a href="../reference/triangle-theorems-list.html#mastery">定理清单</a>。</p>
+<p>有哪里没看懂，回来告诉教学助手：“我在第 4 课，卡在……”，并把你算的式子抄下来。</p>
+<p class="source-note">推荐观看：国家中小学智慧教育平台<a href="https://basic.smartedu.cn/syncClassroom/classActivity?activityId=37b746c7-10d1-c82f-6ef1-bee45a13e963">“三角形的分类”同步课（人教版四年级下册）</a>，老师用测量和对折得出等腰三角形两个底角相等、等边三角形每个角 60°；播放可能需要家长账号登录。陪学者选读：<a href="https://www.mathsisfun.com/triangle.html">Math is Fun · Triangles</a>（等边三角形“Three equal angles, always 60°”，等腰三角形“Two equal angles”）。人教版四年级下册 p.62 给出等腰、等边三角形的定义和“等边三角形也是等腰三角形”，并让学生量一量各个角；课标把“等腰三角形的两个底角相等”作为初中定理证明，本课只用对折和测量直观得出。核验日期：2026-10-18；动画、情境和题目为原创，英文材料不要求孩子阅读。</p>
+</section>
+</main>
+<footer class="lesson-footer">
+<p>本机只保存活动完成标记；不上传作答。先会解释，再进入下一课。</p><a href="../printable/0004-isosceles-equilateral-angles.html">打开纸笔版</a> · <a href="../reference/triangle-theorems-list.html">查看定理清单</a> · <a href="0005-triangle-area.html">下一课：两个三角形拼一拼</a>
+</footer>
+<div class="action-row screen-only">
+<button type="button" class="secondary-button" data-reset-progress>清除本课活动进度</button>
+</div>
+</div>
+</body>
+</html>

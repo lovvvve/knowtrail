@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸笔课程 1 · 拉不动的三角形｜知径</title>
+<meta name="description" content="三角形稳定性的独立纸笔课程：视频分镜、框架判断与画斜杆练习、独立检查和答案页，适配 A4 黑白打印。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .paper-page .geo-figure svg { max-width: 26rem; }
+  .paper-page .geo-figure.small svg { max-width: 14rem; }
+  .judge-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .judge-table th, .judge-table td { padding: .35rem .5rem; border: 1px solid var(--line); text-align: center; }
+  .judge-table td.blank-cell { height: 2.2rem; }
+  .c-list { list-style: none; padding-left: 0; }
+  @media print {
+    .judge-table th, .judge-table td { border-color: #555; }
+    .paper-page .geo-figure svg { max-width: 11cm; }
+    .paper-page .geo-figure.small svg { max-width: 6.5cm; }
+  }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+</head>
+<body data-lesson-id="triangle-print-1"><a class="skip-link" href="#worksheet-main">跳到纸笔课程</a>
+<main id="worksheet-main" class="reference-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="../lessons/0001-triangle-stability.html">01 拉不动的三角形</a><a href="../lessons/0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="../lessons/0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="../lessons/0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="../lessons/0005-triangle-area.html">05 两个三角形拼一拼</a><a href="../lessons/0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="../lessons/0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<div class="screen-only">
+<p>本材料不看网页也能独立学完第 1 课。共 4 页：学习页、练习页、独立检查、答案。可只打印第 1–3 页，把第 4 页交给陪学者。</p>
+<button type="button" class="primary-button" data-print>打印 A4 材料</button>
+</div>
+<noscript>
+<p>也可用浏览器的打印菜单打印。</p>
+</noscript>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 三角形的定理 · 01 · 学习页 1 / 4</p>
+<h1>拉不动的三角形</h1>
+<p>目标：你能说清三角形框为什么推不动、四边形框为什么一推就歪，以及加一根斜杆为什么就不歪了。</p>
+</header>
+<h2>先热身</h2>
+<figure class="geo-figure small">
+<svg class="geo-svg" viewBox="0 0 440 120" role="img" aria-label="四个图形：①由四条线段围成；②由三条线段围成，没有缺口；③三条线段中有一处没连上；④有一条边是弯的。">
+<polygon class="tri third" points="15,100 95,100 85,30 25,45"/>
+<text x="55" y="118" text-anchor="middle">①</text>
+<polygon class="tri" points="125,100 205,100 150,25"/>
+<text x="165" y="118" text-anchor="middle">②</text>
+<path d="M235,100 H315 L280,25 L262,62" fill="none" stroke="#172033" stroke-width="3" stroke-linejoin="round"/>
+<text x="275" y="118" text-anchor="middle">③</text>
+<path class="tri alt" d="M345,100 H425 L385,25 Q350,50 345,100 Z"/>
+<text x="385" y="118" text-anchor="middle">④</text>
+</svg>
+</figure>
+<p>上面的三角形是 ____ 号。三角形有 ____ 条边、____ 个角、____ 个顶点。</p>
+<p class="source-note">补救：三角形由三条直的线段围成，首尾相连，没有缺口。有缺口、有弯边、有四条边的都不是三角形。</p>
+<h2>看分镜：果果搭喂食架</h2>
+<p>这一页就是网页动画视频的内容。照着顺序读，把空填上。</p>
+<ol class="storyboard">
+<li>果果用 4 根一样长的小棒，在四个角上各钉一个钉子，钉成一个正方形框。</li>
+<li>推一推：框子歪了！四根小棒的长度 ____（变了／没变），变的是 ____。</li>
+<li>同样这四根小棒，能拼出 ____ 种形状（一／很多）。</li>
+<li>果果再用 3 根小棒钉一个三角形框，推一推：推 ____ 动。</li>
+<li>三根小棒的长度定了，只能围成 ____ 种形状。这叫三角形的 ____ 性。</li>
+<li>不是因为三角形更硬：软纸片剪的三角形一压照样会弯。稳定说的是 ____ 变不了。</li>
+<li>把歪了的正方形框扶正，斜着加一根小棒，分成 ____ 个三角形，就推不动了。</li>
+<li>塔吊、空调外机支架、屋顶木架都藏着三角形，为的是让架子不变形。</li>
+</ol>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 460 130" role="img" aria-label="左：三角形框，标着推不动；中：正方形框被推成歪的形状，虚线是原来的样子，标着一推就歪；右：加了一根斜杆的正方形框，标着加斜杆就不歪。">
+<polygon class="tri" points="15,105 115,105 60,25"/>
+<text x="65" y="125" text-anchor="middle">推不动</text>
+<polygon class="tri ghost" points="160,105 240,105 240,25 160,25"/>
+<polygon class="tri alt" points="160,105 240,105 280,35.7 200,35.7"/>
+<text x="220" y="125" text-anchor="middle">一推就歪</text>
+<polygon class="tri alt" points="340,105 420,105 420,25 340,25"/>
+<line x1="340" y1="105" x2="420" y2="25" stroke="#172033" stroke-width="3"/>
+<text x="380" y="125" text-anchor="middle">加斜杆就不歪</text>
+</svg>
+</figure>
+<p><strong>记住：</strong>三条边的长度定了，三角形的形状就定了，拉不动；四边形边长不变、角能变，一拉就变形；加一根斜杆分成两个三角形，就稳了。</p>
+<footer>下一页是练习。预计 12–15 分钟，可分两次完成。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 01 · 练习页 2 / 4</p>
+<h1>会不会变形</h1>
+</header>
+<h2>A · 模仿：推一推会变形吗？</h2>
+<p>每个框都是用小棒在角上钉一个钉子做成的。会变形写“会”，不会变形写“不会”。</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 520 115" role="img" aria-label="五个框：①三角形框；②梯形框；③加了一根斜杆的正方形框；④歪的四边形框；⑤从一个顶点加了两根斜杆的五边形框。">
+<polygon class="tri" points="20,90 90,90 70,15"/>
+<text x="55" y="110" text-anchor="middle">①</text>
+<polygon class="tri alt" points="115,90 205,90 180,35 140,35"/>
+<text x="160" y="110" text-anchor="middle">②</text>
+<polygon class="tri alt" points="240,90 310,90 310,20 240,20"/>
+<line x1="240" y1="90" x2="310" y2="20" stroke="#172033" stroke-width="3"/>
+<text x="275" y="110" text-anchor="middle">③</text>
+<polygon class="tri alt" points="340,90 410,90 430,35 360,35"/>
+<text x="385" y="110" text-anchor="middle">④</text>
+<polygon class="tri third" points="475,12 511.1,38.3 497.3,80.7 452.7,80.7 438.9,38.3"/>
+<line x1="475" y1="12" x2="497.3" y2="80.7" stroke="#172033" stroke-width="3"/>
+<line x1="475" y1="12" x2="452.7" y2="80.7" stroke="#172033" stroke-width="3"/>
+<text x="475" y="110" text-anchor="middle">⑤</text>
+</svg>
+</figure>
+<table class="judge-table">
+<thead><tr><th scope="col">框</th><th scope="col">①</th><th scope="col">②</th><th scope="col">③</th><th scope="col">④</th><th scope="col">⑤</th></tr></thead>
+<tbody><tr><th scope="row">会不会变形</th><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr></tbody>
+</table>
+<h2>B · 应用</h2>
+<ol>
+<li>在下面两个框上，用直尺画出<strong>最少</strong>的斜杆，让它们推不动。长方形框要画 ____ 根，五边形框要画 ____ 根。
+<figure class="geo-figure small">
+<svg class="geo-svg" viewBox="0 0 300 110" role="img" aria-label="一个长方形框和一个五边形框，都还没有斜杆。">
+<polygon class="tri alt" points="15,95 145,95 145,20 15,20"/>
+<polygon class="tri third" points="225,10 271.4,43.8 253.7,98.4 196.3,98.4 178.6,43.8"/>
+</svg>
+</figure></li>
+<li>写出两个生活中用三角形让架子不变形的例子：____________、____________。</li>
+<li>小区门口的伸缩门能拉长、缩短。它用的是哪种图形容易变形？____________</li>
+</ol>
+<h2>想一想</h2>
+<p>为什么不能说“三角形框推不动，是因为三角形更硬”？用一句话写下来。</p>
+<div class="write-line"></div>
+<div class="write-line"></div>
+<h2>居家小实验（可选，成人协助）</h2>
+<p>用毛线或扭扭棒穿吸管，做一个三角形框、一个四边形框。剪吸管由成人来做，扭扭棒的铁丝头要往里弯好。推一推，记下结果：</p>
+<table class="judge-table">
+<thead><tr><th scope="col">推三角形框</th><th scope="col">推四边形框</th><th scope="col">给四边形框加一根斜吸管再推</th></tr></thead>
+<tbody><tr><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr></tbody>
+</table>
+<footer>下一页是独立检查：不看第 1–2 页，答案另页。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 01 · 独立检查 3 / 4</p>
+<h1>C 区 · 自己完成</h1>
+<p>不看前面的讲解和答案。</p>
+</header>
+<ol class="c-list">
+<li><strong>C1.</strong> 一个正方形框被推成了歪歪的形状。四根小棒的长度 ____（变了／没变）。</li>
+<li><strong>C2.</strong> 书架的侧面是一个长方形框，一推就晃。在图上用直尺画一根斜杆，让它不再晃。
+<figure class="geo-figure small">
+<svg class="geo-svg" viewBox="0 0 160 130" role="img" aria-label="一个竖着的长方形框，表示书架的侧面。">
+<polygon class="tri alt" points="30,120 110,120 110,10 30,10"/>
+<line x1="30" y1="65" x2="110" y2="65" stroke="#172033" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>
+</figure></li>
+<li><strong>C3.</strong> 自行车的车架做成三角形，主要是因为（　　）。<br>A. 三角形更硬　　B. 三角形的形状不容易变　　C. 三角形更好看</li>
+<li><strong>C4.</strong> 下面哪个框推一推<strong>不会</strong>变形？（　　）
+<figure class="geo-figure small">
+<svg class="geo-svg" viewBox="0 0 330 105" role="img" aria-label="三个框：①梯形框；②加了一根斜杆的梯形框；③五边形框。">
+<polygon class="tri alt" points="10,85 100,85 75,25 35,25"/>
+<text x="55" y="102" text-anchor="middle">①</text>
+<polygon class="tri alt" points="120,85 210,85 185,25 145,25"/>
+<line x1="120" y1="85" x2="185" y2="25" stroke="#172033" stroke-width="3"/>
+<text x="165" y="102" text-anchor="middle">②</text>
+<polygon class="tri third" points="275,10 308.3,34.2 295.6,73.3 254.4,73.3 241.7,34.2"/>
+<text x="275" y="102" text-anchor="middle">③</text>
+</svg>
+</figure></li>
+</ol>
+<h2>讲给陪学者听</h2>
+<p>为什么三角形框推不动，四边形框一推就歪？加一根斜杆以后为什么就推不动了？</p>
+<p>□ 陪学者确认：孩子没看提示，讲到“三条边长度定了，形状就定了”（没有说成“更硬”），并讲到“斜杆把四边形分成两个三角形”。</p>
+<h2>反馈与下一步</h2>
+<p>本课：C1–C4 全对，并且讲清楚，就可以进入第 2 课。有错时先想清楚是“分不清哪些框会变形”“以为三角形更硬”还是“不会加斜杆”，回到第 1 页对应的分镜补救，再换一题检查。</p>
+<p>全单元：学完第 5 课隔两三天，完成第 1–5 课纸笔版的 C 区，掌握标准见定理清单。</p>
+<footer>说不清的地方，回来告诉教学助手你的想法，也可以把做的框拍下来。看过答案后再做的题不算独立掌握。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 01 · 答案页 4 / 4 · 可单独保管</p>
+<h1>答案与解释</h1>
+</header>
+<h2>热身与分镜</h2>
+<p>热身：② 号；3 条边、3 个角、3 个顶点。</p>
+<p>分镜：② 没变，角；③ 很多；④ 不（推不动）；⑤ 一，稳定；⑥ 形状；⑦ 两。</p>
+<h2>A · 模仿</h2>
+<p>① 不会　② 会　③ 不会　④ 会　⑤ 不会。规律：框里面全部分成三角形，就推不动；还有四边形、五边形的地方就会变形。④ 已经歪了，还能继续变形。</p>
+<h2>B · 应用</h2>
+<p>1. 长方形框 1 根（连接相对的两个角）；五边形框 2 根（从一个顶点连到两个不相邻的顶点，分成 3 个三角形）。画在别的位置，只要把框全部分成三角形也对。</p>
+<p>2. 例如：塔吊、空调外机支架、屋顶木架、电线杆的斜撑、斜拉桥。说出其他真的用三角形支撑的架子也对。</p>
+<p>3. 四边形。</p>
+<p>想一想：三角形和四边形可以用一样的小棒，软纸片做的三角形照样会被压弯。推不动是因为三条边长度定了，形状就定了。接受孩子自己的说法，只要讲到“形状变不了”。</p>
+<h2>C · 独立检查</h2>
+<p>C1 没变（变的是角）。C2 从一个角到相对的角画一根斜线，把长方形分成两个三角形。C3 B。C4 ②（斜杆把梯形分成两个三角形）。</p>
+<p>口头解释核对要点：讲到“长度定了形状就定了”和“分成三角形”即可，措辞不限；说成“三角形更硬”需要回看分镜第 6 格。</p>
+<h2>怎样用错误帮助下一步</h2>
+<p>分不清会不会变形：数一数框里面是不是全是三角形。以为三角形更硬：想一想软纸片三角形。不会加斜杆：斜杆要连接两个不相邻的角，把图形切成三角形。补救后换一个新框再判断。</p>
+<footer>概念依据：人教版四年级下册 p.59“三角形具有稳定性”；《义务教育数学课程标准（2022 年版）》第四学段“了解三角形的稳定性”“了解四边形的不稳定性”。核验：2026-10-18。情境与题目为原创。<br>网页对应：<a href="../lessons/0001-triangle-stability.html">第 1 课</a> · <a href="../reference/triangle-theorems-list.html">定理清单</a>
+</footer>
+</section>
+</main>
+</body>
+</html>

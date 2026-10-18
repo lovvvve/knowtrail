@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸笔课程 6 · 形状变了，面积没变｜知径</title>
+<meta name="description" content="拓展课：等底等高的三角形面积相等的独立纸笔课程：视频分镜、在平行线间画等积三角形、钝角三角形的高、独立检查和答案页，适配 A4 黑白打印。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .draw-grid { display: block; width: 100%; max-width: 120mm; height: auto; }
+  .grid-strong { stroke: #8a93a6; stroke-width: 1; }
+  .rail { stroke: #172033; stroke-width: 1.6; stroke-dasharray: 6 4; }
+  .c-item { break-inside: avoid; }
+  @media print {
+    .paper-page .geo-figure svg { max-width: 80mm; }
+    .paper-page .geo-figure svg.small { max-width: 56mm; }
+    .paper-page .storyboard li { padding-block: .35rem; font-size: 10pt; }
+  }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+</head>
+<body data-lesson-id="triangle-print-6"><a class="skip-link" href="#worksheet-main">跳到纸笔课程</a>
+<main id="worksheet-main" class="reference-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="../lessons/0001-triangle-stability.html">01 拉不动的三角形</a><a href="../lessons/0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="../lessons/0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="../lessons/0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="../lessons/0005-triangle-area.html">05 两个三角形拼一拼</a><a href="../lessons/0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="../lessons/0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<div class="screen-only">
+<p>本材料不看网页也能独立学完第 6 课（拓展课）。共 4 页：学习页、练习页、独立检查、答案。可只打印第 1–3 页，把第 4 页交给陪学者。</p>
+<button type="button" class="primary-button" data-print>打印 A4 材料</button>
+</div>
+<noscript>
+<p>也可用浏览器的打印菜单打印。</p>
+</noscript>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 三角形的定理 · 06 · 学习页 1 / 4 · 拓展</p>
+<h1>形状变了，面积没变</h1>
+<p>目标：你能说清底相等、高也相等的三角形面积相等，形状可以不同；能在两条平行线之间画出面积相等的不同三角形；知道三角形面积是等底等高平行四边形的一半。</p>
+</header>
+<h2>先热身</h2>
+<p>① 底 4 厘米、高 6 厘米的三角形，面积是 ____ 平方厘米　② 底 4 厘米、高 6 厘米的平行四边形，面积是 ____ 平方厘米</p>
+<p class="source-note">补救：三角形面积 = 底 × 高 ÷ 2；平行四边形能剪拼成长方形，面积 = 底 × 高（见第 5 课）。两条平行线之间画垂直的线段，长度处处相等。</p>
+<h2>看分镜：果果移顶点</h2>
+<p>这一页就是网页动画视频的内容。照着顺序读，把空填上。</p>
+<ol class="storyboard">
+<li>下面的线上有一条底，长 6 厘米；上面画一条和它平行的线，两条线相距 4 厘米。</li>
+<li>顶点放在上面的线上：面积 = 6 × 4 ÷ 2 = ____ 平方厘米。</li>
+<li>顶点沿上面的线往右滑，形状变歪了。高还是 ____ 厘米，面积还是 ____ 平方厘米。</li>
+<li>顶点滑到底的外面：先把底 ______，高画在三角形外面，还是 4 厘米，面积 ______。</li>
+<li>拼上一个一样的三角形，成了等底等高的平行四边形：6 × 4 = 24 平方厘米。三角形是它的 ______。</li>
+<li>顶点移到更高的线上，高变成 6 厘米：面积 = 6 × 6 ÷ 2 = ____ 平方厘米，变大了。</li>
+</ol>
+<figure class="geo-figure">
+<svg viewBox="0 0 320 150" role="img" aria-label="两条平行虚线之间，三个三角形共用下面同一条底，顶点都在上面那条线上；三号的顶点在底的右端外面，它的高画在外面，底用虚线延长。">
+<line class="rail" x1="10" y1="40" x2="310" y2="40"/>
+<line class="rail" x1="10" y1="100" x2="310" y2="100"/>
+<polygon class="tri" points="100,100 190,100 120,40"/>
+<polygon class="tri alt" style="fill-opacity:.7" points="100,100 190,100 175,40"/>
+<polygon class="tri third" style="fill-opacity:.6" points="100,100 190,100 270,40"/>
+<line x1="270" y1="40" x2="270" y2="100" stroke="#172033" stroke-width="2" stroke-dasharray="5 4"/>
+<path class="right-mark" d="M262,100 V92 H270"/>
+<text x="120" y="32" text-anchor="middle" font-size="13">①</text>
+<text x="175" y="32" text-anchor="middle" font-size="13">②</text>
+<text x="270" y="32" text-anchor="middle" font-size="13">③</text>
+<text x="145" y="118" text-anchor="middle" font-size="12">同一条底</text>
+<text x="290" y="75" text-anchor="middle" font-size="12">高</text>
+</svg>
+<figcaption>底相同，顶点都在上面的平行线上，高也相同：三个三角形面积相等。</figcaption>
+</figure>
+<div class="rule">
+<p><strong>等底等高的三角形面积相等</strong>，形状可以很不一样。三角形面积是和它等底等高的平行四边形面积的一半。</p>
+<p>两千年前的《九章算术》说“半广以乘正从”：广是底，正从是高，用底的一半乘高，和底 × 高 ÷ 2 是一回事。</p>
+</div>
+<footer>下一页是练习。预计 12–15 分钟，可分两次完成。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 06 · 练习页 2 / 4</p>
+<h1>先模仿，再应用</h1>
+</header>
+<h2>A · 模仿：画两个面积相等的三角形（每格代表 1 厘米）</h2>
+<p>下图两条虚线互相平行，三角形的底 4 厘米、高 3 厘米。在上面那条虚线上另选两个点当顶点，画出两个形状不同、底不变的三角形。</p>
+<svg class="draw-grid" viewBox="0 0 280 110" role="img" aria-label="方格纸，横 14 格，竖 5 格。下面一条虚线上有一段 4 格长的底，上面相距 3 格处有一条平行虚线，已经画好一个顶点在底正上方的三角形。">
+<defs><pattern id="p6-ag" width="20" height="20" patternUnits="userSpaceOnUse" x="0" y="5"><path d="M20,0 H0 V20" fill="none" class="grid-line grid-strong"/></pattern></defs>
+<rect x="0" y="5" width="280" height="100" fill="url(#p6-ag)"/>
+<path d="M280,5 V105 H0" fill="none" class="grid-line grid-strong"/>
+<line class="rail" x1="0" y1="85" x2="280" y2="85"/>
+<line class="rail" x1="0" y1="25" x2="280" y2="25"/>
+<polygon class="tri" points="100,85 180,85 140,25"/>
+<line x1="100" y1="85" x2="180" y2="85" stroke="#172033" stroke-width="4"/>
+</svg>
+<ol>
+<li>画好的三角形面积 = ____ × ____ ÷ 2 = ____ 平方厘米。</li>
+<li>你画的两个三角形，面积各是 ____ 平方厘米，因为底和 ____ 都没变。</li>
+</ol>
+<h2>B · 应用</h2>
+<div class="paper-grid">
+<figure class="geo-figure">
+<svg class="small" viewBox="0 0 200 120" role="img" aria-label="一个钝角三角形，底标着 4 厘米，顶点在底的右端外面上方，离底所在直线 6 厘米。高还没有画。">
+<polygon class="tri" points="30,105 90,105 130,15"/>
+<line x1="30" y1="105" x2="90" y2="105" stroke="#172033" stroke-width="4"/>
+<circle cx="130" cy="15" r="3" class="dot"/>
+<text x="60" y="119" text-anchor="middle" font-size="13">底 4 厘米</text>
+<text x="140" y="20" font-size="12">顶点</text>
+</svg>
+<figcaption>顶点离底所在的直线 6 厘米。</figcaption>
+</figure>
+<ol>
+<li>用虚线把底延长，再从顶点画出高。</li>
+<li>这个三角形的面积 = ____________ = ____ 平方厘米。</li>
+</ol>
+</div>
+<h2>判断：对的打 ✓，错的打 ✗</h2>
+<ol>
+<li>等底等高的三角形，形状一定相同。（　）</li>
+<li>三角形面积是和它等底等高的平行四边形面积的一半。（　）</li>
+<li>面积相等的三角形，一定等底等高。（　）</li>
+</ol>
+<h2>想一想</h2>
+<p>顶点沿着平行线滑动，面积为什么不变？用一句话写下来。</p>
+<div class="write-line"></div>
+<div class="write-line"></div>
+<footer>下一页是独立检查：不看第 1–2 页，答案另页。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 06 · 独立检查 3 / 4</p>
+<h1>C 区 · 自己完成</h1>
+<p>不看前面的讲解和答案。先列算式，再写结果。</p>
+</header>
+<div class="paper-grid c-item">
+<figure class="geo-figure">
+<svg class="small" viewBox="0 0 280 120" role="img" aria-label="两条平行虚线相距 5 厘米，三角形甲、乙、丙共用下面一条 6 厘米长的底，顶点都在上面那条线上。">
+<line class="rail" x1="10" y1="25" x2="270" y2="25"/>
+<line class="rail" x1="10" y1="100" x2="270" y2="100"/>
+<polygon class="tri" style="fill-opacity:.6" points="100,100 190,100 40,25"/>
+<polygon class="tri alt" style="fill-opacity:.6" points="100,100 190,100 150,25"/>
+<polygon class="tri third" style="fill-opacity:.6" points="100,100 190,100 250,25"/>
+<text x="40" y="18" text-anchor="middle" font-size="13">甲</text>
+<text x="150" y="18" text-anchor="middle" font-size="13">乙</text>
+<text x="250" y="18" text-anchor="middle" font-size="13">丙</text>
+<text x="145" y="115" text-anchor="middle" font-size="12">底 6 厘米</text>
+</svg>
+<figcaption>两条平行线相距 5 厘米。</figcaption>
+</figure>
+<p>C1. 三角形甲、乙、丙的面积都是 ____________ = ____ 平方厘米。</p>
+</div>
+<p class="c-item">C2. 一个平行四边形底 9 厘米、高 4 厘米。和它等底等高的三角形，面积 = ____________ = ____ 平方厘米。</p>
+<p class="c-item">C3. 一个钝角三角形底 5 厘米，画在外面的高是 6 厘米，面积 = ____________ = ____ 平方厘米。</p>
+<p class="c-item">C4. 一个三角形的底 6 厘米不变，高从 3 厘米变成 6 厘米，面积从 ____ 平方厘米变成 ____ 平方厘米。</p>
+<h2>讲给陪学者听</h2>
+<p>顶点沿着平行线滑，形状变了，为什么面积不变？什么时候面积才会变？</p>
+<p>□ 陪学者确认：孩子没看提示，讲到“底没变，顶点在平行线上，高等于两条平行线的距离也没变，所以面积不变；底或高变了面积才变”。</p>
+<h2>反馈与下一步</h2>
+<p>本课：C1–C4 全对，并讲清理由，就完成了这节拓展课，可以选学第 7 课。有错时先问：底变了吗？高变了吗？再回到第 1 页对应的分镜补救，换一题检查。</p>
+<footer>说不清的地方，回来告诉教学助手你画的图和想法。看过答案后再做的题不算独立掌握。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 06 · 答案页 4 / 4 · 可单独保管</p>
+<h1>答案与解释</h1>
+</header>
+<h2>热身与分镜</h2>
+<p>热身：① 12　② 24。分镜：② 12　③ 4，12　④ 延长，不变（还是 12 平方厘米）　⑤ 一半　⑥ 18。</p>
+<h2>A · 模仿</h2>
+<p>4 × 3 ÷ 2 = 6 平方厘米。顶点画在上面那条虚线上的任何地方都对（包括底的两端外面），两个三角形面积都是 6 平方厘米，因为底和高都没变。</p>
+<h2>B · 应用</h2>
+<p>底延长到顶点的正下方，高画在三角形外面；4 × 6 ÷ 2 = 12 平方厘米。</p>
+<p>判断：① ✗（形状可以不同）　② ✓　③ ✗（例如底 4 厘米、高 6 厘米和底 6 厘米、高 4 厘米，面积都是 12 平方厘米）。</p>
+<p>想一想：底没变，顶点在平行线上，高等于两条平行线的距离也没变，所以底 × 高 ÷ 2 不变。接受孩子自己的说法。</p>
+<h2>C · 独立检查</h2>
+<p>C1 6 × 5 ÷ 2 = 15　C2 9 × 4 ÷ 2 = 18（或 36 ÷ 2）　C3 5 × 6 ÷ 2 = 15　C4 从 9 变成 18（6 × 3 ÷ 2 = 9，6 × 6 ÷ 2 = 18）。</p>
+<p>讲给陪学者听，核对要点：讲到“底和高都没变”以及“底或高变了面积才变”即可，措辞不限。</p>
+<h2>怎样用错误帮助下一步</h2>
+<p>觉得甲、乙、丙面积不同：回到分镜 ③，量一量每个三角形的高。C2 写成 36：忘了三角形只是平行四边形的一半。C3 不会：高在外面也是高，照样底 × 高 ÷ 2。补救后换一道新题核对。</p>
+<footer>概念依据：沪教版新版五年级上册 p.48–49（形状不同、面积相等的三角形；平行线间的三角形；《九章算术》“半广以乘正从”）；<a href="https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids">OpenStax Prealgebra 2e §9.4</a>。访问：2026-10-18。情境与题目为原创。<br>网页对应：<a href="../lessons/0006-same-base-same-height.html">第 6 课</a> · <a href="../reference/triangle-theorems-list.html">定理清单速查卡</a>
+</footer>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+/* Lessons 3–4: the angle / fold labs (angle-lab.js) and formula steps. */
+.geo-lab[data-angle-lab] .geo-svg,
+.geo-lab[data-fold-lab] .geo-svg { max-width: 36rem; }
+.formula-steps { margin: .4rem 0; padding: .6rem .9rem; background: var(--surface-soft); border-radius: 10px; font-size: clamp(1.05rem, 3vw, 1.3rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+.formula-steps p { margin: .2rem 0; }
+@media print {
+  .formula-steps { background: #fff; border: 1px solid #555; }
+}

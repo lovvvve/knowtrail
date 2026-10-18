@@ -63,6 +63,10 @@ body { background: #f6f4ef; }
 .lab-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
 .lab-buttons button { min-height: 44px; }
 .lab-buttons button[aria-pressed="true"] { border-color: var(--primary); background: var(--surface-soft); }
+.lab-buttons .primary-button[aria-pressed="true"] { color: #fff; background: var(--primary-dark); }
+.lab-buttons button:disabled { opacity: .55; cursor: not-allowed; }
+/* A dropdown answer that sits inside a sentence (the base style makes selects full width). */
+select.blank { display: inline-block; width: auto; min-width: 6.5rem; min-height: 44px; padding: .3rem .5rem; margin: .15rem; border: 1px solid #68766d; border-radius: 6px; background: #fff; }
 .lab-readout { min-height: 3.2em; margin: .8rem 0 0; padding: .7rem .9rem; background: var(--surface-soft); border-radius: 10px; font-weight: 700; }
 .lab-goals { margin: .8rem 0 0; padding-left: 0; list-style: none; }
 .lab-goals li { display: flex; gap: .45rem; align-items: baseline; min-height: 1.9rem; }
@@ -104,7 +108,9 @@ body { background: #f6f4ef; }
 .vstage .morph { transition: transform 1.2s cubic-bezier(.4, 0, .2, 1), d 1.2s cubic-bezier(.4, 0, .2, 1); }
 
 @media print {
+  body { background: #fff; }
   .geo-lab { border-color: #555; }
+  select.blank { border-color: #555; }
   .tri { fill: #fff; }
   .tri.alt { fill: #eee; }
   .tri.third { fill: #ddd; }

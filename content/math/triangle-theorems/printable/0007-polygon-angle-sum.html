@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸笔课程 7 · 切成三角形来数｜知径</title>
+<meta name="description" content="多边形内角和的独立纸笔课程：视频分镜、画对角线切三角形、独立检查和答案页，适配 A4 黑白打印。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .paper-page .geo-row > .geo-figure svg { max-width: 9.5rem; }
+  .draw-figure svg { max-width: 11rem; }
+  .draw-figure polygon { fill: #fff; }
+  @media print {
+    .paper-page .geo-row > .geo-figure svg { max-width: 3.6cm; }
+    .draw-figure svg { max-width: 4.6cm; }
+    .storyboard { grid-template-columns: 1fr 1fr; gap: .3rem; }
+    .storyboard li { padding: .35rem .5rem .35rem 2.6rem; font-size: 10pt; }
+    .paper-page .theorem-table td, .paper-page .theorem-table th { font-size: 10pt; }
+  }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+</head>
+<body data-lesson-id="triangle-print-7"><a class="skip-link" href="#worksheet-main">跳到纸笔课程</a>
+<main id="worksheet-main" class="reference-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="../lessons/0001-triangle-stability.html">01 拉不动的三角形</a><a href="../lessons/0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="../lessons/0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="../lessons/0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="../lessons/0005-triangle-area.html">05 两个三角形拼一拼</a><a href="../lessons/0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="../lessons/0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<div class="screen-only">
+<p>本材料不看网页也能独立学完第 7 课。共 4 页：学习页、练习页、独立检查、答案。可只打印第 1–3 页，把第 4 页交给陪学者。需要一支铅笔和一把直尺。</p>
+<button type="button" class="primary-button" data-print>打印 A4 材料</button>
+</div>
+<noscript>
+<p>也可用浏览器的打印菜单打印。</p>
+</noscript>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 三角形的定理 · 07 · 学习页 1 / 4（拓展）</p>
+<h1>切成三角形来数</h1>
+<p>目标：你能从多边形的一个顶点出发画对角线，把它切成三角形，数对个数，算出内角和，并说清为什么不是“边数 × 180°”。</p>
+</header>
+<h2>先热身</h2>
+<p>① 三角形的内角和是 ____°　② 180 × 2 = ____　③ 180 × 5 = ____</p>
+<p class="source-note">补救：180 × 5 可以拆开乘，100 × 5 = 500，80 × 5 = 400，再相加；也可以连加 5 个 180。对角线是连接多边形两个<strong>不相邻</strong>顶点的线段，连接相邻顶点的是边。</p>
+<h2>看分镜：果果切饼干</h2>
+<p>这一页就是网页动画视频的内容。照着顺序读，把空填上。</p>
+<ol class="storyboard">
+<li>四边形饼干有 4 个角。从一个顶点画一条对角线，四边形切成 ____ 个三角形。</li>
+<li>2 个三角形的角正好拼成四边形的 4 个角：2 × 180° = ____°。长方形 4 × 90° 也是 360°。</li>
+<li>五边形从同一个顶点画 ____ 条对角线，切成 3 个三角形：3 × 180° = ____°。</li>
+<li>六边形切成 ____ 个三角形，内角和是 ____°。</li>
+<li>规律：三角形个数 = 边数 − ____。因为出发的顶点连不了自己，挨着它的 2 个顶点本来就有边连着。</li>
+<li>别数错：从中间一点连到 6 个顶点，会切出 6 个三角形，但中间一整圈 ____° 不是六边形的角，要减掉。</li>
+</ol>
+<div class="geo-row">
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="四边形从顶点 A 画 1 条对角线，分成 2 个三角形。">
+<polygon class="tri" points="30,40 130,30 140,120"/>
+<polygon class="tri alt" points="30,40 140,120 25,115"/>
+<text x="100" y="68" text-anchor="middle" font-size="14">1</text>
+<text x="65" y="97" text-anchor="middle" font-size="14">2</text>
+<text x="20" y="32" text-anchor="middle" font-size="14">A</text>
+</svg>
+<figcaption>四边形：2 个三角形</figcaption>
+</figure>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="五边形从顶点 A 画 2 条对角线，分成 3 个三角形。">
+<polygon class="tri" points="80,18 139,60.8 116.4,130.2"/>
+<polygon class="tri alt" points="80,18 116.4,130.2 43.6,130.2"/>
+<polygon class="tri third" points="80,18 43.6,130.2 21,60.8"/>
+<text x="112" y="75" text-anchor="middle" font-size="14">1</text>
+<text x="80" y="98" text-anchor="middle" font-size="14">2</text>
+<text x="48" y="75" text-anchor="middle" font-size="14">3</text>
+<text x="80" y="11" text-anchor="middle" font-size="14">A</text>
+</svg>
+<figcaption>五边形：3 个三角形</figcaption>
+</figure>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="六边形从顶点 A 画 3 条对角线，分成 4 个三角形。">
+<polygon class="tri" points="80,18 133.7,49 133.7,111"/>
+<polygon class="tri alt" points="80,18 133.7,111 80,142"/>
+<polygon class="tri third" points="80,18 80,142 26.3,111"/>
+<polygon class="tri" points="80,18 26.3,111 26.3,49"/>
+<text x="116" y="69" text-anchor="middle" font-size="14">1</text>
+<text x="98" y="100" text-anchor="middle" font-size="14">2</text>
+<text x="62" y="100" text-anchor="middle" font-size="14">3</text>
+<text x="44" y="69" text-anchor="middle" font-size="14">4</text>
+<text x="80" y="11" text-anchor="middle" font-size="14">A</text>
+</svg>
+<figcaption>六边形：4 个三角形</figcaption>
+</figure>
+</div>
+<p class="callout"><strong>规律：</strong>多边形的内角和 =（边数 − 2）× 180°。只讲每个角都小于 180° 的多边形。</p>
+<footer>下一页是练习。预计 12–15 分钟，可分两次完成。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 07 · 练习页 2 / 4</p>
+<h1>画一画，数一数</h1>
+</header>
+<h2>A · 模仿：从 A 画对角线</h2>
+<p>用直尺从顶点 A 出发，连到所有不挨着 A 的顶点，再给切出的三角形标上 1、2、3……</p>
+<div class="paper-grid">
+<div class="geo-figure draw-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="一个空白四边形，左上角的顶点标着 A。">
+<polygon class="tri" points="25,30 140,45 125,125 35,115"/>
+<text x="16" y="24" text-anchor="middle" font-size="14">A</text>
+</svg>
+<p>四边形：画 ____ 条对角线，切成 ____ 个三角形，内角和 ____ × 180° = ____°</p>
+</div>
+<div class="geo-figure draw-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="一个空白六边形，最上面的顶点标着 A。">
+<polygon class="tri" points="80,18 133.7,49 133.7,111 80,142 26.3,111 26.3,49"/>
+<text x="80" y="11" text-anchor="middle" font-size="14">A</text>
+</svg>
+<p>六边形：画 ____ 条对角线，切成 ____ 个三角形，内角和 ____ × 180° = ____°</p>
+</div>
+</div>
+<h2>B · 应用</h2>
+<div class="paper-grid">
+<div class="geo-figure draw-figure">
+<svg class="geo-svg" viewBox="0 0 160 150" role="img" aria-label="一个空白七边形，最上面的顶点标着 A。">
+<polygon class="tri" points="80,18 128.5,41.3 140.4,93.8 106.9,135.9 53.1,135.9 19.6,93.8 31.5,41.3"/>
+<text x="80" y="11" text-anchor="middle" font-size="14">A</text>
+</svg>
+<p>1. 七边形：画 ____ 条对角线，切成 ____ 个三角形，内角和 ____°</p>
+</div>
+<div>
+<ol start="2">
+<li>八边形的内角和是 ____°。</li>
+<li>一个四边形的三个角是 60°、120°、100°，第四个角是 ____°。</li>
+<li>正方形 4 个角都是直角：4 × 90° = ____°，和第 A 题四边形的内角和一样吗？____</li>
+<li>挑战：一个多边形的内角和是 540°，它是 ____ 边形。</li>
+</ol>
+</div>
+</div>
+<h2>想一想</h2>
+<p>为什么六边形切出的三角形是 4 个，不是 6 个？用一句话写下来。</p>
+<div class="write-line"></div>
+<div class="write-line"></div>
+<footer>下一页是独立检查：不看第 1–2 页，答案另页。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 07 · 独立检查 3 / 4</p>
+<h1>C 区 · 自己完成</h1>
+<p>不看前面的讲解和答案。可以在空白处画图、列式。</p>
+</header>
+<p>C1. 六边形的内角和是 ____°。</p>
+<div class="write-line"></div>
+<p>C2. 十一边形从一个顶点出发画对角线，能分成 ____ 个三角形。</p>
+<div class="write-line"></div>
+<p>C3. 一个四边形的三个角分别是 75°、105°、120°，第四个角是 ____°。</p>
+<div class="write-line"></div>
+<p>C4. 一个多边形的内角和是 1800°，它是 ____ 边形。</p>
+<div class="write-line"></div>
+<h2>C5 · 讲给陪学者听（不计入 4 题）</h2>
+<p>小林把五边形从中间一点连到 5 个顶点，说内角和是 5 × 180° = 900°。他哪里错了？正确的内角和是多少？</p>
+<p>□ 陪学者确认：孩子没看提示，讲清了“中间那一圈角是 360°，不是五边形的角，要减掉；900° − 360° = 540°，和 3 × 180° 一样”。</p>
+<h2>反馈与下一步</h2>
+<p>本课：C1–C4 四题全对，C5 讲清楚，就完成了这节拓展课。有错时先分清是“三角形数错”“乘法算错”还是“倒着想时忘了加 2”，回到第 1 页对应的分镜补救，再换一题检查。</p>
+<p>全单元：主线掌握标准看第 1–5 课纸笔版的 C 区（见定理清单速查卡）；第 6、7 课是拓展，各自 C 区 4 题全对即记为完成。</p>
+<footer>说不清的地方，回来告诉教学助手你画的图和想法。看过答案后再做的题不算独立掌握。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 07 · 答案页 4 / 4 · 可单独保管</p>
+<h1>答案与解释</h1>
+</header>
+<h2>热身与分镜</h2>
+<p>热身：① 180　② 360　③ 900。分镜：① 2　② 360　③ 2，540　④ 4，720　⑤ 2　⑥ 360。</p>
+<h2>A · 模仿</h2>
+<p>四边形：1 条对角线，2 个三角形，2 × 180° = 360°。六边形：3 条对角线，4 个三角形，4 × 180° = 720°。对角线要从 A 连到不挨着 A 的顶点，画在多边形里面。</p>
+<h2>B · 应用</h2>
+<p>1. 七边形：4 条对角线，5 个三角形，5 × 180° = 900°。2. 八边形：（8 − 2）× 180° = 6 × 180° = 1080°。3. 360° − 60° − 120° − 100° = 80°。4. 360°，一样。5. 540° ÷ 180° = 3 个三角形，3 + 2 = 5，是五边形。</p>
+<p>想一想：从一个顶点出发，它自己和挨着它的 2 个顶点连不出对角线，只能画 6 − 3 = 3 条，切成 4 块。接受孩子自己的说法，只要讲到“挨着的两个顶点”或“比边数少 2”的理由。</p>
+<h2>C · 独立检查</h2>
+<table class="theorem-table">
+<thead><tr><th scope="col">题</th><th scope="col">答案</th><th scope="col">思路</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td>720</td><td>6 − 2 = 4 个三角形，4 × 180° = 720°</td></tr>
+<tr><td>C2</td><td>9</td><td>11 − 2 = 9</td></tr>
+<tr><td>C3</td><td>60</td><td>75° + 105° + 120° = 300°，360° − 300° = 60°</td></tr>
+<tr><td>C4</td><td>12</td><td>1800° ÷ 180° = 10 个三角形，10 + 2 = 12，是十二边形</td></tr>
+</tbody>
+</table>
+<p>C5 核对要点：讲到“中间一圈是 360°（两个平角）要减掉”即可，措辞不限；900° − 360° = 540°。</p>
+<h2>怎样用错误帮助下一步</h2>
+<p>三角形数成边数：从 A 一条一条画对角线再数。用了边数 × 180°：想一想中间那一圈角是不是多边形的角。乘法算错：把 180 拆成 100 和 80 分别乘。倒着想出错：先算有几个 180°，再加 2。补救后换一道新题核对。</p>
+<footer>概念依据：人教版四年级下册 p.66–67（四边形内角和与多边形内角和规律表）；《义务教育数学课程标准（2022 年版）》第四学段 p.66（多边形指凸多边形）；<a href="https://www.mathsisfun.com/geometry/interior-angles-polygons.html">Math is Fun · Interior Angles of Polygons</a>。访问：2026-10-18。情境与题目为原创。<br>网页对应：<a href="../lessons/0007-polygon-angle-sum.html">第 7 课</a> · <a href="../reference/triangle-theorems-list.html">定理清单速查卡</a>
+</footer>
+</section>
+</main>
+</body>
+</html>

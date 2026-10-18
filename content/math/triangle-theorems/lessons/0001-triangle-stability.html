@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第1课 · 拉不动的三角形：三角形的稳定性｜知径</title>
+<meta name="description" content="看松鼠果果搭架子的卡通动画，动手推一推三角形框和四边形框，说清三角形的稳定性：三条边的长度定了，形状就定了；给四边形加一根斜杆就不变形。提供离线练习与独立打印版。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  #t1-stage .wood { stroke: #c98b4a; stroke-width: 12; stroke-linecap: round; }
+  #t1-stage .wood-edge { stroke: #5c3a1a; stroke-width: 18; stroke-linecap: round; }
+  #t1-stage .joint { fill: #5c3a1a; }
+  #t1-stage .brace-wood { stroke: #e8b67a; stroke-width: 12; stroke-linecap: round; }
+  #t1-stage .q-left { transform-origin: 480px 560px; }
+  #t1-stage .q-right { transform-origin: 680px 560px; }
+  #t1-stage.past-quad-tilt:not(.past-brace) .q-left,
+  #t1-stage.past-quad-tilt:not(.past-brace) .q-right { transform: rotate(30deg); }
+  #t1-stage.past-quad-tilt:not(.past-brace) .q-top { transform: translate(100px, 26.8px); }
+  #t1-stage[data-shot="tri-firm"] .tri-frame,
+  #t1-stage[data-shot="brace-firm"] .quad-frame { animation: t1-shake .3s ease-in-out 4; }
+  @keyframes t1-shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+  .frame-row .geo-figure svg { max-width: 12rem; }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+<script src="../assets/triangle-lab.js" defer></script>
+<script src="../assets/frame-lab.js" defer></script>
+<script src="../../multi-digit-multiplication/assets/cartoon-video.js" defer></script>
+</head>
+<body data-lesson-id="triangle-0001" data-lesson-version="1"><a class="skip-link" href="#lesson-main">跳到课程内容</a>
+<div class="lesson-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="0001-triangle-stability.html" aria-current="page">01 拉不动的三角形</a><a href="0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="0005-triangle-area.html">05 两个三角形拼一拼</a><a href="0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<header class="lesson-header">
+<p class="eyebrow">知径 · 三角形的定理 · 第 1 / 7 课</p>
+<h1>拉不动的三角形<br>三角形的稳定性</h1>
+<p class="lede">用 3 根小棒钉一个框，怎么推都推不歪；用 4 根小棒钉一个框，一推就歪了。这是为什么？今天动手推一推，弄清三角形的“稳定性”到底是什么意思。</p>
+<div class="lesson-meta"><span class="pill">12–15 分钟</span><span class="pill">基础</span><span class="pill">含 2 分钟动画视频</span>
+</div>
+</header>
+<noscript>
+<p class="callout">互动功能和动画视频需要开启 JavaScript。可以阅读下面的“视频文字稿”，或使用<a href="../printable/0001-triangle-stability.html">独立打印课程</a>完成同样的学习。</p>
+</noscript>
+<div class="progress-wrap screen-only">
+<div class="progress-label"><span data-progress-label>0/8 项互动任务已完成</span><span>活动进度不等于掌握</span>
+</div><progress data-progress max="100" value="0" aria-label="互动任务进度">0%</progress>
+</div>
+<main id="lesson-main">
+<section class="lesson-section"><span class="section-kicker">今天的目标</span>
+<h2>形状定了，就拉不动</h2>
+<p class="goal-box">你能用小棒（或下面的框架实验台）演示：三根小棒钉成的三角形框推不动，四根小棒钉成的四边形框一推就变形；并说清原因——三条边的长度定了，三角形的形状就定了。你还能说出：给四边形框加一根斜杆，为什么它就不变形了。</p>
+<p>这一课不用计算，重点是看清楚、说清楚。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">01 · 诊断</span>
+<h2>先认一认三角形</h2>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 440 130" role="img" aria-label="四个图形。①是三条直的线段首尾相连围成的图形；②有三条线段，但有一个角没有连上，留着缺口；③有两条直边和一条弯弯的边；④由四条线段围成。">
+<polygon class="tri" points="15,110 95,110 40,25"/>
+<text x="55" y="128" text-anchor="middle">①</text>
+<path d="M125,110 H205 L165,30 L140,72" fill="none" stroke="#172033" stroke-width="3" stroke-linejoin="round"/>
+<text x="165" y="128" text-anchor="middle">②</text>
+<path class="tri alt" d="M235,110 H315 Q300,60 275,25 Q262,70 235,110 Z"/>
+<text x="275" y="128" text-anchor="middle">③</text>
+<polygon class="tri third" points="345,110 425,110 410,35 355,45"/>
+<text x="385" y="128" text-anchor="middle">④</text>
+</svg>
+</figure>
+<form data-mastery-stage data-milestone-id="diagnostic" data-checkpoint data-checkpoint-id="diagnostic" data-hint="三角形要由三条直的线段围成，首尾相连、没有缺口。再数一数四边形有几个角。" data-success="都对！你能认出三角形，也知道三角形有三条边、四边形有四个角。">
+<div class="exercise"><label for="diagnostic-1">1. 上面哪个图形是三角形？
+<select id="diagnostic-1" name="diagnostic-1" required data-correct="①"><option value="">请选择</option><option value="①">①</option><option value="②">②</option><option value="③">③</option><option value="④">④</option></select></label>
+</div>
+<div class="exercise"><label for="diagnostic-2">2. 三角形有 <input class="blank" id="diagnostic-2" name="diagnostic-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="三角形有几条边" data-correct="3"> 条边。</label>
+</div>
+<div class="exercise"><label for="diagnostic-3">3. 四边形有 <input class="blank" id="diagnostic-3" name="diagnostic-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="四边形有几个角" data-correct="4"> 个角。</label>
+</div>
+<button class="primary-button" type="submit">检查热身题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>最小补救：怎样才算三角形</summary>
+<p>三角形是由<strong>三条线段</strong>围成的图形，每相邻两条线段的端点连在一起，没有缺口。它有三条边、三个角、三个顶点。</p>
+<p>②有一处没连上，没有围起来；③有一条边是弯的，不是线段；④有四条边，是四边形。只有①是三角形。</p>
+</details>
+</section>
+
+<section class="lesson-section" id="video"><span class="section-kicker">02 · 动画视频</span>
+<h2>看果果搭喂食架（约 2 分钟）</h2>
+<p>边看边想：同样是小棒钉成的框，为什么一个推不动，一个一推就歪？视频中途会停下来问你一个问题。</p>
+<figure class="cartoon-video" data-cartoon-video aria-labelledby="video-title">
+<figcaption id="video-title" class="sr-only">动画视频：果果搭喂食架——三角形的稳定性</figcaption>
+<div class="video-frame" data-video-frame tabindex="0" role="group" aria-label="动画画面。按空格键播放或暂停，按左右方向键切换上一幕、下一幕。">
+<svg id="t1-stage" class="video-stage vstage" data-video-stage viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="t1-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe8ff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>
+<marker id="t1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#c0392b"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#t1-sky)"/>
+<circle cx="1190" cy="80" r="46" fill="#ffd66b"/>
+<path d="M0,585 C220,560 420,590 660,575 C900,560 1080,590 1280,570 L1280,720 L0,720 Z" fill="#a9d98b"/>
+<path d="M0,650 C260,625 520,660 800,640 C1000,626 1150,645 1280,632 L1280,720 L0,720 Z" fill="#86c06a"/>
+<rect x="18" y="150" width="86" height="570" rx="12" fill="#8a5a33"/>
+<circle cx="40" cy="120" r="100" fill="#4f9a4a"/>
+<circle cx="130" cy="70" r="70" fill="#5fae55"/>
+<g transform="translate(205 690)"><g data-character="squirrel"></g></g>
+
+<g class="vl pop" data-from="intro" data-until="intro">
+<rect x="440" y="160" width="790" height="280" rx="36" fill="#fffaf0" stroke="#5b3a8c" stroke-width="6"/>
+<text x="835" y="285" text-anchor="middle" font-size="96" font-weight="900" fill="#422a68">果果搭喂食架</text>
+<text x="835" y="385" text-anchor="middle" font-size="50" font-weight="800" fill="#2f6b3f">三角形的稳定性 · 第 1 课</text>
+</g>
+
+<!-- The square frame: two side sticks pivot on their bottom joints, the top stick slides. -->
+<g class="vl" data-from="square" data-until="brace-firm">
+<g class="quad-frame">
+<g class="vl" data-from="brace" data-until="brace-firm" data-delay="1.2">
+<polygon points="480,560 680,560 680,360" fill="#d9e9f7" opacity=".85"/>
+<polygon points="480,560 680,360 480,360" fill="#dcefdc" opacity=".85"/>
+</g>
+<line class="wood-edge" x1="480" y1="560" x2="680" y2="560"/><line class="wood" x1="480" y1="560" x2="680" y2="560"/>
+<g class="q-left morph"><line class="wood-edge" x1="480" y1="560" x2="480" y2="360"/><line class="wood" x1="480" y1="560" x2="480" y2="360"/></g>
+<g class="q-right morph"><line class="wood-edge" x1="680" y1="560" x2="680" y2="360"/><line class="wood" x1="680" y1="560" x2="680" y2="360"/></g>
+<g class="q-top morph"><line class="wood-edge" x1="480" y1="360" x2="680" y2="360"/><line class="wood" x1="480" y1="360" x2="680" y2="360"/></g>
+<g class="vl" data-from="brace" data-until="brace-firm" data-delay="1.2">
+<line class="wood-edge" x1="480" y1="560" x2="680" y2="360"/><line class="brace-wood" x1="480" y1="560" x2="680" y2="360"/>
+</g>
+<g class="q-top morph"><circle class="joint" cx="480" cy="360" r="10"/><circle class="joint" cx="680" cy="360" r="10"/></g>
+<circle class="joint" cx="480" cy="560" r="10"/><circle class="joint" cx="680" cy="560" r="10"/>
+</g>
+</g>
+<text class="vl label" data-from="square" data-until="quad-many" x="580" y="320" text-anchor="middle" font-size="40" fill="#172033">4 根一样长的小棒</text>
+<path class="vl" data-from="square" data-until="ask-push" d="M500,540 H520 V560" fill="none" stroke="#172033" stroke-width="4"/>
+<path class="vl" data-from="ask-push" data-until="quad-tilt" d="M370,405 H462" stroke="#c0392b" stroke-width="12" marker-end="url(#t1-arrow)"/>
+<g class="vl" data-from="quad-tilt" data-until="quad-many">
+<path d="M520,560 A40,40 0 0 0 500,525.4" fill="none" stroke="#c0392b" stroke-width="6"/>
+<text class="label" x="540" y="520" font-size="38" fill="#c0392b">角变了！</text>
+</g>
+<g class="vl" data-from="quad-many" data-until="quad-many" fill="none" stroke="#5b3a8c" stroke-width="5" stroke-dasharray="14 10">
+<polygon points="480,560 680,560 731.8,366.8 531.8,366.8"/>
+<polygon points="480,560 680,560 821.4,418.6 621.4,418.6"/>
+</g>
+
+<g class="vl" data-from="triangle" data-until="brace-firm">
+<g class="tri-frame">
+<line class="wood-edge" x1="860" y1="560" x2="1080" y2="560"/><line class="wood" x1="860" y1="560" x2="1080" y2="560"/>
+<line class="wood-edge" x1="860" y1="560" x2="937.3" y2="419.9"/><line class="wood" x1="860" y1="560" x2="937.3" y2="419.9"/>
+<line class="wood-edge" x1="1080" y1="560" x2="937.3" y2="419.9"/><line class="wood" x1="1080" y1="560" x2="937.3" y2="419.9"/>
+<circle class="joint" cx="860" cy="560" r="10"/><circle class="joint" cx="1080" cy="560" r="10"/><circle class="joint" cx="937.3" cy="419.9" r="10"/>
+</g>
+<text class="label" x="970" y="390" text-anchor="middle" font-size="40" fill="#172033">3 根小棒</text>
+</g>
+<path class="vl" data-from="tri-firm" data-until="tri-firm" d="M770,470 H880" stroke="#c0392b" stroke-width="12" marker-end="url(#t1-arrow)"/>
+<text class="vl pop label" data-from="tri-firm" data-until="tri-firm" data-delay="2" x="980" y="640" text-anchor="middle" font-size="48" fill="#2f6b3f">推不动！</text>
+
+<g class="vl" data-from="tri-why" data-until="tri-why">
+<rect x="880" y="60" width="370" height="250" rx="22" fill="#fffaf0" stroke="#5b3a8c" stroke-width="5"/>
+<g stroke-linecap="round" stroke-width="10">
+<line x1="920" y1="250" x2="1030" y2="250" stroke="#2f7d3f"/>
+<line x1="920" y1="250" x2="958.6" y2="180" stroke="#1f5fa8"/>
+<line x1="1030" y1="250" x2="958.6" y2="180" stroke="#a35400"/>
+<line x1="1100" y1="250" x2="1210" y2="250" stroke="#2f7d3f"/>
+<line x1="1100" y1="250" x2="1171.4" y2="180" stroke="#a35400"/>
+<line x1="1210" y1="250" x2="1171.4" y2="180" stroke="#1f5fa8"/>
+</g>
+<text x="1065" y="225" text-anchor="middle" font-size="54" font-weight="900" fill="#172033">=</text>
+<text x="1065" y="115" text-anchor="middle" font-size="34" font-weight="850" fill="#422a68">同样三根，翻过来摆</text>
+<text x="1065" y="292" text-anchor="middle" font-size="30" font-weight="800" fill="#172033">还是同一个形状</text>
+</g>
+
+<g class="vl" data-from="not-hard" data-until="not-hard">
+<rect x="460" y="70" width="780" height="230" rx="22" fill="#fffaf0" stroke="#c0392b" stroke-width="5"/>
+<path d="M530,235 L710,235 Q685,175 640,150 Q595,180 530,235 Z" fill="#fff3c4" stroke="#a35400" stroke-width="5"/>
+<path d="M640,82 V130" stroke="#c0392b" stroke-width="10" marker-end="url(#t1-arrow)"/>
+<text x="620" y="280" text-anchor="middle" font-size="30" font-weight="800" fill="#a35400">软纸片：一压就弯</text>
+<text x="980" y="170" text-anchor="middle" font-size="56" font-weight="900" fill="#c0392b">不是“更硬”</text>
+<text x="980" y="245" text-anchor="middle" font-size="44" font-weight="850" fill="#172033">是形状变不了</text>
+</g>
+
+<path class="vl" data-from="brace-firm" data-until="brace-firm" d="M370,405 H462" stroke="#c0392b" stroke-width="12" marker-end="url(#t1-arrow)"/>
+<text class="vl pop label" data-from="brace-firm" data-until="brace-firm" data-delay="2" x="580" y="640" text-anchor="middle" font-size="48" fill="#2f6b3f">稳稳的！</text>
+<text class="vl label" data-from="brace" data-until="brace" x="580" y="320" text-anchor="middle" font-size="40" fill="#172033">加一根斜杆 → 两个三角形</text>
+
+<g class="vl" data-from="life" data-until="life">
+<g fill="none" stroke="#172033" stroke-width="7" stroke-linejoin="round">
+<path d="M520,600 V260 M560,600 V260 M520,600 L560,540 L520,480 L560,420 L520,360 L560,300 L520,260"/>
+<path d="M440,260 H800 M440,220 H800 M440,260 L480,220 L520,260 L560,220 L600,260 L640,220 L680,260 L720,220 L760,260 L800,220"/>
+<path d="M540,220 V170"/>
+<path d="M760,260 V380" stroke-width="4"/>
+</g>
+<rect x="740" y="380" width="40" height="34" fill="#a35400"/>
+<text class="label" x="620" y="650" text-anchor="middle" font-size="40" fill="#172033">塔吊</text>
+<rect x="860" y="280" width="30" height="330" fill="#d4c7b5" stroke="#172033" stroke-width="4"/>
+<rect x="895" y="330" width="130" height="86" rx="10" fill="#f4f4f4" stroke="#172033" stroke-width="5"/>
+<circle cx="940" cy="373" r="28" fill="none" stroke="#172033" stroke-width="5"/>
+<polygon points="890,420 1030,420 890,520" fill="#fff3c4" stroke="#172033" stroke-width="7" stroke-linejoin="round"/>
+<text class="label" x="950" y="650" text-anchor="middle" font-size="34" fill="#172033">空调外机支架</text>
+<polygon points="1060,520 1250,520 1155,400" fill="#fde2c9" stroke="#172033" stroke-width="7" stroke-linejoin="round"/>
+<path d="M1155,400 V520 M1155,520 L1107,460 M1155,520 L1203,460" stroke="#172033" stroke-width="5" fill="none"/>
+<text class="label" x="1168" y="650" text-anchor="middle" font-size="34" fill="#172033">屋顶木架</text>
+</g>
+
+<g class="vl rise" data-from="recap" data-until="recap" data-delay=".3">
+<rect x="440" y="70" width="800" height="170" rx="24" fill="#fffaf0" stroke="#2f6b3f" stroke-width="5"/>
+<text x="480" y="140" font-size="48" font-weight="900" fill="#2f6b3f">① 三角形：拉不动</text>
+<text x="480" y="206" font-size="38" font-weight="800" fill="#172033">三条边长度定了，形状就定了</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="3">
+<rect x="440" y="270" width="800" height="170" rx="24" fill="#fffaf0" stroke="#c0392b" stroke-width="5"/>
+<text x="480" y="340" font-size="48" font-weight="900" fill="#c0392b">② 四边形：一拉就变形</text>
+<text x="480" y="406" font-size="38" font-weight="800" fill="#172033">边长不变，角却能变</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="5.5">
+<rect x="440" y="470" width="800" height="170" rx="24" fill="#fffaf0" stroke="#5b3a8c" stroke-width="5"/>
+<text x="480" y="540" font-size="48" font-weight="900" fill="#5b3a8c">③ 加一根斜杆就稳了</text>
+<text x="480" y="606" font-size="38" font-weight="800" fill="#172033">分成两个三角形</text>
+</g>
+</svg>
+<button class="video-start" type="button" data-video-start aria-label="播放动画视频"><span>▶ 播放动画视频</span></button>
+</div>
+<p class="video-caption" data-video-caption aria-live="polite"></p>
+<div class="video-prompt" data-video-prompt="push-quad" hidden>
+<article class="quiz-card" data-quiz data-quiz-id="video-push-quad" data-checkpoint data-checkpoint-id="video-push-quad">
+<p class="quiz-prompt">视频暂停了：这个四边形框推一下，会怎样？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="想一想：四根小棒在四个角上只钉了一个钉子，角能不能转动？">框子纹丝不动</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！四根小棒的长度没变，可是角能转动，框子就被推歪了。">框子会被推歪</button>
+<button class="choice" type="button" data-choice data-hint="推一推不会让小棒变长变短。变的会是别的东西，再想想。">小棒会变长了</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+<button class="primary-button spaced-top" type="button" data-video-continue hidden>继续播放 ▶</button>
+</article>
+</div>
+<div class="video-controls">
+<button class="primary-button" type="button" data-video-play>▶ 播放</button>
+<button class="secondary-button" type="button" data-video-prev>◀ 上一幕</button>
+<button class="secondary-button" type="button" data-video-next>下一幕 ▶</button>
+<input type="range" min="0" max="122" step="0.1" value="0" data-video-seek aria-label="视频进度">
+<span class="video-time" data-video-time>0:00 / 2:02</span>
+<label>速度 <select data-video-speed><option value="0.75">慢一点</option><option value="1" selected>正常</option><option value="1.25">快一点</option></select></label>
+<button class="secondary-button" type="button" data-video-voice aria-pressed="true">🔊 朗读：开</button>
+</div>
+<p class="video-voice-note" data-video-voice-note></p>
+<ol class="video-chapters" data-video-chapters aria-label="视频章节"></ol>
+<details class="video-transcript">
+<summary>视频文字稿（不看动画也能读）</summary>
+<ol data-video-shots>
+<li data-shot="intro" data-duration="7" data-chapter="开场" data-pose="wave">嗨！我是松鼠果果。今天我要用小棒给小鸟搭一个喂食架。</li>
+<li data-shot="square" data-duration="8" data-pose="point">先用 4 根一样长的小棒，在四个角上各钉一个钉子，钉成一个正方形框。看起来挺整齐！</li>
+<li data-shot="ask-push" data-duration="6" data-chapter="推一推" data-pose="think" data-prompt="push-quad">放松果之前，先推一推试试。暂停想一想：这个四边形框推一下，会怎样？</li>
+<li data-shot="quad-tilt" data-duration="10" data-pose="surprised">哎呀，框子歪了！四根小棒一根也没有变长变短，变的是四个角。</li>
+<li data-shot="quad-many" data-duration="9" data-pose="think">同样这四根小棒，能拼成方方正正的，也能拼成歪歪扁扁的，形状有很多种。</li>
+<li data-shot="triangle" data-duration="8" data-chapter="三角形" data-pose="point">再用 3 根小棒钉一个三角形框，也推一推。</li>
+<li data-shot="tri-firm" data-duration="9" data-pose="cheer">推不动！三角形框还是原来的样子。</li>
+<li data-shot="tri-why" data-duration="12" data-pose="point">三根小棒的长度定了，它们只能围成这一种形状。翻过来、转一转，还是一模一样。这就叫三角形的稳定性。</li>
+<li data-shot="not-hard" data-duration="11" data-pose="think">是因为三角形更硬吗？不是！小棒还是那些小棒。用软纸片剪个三角形，一压照样会弯。稳定说的是形状变不了。</li>
+<li data-shot="brace" data-duration="12" data-chapter="加斜杆" data-pose="point">那歪掉的正方形框怎么办？把它扶正，再斜着加一根小棒，框就被分成了两个三角形。</li>
+<li data-shot="brace-firm" data-duration="8" data-pose="cheer">再推一推，稳稳的，不变形了！</li>
+<li data-shot="life" data-duration="12" data-chapter="生活中" data-pose="point">塔吊的铁架、空调外机的支架、屋顶的木架，都藏着三角形，就是为了让架子不变形。</li>
+<li data-shot="recap" data-duration="10" data-pose="wave">记住：三条边长度定了，三角形的形状就定了，拉不动；四边形一拉就变形，加一根斜杆就稳了。下次见！</li>
+</ol>
+</details>
+</figure>
+<p class="source-note">动画由本页代码实时绘制，不联网、不上传。可以拖动进度条、点章节重看某一段；选“慢一点”或“朗读”（设备有离线中文语音时可用）。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">03 · 讲解</span>
+<h2>为什么一个拉不动，一个一拉就歪</h2>
+<div class="geo-row frame-row">
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 150" role="img" aria-label="同样的三根彩色小棒围成两个三角形，右边那个是左边那个翻过来摆的，两个形状完全一样。">
+<line class="side side-c" x1="20" y1="130" x2="130" y2="130"/>
+<line class="side side-a" x1="20" y1="130" x2="58.6" y2="60"/>
+<line class="side side-b" x1="130" y1="130" x2="58.6" y2="60"/>
+<line class="side side-c" x1="170" y1="130" x2="280" y2="130"/>
+<line class="side side-b" x1="170" y1="130" x2="241.4" y2="60"/>
+<line class="side side-a" x1="280" y1="130" x2="241.4" y2="60"/>
+<text x="150" y="105" text-anchor="middle" font-size="28">=</text>
+</svg>
+<figcaption>三根小棒：只能围成一种形状（翻过来摆还是它）。</figcaption>
+</figure>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 340 150" role="img" aria-label="同样的四根小棒围成三个四边形：一个正方形，一个有点歪的，一个歪得很扁的。">
+<polygon class="tri alt" points="10,125 70,125 70,65 10,65"/>
+<polygon class="tri alt" points="100,125 160,125 190,73 130,73"/>
+<polygon class="tri alt" points="215,125 275,125 327,95 267,95"/>
+</svg>
+<figcaption>四根小棒：能拼出很多种形状。</figcaption>
+</figure>
+</div>
+<div class="rule-grid">
+<article class="rule">
+<h3>三角形：拉不动</h3>
+<p>三条边的长度一旦定了，三个角也跟着定了，围出来只有一种形状。想把它推歪，就得把某根小棒变长或变短，可小棒不会变，所以推不动。这叫三角形的<strong>稳定性</strong>。</p>
+</article>
+<article class="rule">
+<h3>四边形：一拉就变形</h3>
+<p>四条边的长度不变，角却能变大变小。同样四根小棒，能拼成正方形，也能拼成歪歪的形状。所以四边形框一推就歪，它<strong>不具有稳定性</strong>。</p>
+</article>
+</div>
+<p class="callout"><strong>小心说错：</strong>三角形不变形，不是因为它“更硬、更结实”。用软纸片剪个三角形，照样能压弯它。稳定性说的是<strong>形状变不了</strong>：三条边的长度定了，形状就定了。</p>
+<h3>给四边形加一根斜杆</h3>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 320 140" role="img" aria-label="一个长方形框，从左下角到右上角加了一根斜杆，框被分成了两个三角形。">
+<polygon class="tri alt" points="20,120 160,120 160,20"/>
+<polygon class="tri third" points="20,120 160,20 20,20"/>
+<line x1="20" y1="120" x2="160" y2="20" stroke="#172033" stroke-width="5"/>
+<text x="245" y="65" text-anchor="middle">分成两个</text>
+<text x="245" y="90" text-anchor="middle">三角形</text>
+</svg>
+<figcaption>斜杆把四边形分成两个三角形，每个三角形都拉不动，整个框就不变形了。</figcaption>
+</figure>
+<h3>生活中的三角形</h3>
+<ul>
+<li>塔吊的铁架、电线杆上的斜撑、斜拉桥的拉索和桥塔，都组成了很多三角形。</li>
+<li>空调外机的支架、屋顶的木架做成三角形，架子就不会被压歪。</li>
+<li>也有地方故意用四边形“会变形”这一点：小区门口的伸缩门能拉长、缩短，靠的就是一个个四边形。</li>
+</ul>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">04 · 实验台</span>
+<h2>推一推，看谁会变形</h2>
+<p>依次完成下面三件事。图上标出了每根小棒的长度，推的时候注意看：长度变了吗？角变了吗？</p>
+<div class="geo-lab" data-frame-lab data-checkpoint data-checkpoint-id="frame-lab">
+<svg class="geo-svg" data-frame-svg viewBox="0 60 600 230" role="img" aria-label="框架实验台"></svg>
+<div class="lab-buttons">
+<button class="secondary-button" type="button" data-frame-push="triangle">推一推三角形</button>
+<button class="secondary-button" type="button" data-frame-push="quad">推一推四边形</button>
+<button class="secondary-button" type="button" data-frame-brace aria-pressed="false">给四边形加斜杆</button>
+<button class="secondary-button" type="button" data-frame-reset>复原</button>
+</div>
+<p class="lab-readout" data-lab-feedback aria-live="polite"></p>
+<ul class="lab-goals">
+<li data-goal="push-triangle">推一推三角形框</li>
+<li data-goal="push-quad">推一推四边形框，看它会不会变形</li>
+<li data-goal="push-braced">给四边形框加一根斜杆，再推一推</li>
+</ul>
+<button class="primary-button" type="button" data-complete-checkpoint data-completed-label="已完成框架实验 ✓" disabled aria-disabled="true">完成框架实验</button>
+</div>
+<details>
+<summary>居家小实验（可选，需要成人协助）</summary>
+<p><strong>材料：</strong>7 根一样长的吸管、一根更长的吸管（或把两根吸管接起来），毛线或扭扭棒。</p>
+<ol>
+<li>用毛线穿过 3 根吸管，首尾打结，做成三角形框；再穿 4 根，做成四边形框。</li>
+<li>捏住框的一边，推一推、拉一拉，看哪个会变形。</li>
+<li>给四边形框斜着穿一根吸管，连住相对的两个角，再推一推。斜杆比边长，长度请成人帮忙剪到刚好。</li>
+</ol>
+<p><strong>安全：</strong>剪吸管由成人来做；扭扭棒两头的铁丝要往里弯好，别戳到手；小零件不要放进嘴里。不需要用图钉或美工刀。没有材料时，用上面的实验台代替。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">05 · 找一找</span>
+<h2>想一想，选一选</h2>
+<div class="quiz-list">
+<article class="quiz-card" data-quiz data-quiz-id="which-deforms" data-checkpoint data-checkpoint-id="quiz-which-deforms">
+<p class="quiz-prompt">三个用小棒钉成的框，推一推，哪个会变形？</p>
+<div class="choice-grid figures">
+<button class="choice figure-choice" type="button" data-choice aria-label="甲：三角形框" data-hint="甲是三角形框，三条边的长度定了，形状就定了，推不动。">
+<svg class="geo-svg" viewBox="0 0 120 90" aria-hidden="true"><polygon class="tri" points="15,80 105,80 50,15"/></svg>甲：三角形框</button>
+<button class="choice figure-choice" type="button" data-choice aria-label="乙：加了斜杆的正方形框" data-hint="乙加了一根斜杆，被分成了两个三角形，推不动。">
+<svg class="geo-svg" viewBox="0 0 120 90" aria-hidden="true"><polygon class="tri alt" points="25,80 95,80 95,10 25,10"/><line x1="25" y1="80" x2="95" y2="10" stroke="#172033" stroke-width="3"/></svg>乙：加斜杆框</button>
+<button class="choice figure-choice" type="button" data-choice data-correct="true" aria-label="丙：正方形框" data-success="对！丙是四边形框，边长不变，角却能变，一推就歪。">
+<svg class="geo-svg" viewBox="0 0 120 90" aria-hidden="true"><polygon class="tri alt" points="25,80 95,80 95,10 25,10"/></svg>丙：正方形框</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+<article class="quiz-card" data-quiz data-quiz-id="why-stable" data-checkpoint data-checkpoint-id="quiz-why-stable">
+<p class="quiz-prompt">有人说：“三角形框推不动，是因为它更硬。”下面哪句话说得对？</p>
+<div class="choice-grid">
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！稳定性说的是形状：三条边的长度定了，三角形只能是这一种形状。">三条边定了形状就定了</button>
+<button class="choice" type="button" data-choice data-hint="三角形框和四边形框用的是一样的小棒。软纸片剪的三角形照样会被压弯。">三角形用的小棒特别硬</button>
+<button class="choice" type="button" data-choice data-hint="轻重和会不会被推歪没有关系。想想三条边的长度。">三角形比四边形更重些</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">06 · 练习</span>
+<h2>会不会变形</h2>
+<p>下面的框都是用小棒在每个角上钉一个钉子做成的。推一推，会变形吗？</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 520 115" role="img" aria-label="五个框：①三角形框；②长方形框；③加了一根斜杆的长方形框；④五边形框；⑤从一个顶点加了两根斜杆的五边形框，分成了三个三角形。">
+<polygon class="tri" points="10,90 90,90 40,20"/>
+<text x="50" y="110" text-anchor="middle">①</text>
+<polygon class="tri alt" points="115,90 205,90 205,30 115,30"/>
+<text x="160" y="110" text-anchor="middle">②</text>
+<polygon class="tri alt" points="230,90 320,90 320,30 230,30"/>
+<line x1="230" y1="90" x2="320" y2="30" stroke="#172033" stroke-width="3"/>
+<text x="275" y="110" text-anchor="middle">③</text>
+<polygon class="tri third" points="385,12 421.1,38.3 407.3,80.7 362.7,80.7 348.9,38.3"/>
+<text x="385" y="110" text-anchor="middle">④</text>
+<polygon class="tri third" points="475,12 511.1,38.3 497.3,80.7 452.7,80.7 438.9,38.3"/>
+<line x1="475" y1="12" x2="497.3" y2="80.7" stroke="#172033" stroke-width="3"/>
+<line x1="475" y1="12" x2="452.7" y2="80.7" stroke="#172033" stroke-width="3"/>
+<text x="475" y="110" text-anchor="middle">⑤</text>
+</svg>
+</figure>
+<form data-mastery-stage data-milestone-id="practice" data-checkpoint data-checkpoint-id="practice" data-hint="看框里面是不是全都分成了三角形：全是三角形的框推不动；还有四边形、五边形的地方，就会变形。" data-success="都对了！接下来合上提示，用新题独立检查。">
+<p class="mini-label">A · 直接判断</p>
+<div class="exercise"><label for="practice-1">1. ①三角形框：
+<select id="practice-1" name="practice-1" required data-correct="不会变形"><option value="">请选择</option><option value="会变形">会变形</option><option value="不会变形">不会变形</option></select></label></div>
+<div class="exercise"><label for="practice-2">2. ②长方形框：
+<select id="practice-2" name="practice-2" required data-correct="会变形"><option value="">请选择</option><option value="会变形">会变形</option><option value="不会变形">不会变形</option></select></label></div>
+<div class="exercise"><label for="practice-3">3. ③加了一根斜杆的长方形框：
+<select id="practice-3" name="practice-3" required data-correct="不会变形"><option value="">请选择</option><option value="会变形">会变形</option><option value="不会变形">不会变形</option></select></label></div>
+<p class="mini-label">B · 想一想（新图形）</p>
+<div class="exercise"><label for="practice-4">4. ④五边形框：
+<select id="practice-4" name="practice-4" required data-correct="会变形"><option value="">请选择</option><option value="会变形">会变形</option><option value="不会变形">不会变形</option></select></label></div>
+<div class="exercise"><label for="practice-5">5. ⑤加了两根斜杆、分成三个三角形的五边形框：
+<select id="practice-5" name="practice-5" required data-correct="不会变形"><option value="">请选择</option><option value="会变形">会变形</option><option value="不会变形">不会变形</option></select></label></div>
+<div class="exercise"><label for="practice-6">6. 要让一个长方形框不变形，最少要加 <input class="blank" id="practice-6" name="practice-6" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="最少加几根斜杆" data-correct="1"> 根斜杆。</label></div>
+<button class="primary-button" type="submit">检查练习</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>再给一个线索</summary>
+<p>五边形框和四边形框一样，边长不变、角能变，所以会变形。从一个顶点加两根斜杆，五边形被分成三个三角形，每一块都推不动，整个框就不变形了。</p>
+</details>
+<details>
+<summary>做完后核对思路</summary>
+<p>依次为：不会变形、会变形、不会变形、会变形、不会变形、1 根。规律：框里面全部分成三角形，就拉不动。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">07 · 独立检查</span>
+<h2>合上提示，再试新题</h2>
+<p>不看上面的讲解，自己想一想再选。</p>
+<form data-mastery-stage data-milestone-id="independent" data-checkpoint data-checkpoint-id="independent" data-hint="有错的题已经标出。想一想：哪些形状的框会变形？加斜杆是为了分成什么形状？稳定性说的是形状还是材料？" data-success="四题都对！最后，把理由讲给陪学者听。">
+<div class="exercise"><label for="independent-1">1. 一个木头门框歪了，木匠扶正后在门框里斜着钉了一根木条。门框还会再歪吗？
+<select id="independent-1" name="independent-1" required data-correct="不会再歪"><option value="">请选择</option><option value="还会再歪">还会再歪</option><option value="不会再歪">不会再歪</option></select></label></div>
+<div class="exercise"><label for="independent-2">2. 小区门口的伸缩门能拉长、缩短，它用的是哪种图形容易变形？
+<select id="independent-2" name="independent-2" required data-correct="四边形"><option value="">请选择</option><option value="三角形">三角形</option><option value="四边形">四边形</option></select></label></div>
+<div class="exercise"><label for="independent-3">3. 用 3 根长度确定的小棒围三角形，能围出 <input class="blank" id="independent-3" name="independent-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="能围出几种不同形状" data-correct="1"> 种不同的形状。（翻过来、转一转算同一种）</label></div>
+<div class="exercise"><label for="independent-4">4. 空调外机的支架做成三角形，主要是为了让它
+<select id="independent-4" name="independent-4" required data-correct="形状不变"><option value="">请选择</option><option value="材料更硬">材料更硬</option><option value="形状不变">形状不变</option><option value="更加好看">更加好看</option></select>。</label></div>
+<button class="primary-button" type="submit">检查独立题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<form class="retrieval-form spaced-top" data-teachback-form data-milestone-id="explanation" data-checkpoint data-checkpoint-id="explanation" data-hint="请先让孩子不看提示讲一遍，再由陪学者按下面两点核对后勾选。" data-success="讲清楚了！今天的目标完成。隔两三天用纸笔版 C 区再检查一次。">
+<div class="callout"><strong>讲给陪学者听：</strong>为什么三角形框推不动，四边形框一推就歪？给四边形框加一根斜杆以后，为什么就推不动了？</div>
+<label class="check-row"><input type="checkbox" name="explained">孩子独立讲到两点：① 三根小棒的长度定了，只能围成一种形状，所以推不歪（没有说成“三角形更硬”）；② 四边形边长不变、角能变，斜杆把它分成两个三角形，形状就定了。</label>
+<button class="primary-button" type="submit">陪学者确认</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>做完后核对思路</summary>
+<p>依次为：不会再歪（斜木条把门框分成两个三角形）、四边形（伸缩门由很多四边形连成）、1 种、形状不变。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">08 · 反馈与下一步</span>
+<h2>错在哪里，就回到哪里</h2>
+<ul>
+<li><strong>以为三角形“更硬”</strong>：回看视频“三角形”一段里软纸片那一幕，再说一遍“形状变不了”。</li>
+<li><strong>判断不出加斜杆的框会不会变形</strong>：回看视频“加斜杆”一段，数一数框里是不是全都分成了三角形。</li>
+<li><strong>不知道伸缩门、塔吊用的是什么道理</strong>：回看视频“生活中”一段和上面的讲解“生活中的三角形”。</li>
+</ul>
+<p>四个独立题全对并且讲清理由，就可以进入<a href="0002-two-sides-longer.html">第 2 课：三根小棒围得成吗</a>。隔两三天，用<a href="../printable/0001-triangle-stability.html">纸笔版的 C 区新题</a>再检查一次；整个单元的掌握标准见<a href="../reference/triangle-theorems-list.html#mastery">定理清单</a>。</p>
+<p>有哪里没看懂，回来告诉教学助手：“我在第 1 课，卡在……”，可以把你做的框或画的图拍下来、描述给它听。</p>
+<p class="source-note">推荐观看：国家中小学智慧教育平台<a href="https://basic.smartedu.cn/syncClassroom/classActivity?activityId=8ede089c-82bb-fc42-ccab-e7dd3999e361">“三角形的特性”同步课（人教版四年级下册，第 3 课时讲稳定性）</a>，播放可能需要家长账号登录。陪学者选读：<a href="https://www.mathsisfun.com/geometry/triangles-congruent-finding.html">Math is Fun · 三边分别相等的三角形全等（SSS）</a>说明“三边定了形状就定了”的数学依据；<a href="https://nrich.maths.org/making-maths-test-strength-triangle">NRICH 吸管框架活动</a>可作居家实验参考，但页面把三角形说成“strong”，讲解时请落在“形状不变”。教材依据：人教版四年级下册 p.59“三角形具有稳定性”。核验日期：2026-10-18；动画、情境和题目为原创，英文材料不要求孩子阅读。</p>
+</section>
+</main>
+<footer class="lesson-footer">
+<p>本机只保存活动完成标记；不上传作答。先会解释，再进入下一课。</p><a href="../printable/0001-triangle-stability.html">打开纸笔版</a> · <a href="../reference/triangle-theorems-list.html">查看定理清单</a> · <a href="0002-two-sides-longer.html">下一课：三根小棒围得成吗</a>
+</footer>
+<div class="action-row screen-only">
+<button type="button" class="secondary-button" data-reset-progress>清除本课活动进度</button>
+</div>
+</div>
+</body>
+</html>

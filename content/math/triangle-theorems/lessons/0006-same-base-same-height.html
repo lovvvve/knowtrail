@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6课 · 形状变了，面积没变：等底等高的三角形｜知径</title>
+<meta name="description" content="拓展课：看卡通动画，让三角形的顶点在两条平行线之间滑动，说清等底等高的三角形面积为什么相等，知道三角形面积是等底等高平行四边形的一半，会画高在外面的钝角三角形的高。提供离线练习与独立打印版。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  #t6-stage .tri { stroke-width: 5; }
+  #t6-stage .tri.ghost { stroke-width: 4; stroke-dasharray: 14 10; }
+  #t6-stage .height-line { stroke-width: 5; stroke-dasharray: 16 10; }
+  #t6-stage .rail { stroke: #172033; stroke-width: 4; stroke-dasharray: 18 10; }
+  #t6-stage .many .tri { fill-opacity: .45; }
+  #t6-stage text { font-weight: 850; }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+<script src="../assets/triangle-lab.js" defer></script>
+<script src="../assets/area-lab.js" defer></script>
+<script src="../../multi-digit-multiplication/assets/cartoon-video.js" defer></script>
+</head>
+<body data-lesson-id="triangle-0006" data-lesson-version="1"><a class="skip-link" href="#lesson-main">跳到课程内容</a>
+<div class="lesson-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="0001-triangle-stability.html">01 拉不动的三角形</a><a href="0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="0005-triangle-area.html">05 两个三角形拼一拼</a><a href="0006-same-base-same-height.html" aria-current="page">06 形状变了，面积没变</a><a href="0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<header class="lesson-header">
+<p class="eyebrow">知径 · 三角形的定理 · 第 6 / 7 课</p>
+<h1>形状变了，面积没变<br>等底等高的三角形</h1>
+<p class="lede">两条平行线之间，三角形的顶点左右滑，形状变来变去，面积却一点也没变。这是为什么？</p>
+<div class="lesson-meta"><span class="pill">12–15 分钟</span><span class="pill">拓展</span><span class="pill">含 2 分钟动画视频</span>
+</div>
+</header>
+<noscript>
+<p class="callout">互动功能和动画视频需要开启 JavaScript。可以阅读下面的“视频文字稿”，或使用<a href="../printable/0006-same-base-same-height.html">独立打印课程</a>完成同样的学习。</p>
+</noscript>
+<div class="progress-wrap screen-only">
+<div class="progress-label"><span data-progress-label>0/8 项互动任务已完成</span><span>活动进度不等于掌握</span>
+</div><progress data-progress max="100" value="0" aria-label="互动任务进度">0%</progress>
+</div>
+<main id="lesson-main">
+<section class="lesson-section"><span class="section-kicker">今天的目标</span>
+<h2>底不变、高不变，面积就不变</h2>
+<p class="goal-box">你能说清底相等、高也相等的三角形面积相等，形状可以不同；能在两条平行线之间画出和给定三角形面积相等的不同三角形；知道三角形面积是和它等底等高的平行四边形面积的一半。</p>
+<p>这是一节拓展课，建议先学完<a href="0005-triangle-area.html">第 5 课</a>。今天还会见到高画在三角形外面的钝角三角形。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">01 · 诊断</span>
+<h2>先热热身</h2>
+<p>这三题是今天要用到的旧本领。</p>
+<form data-mastery-stage data-milestone-id="diagnostic" data-checkpoint data-checkpoint-id="diagnostic" data-hint="第 1 题：三角形面积 = 底 × 高 ÷ 2；第 2 题：平行四边形可以剪拼成长方形，面积 = 底 × 高；第 3 题：想想作业本上的横线，每两条之间的宽度一样吗？" data-success="三题都对！三角形和平行四边形的面积、平行线的距离你都清楚，今天就用它们解释一个“魔术”。">
+<div class="exercise"><label for="diagnostic-1">1. 底 6 厘米、高 4 厘米的三角形，面积是 <input class="blank" id="diagnostic-1" name="diagnostic-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="热身题第1空" data-correct="12"> 平方厘米</label>
+</div>
+<div class="exercise"><label for="diagnostic-2">2. 底 6 厘米、高 4 厘米的平行四边形，面积是 <input class="blank" id="diagnostic-2" name="diagnostic-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="热身题第2空" data-correct="24"> 平方厘米</label>
+</div>
+<div class="exercise"><label for="diagnostic-3">3. 在两条平行线之间画几条和它们垂直的线段，这些线段的长度 <select id="diagnostic-3" name="diagnostic-3" required aria-label="热身题第3空" data-correct="都相等"><option value="">请选择</option><option value="都相等">都相等</option><option value="不相等">不相等</option></select></label>
+</div>
+<button class="primary-button" type="submit">检查热身题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>最小补救：面积公式和平行线</summary>
+<p>三角形面积 = 底 × 高 ÷ 2；两个完全一样的三角形拼成平行四边形，平行四边形沿高剪开能拼成长方形，所以平行四边形面积 = 底 × 高。不熟的话先回到<a href="0005-triangle-area.html">第 5 课</a>。</p>
+<p>平行线就像作业本上的两条横线，永远不会相交。在它们之间画垂直的线段，不管画在哪里，长度都一样，这个长度叫两条平行线之间的距离。</p>
+</details>
+</section>
+
+<section class="lesson-section" id="video"><span class="section-kicker">02 · 动画视频</span>
+<h2>看果果移顶点（约 2 分钟）</h2>
+<p>边看边想：顶点移动时，什么变了，什么没变？视频中途会停下来问你一个问题。</p>
+<figure class="cartoon-video" data-cartoon-video aria-labelledby="video-title">
+<figcaption id="video-title" class="sr-only">动画视频：会滑动的顶点——等底等高的三角形</figcaption>
+<div class="video-frame" data-video-frame tabindex="0" role="group" aria-label="动画画面。按空格键播放或暂停，按左右方向键切换上一幕、下一幕。">
+<svg id="t6-stage" class="video-stage vstage" data-video-stage viewBox="0 0 1280 720" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="t6-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6ff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>
+<pattern id="t6-grid" width="50" height="50" patternUnits="userSpaceOnUse" x="500" y="130"><path d="M50,0 H0 V50" fill="none" stroke="#c9cfdb" stroke-width="2"/></pattern>
+<marker id="t6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#9a4a12"/></marker>
+<marker id="t6-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M10,0 L0,5 L10,10 Z" fill="#9a4a12"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#t6-sky)"/>
+<path d="M0,580 C200,530 380,560 640,545 C900,530 1080,560 1280,535 L1280,720 L0,720 Z" fill="#a9d98b"/>
+<path d="M0,650 C260,620 520,660 800,635 C1000,618 1150,640 1280,625 L1280,720 L0,720 Z" fill="#86c06a"/>
+<g transform="translate(205 690)"><g data-character="squirrel"></g></g>
+
+<g class="vl pop" data-from="intro" data-until="intro">
+<rect x="440" y="160" width="790" height="280" rx="36" fill="#fffaf0" stroke="#5b3a8c" stroke-width="6"/>
+<text x="835" y="285" text-anchor="middle" font-size="96" fill="#422a68">会滑动的顶点</text>
+<text x="835" y="385" text-anchor="middle" font-size="50" fill="#9a4a12">等底等高的三角形 · 第 6 课</text>
+</g>
+
+<g class="vl" data-from="setup" data-until="counter">
+<rect x="470" y="100" width="770" height="510" rx="18" fill="#fff" stroke="#8a93a6" stroke-width="4"/>
+<rect x="500" y="130" width="700" height="400" fill="url(#t6-grid)"/>
+<path d="M1200,130 V530 H500" fill="none" stroke="#c9cfdb" stroke-width="2"/>
+<line class="rail" x1="480" y1="530" x2="1220" y2="530"/>
+<line class="rail" x1="480" y1="330" x2="1220" y2="330"/>
+<line class="side side-a" x1="600" y1="530" x2="900" y2="530" stroke-width="9"/>
+<text class="label" x="750" y="580" text-anchor="middle" font-size="38" fill="#1f5fa8">底 6 厘米</text>
+</g>
+<g class="vl" data-from="setup" data-until="setup">
+<line x1="1160" y1="342" x2="1160" y2="518" stroke="#9a4a12" stroke-width="5" marker-start="url(#t6-arrow-start)" marker-end="url(#t6-arrow)"/>
+<text class="label" x="1145" y="440" text-anchor="end" font-size="36" fill="#9a4a12">相距 4 厘米</text>
+</g>
+
+<g class="vl" data-from="first" data-until="first">
+<polygon class="tri" points="600,530 900,530 700,330"/>
+<line class="height-line" x1="700" y1="330" x2="700" y2="530"/>
+<text class="label" x="850" y="230" text-anchor="middle" font-size="44" fill="#422a68">6 × 4 ÷ 2 = 12</text>
+</g>
+
+<g class="vl" data-from="slide" data-until="same-area">
+<polygon class="tri ghost" points="600,530 900,530 700,330"/>
+<polygon class="tri" points="600,530 900,530 850,330"/>
+</g>
+<line class="vl" data-from="slide" data-until="slide" x1="712" y1="295" x2="838" y2="295" stroke="#9a4a12" stroke-width="7" marker-end="url(#t6-arrow)"/>
+<g class="vl" data-from="same-h" data-until="same-area">
+<line class="height-line" x1="850" y1="330" x2="850" y2="530"/>
+<path class="right-mark" stroke-width="4" d="M825,530 V505 H850"/>
+<text class="label" x="865" y="440" font-size="36" fill="#172033">高 4 厘米</text>
+</g>
+<text class="vl label" data-from="same-area" data-until="same-area" x="850" y="230" text-anchor="middle" font-size="44" fill="#2f7d3f">还是 12 平方厘米</text>
+
+<g class="vl" data-from="ask" data-until="outside">
+<polygon class="tri" points="600,530 900,530 1050,330"/>
+</g>
+<g class="vl" data-from="ask" data-until="ask">
+<line x1="862" y1="295" x2="1038" y2="295" stroke="#9a4a12" stroke-width="7" marker-end="url(#t6-arrow)"/>
+<text class="label" x="850" y="215" text-anchor="middle" font-size="46" fill="#172033">面积会变吗？</text>
+</g>
+<g class="vl" data-from="outside" data-until="outside">
+<line class="height-line" x1="900" y1="530" x2="1050" y2="530"/>
+<line class="height-line" x1="1050" y1="330" x2="1050" y2="530"/>
+<path class="right-mark" stroke-width="4" d="M1025,530 V505 H1050"/>
+<text class="label" x="1065" y="440" font-size="36" fill="#172033">高 4 厘米</text>
+<text class="label" x="975" y="580" text-anchor="middle" font-size="30" fill="#536078">底延长</text>
+<text class="label" x="850" y="230" text-anchor="middle" font-size="44" fill="#2f7d3f">面积还是 12 平方厘米</text>
+</g>
+
+<g class="vl many" data-from="many" data-until="many">
+<polygon class="tri" points="600,530 900,530 500,330"/>
+<polygon class="tri alt" points="600,530 900,530 700,330"/>
+<polygon class="tri third" points="600,530 900,530 950,330"/>
+<polygon class="tri" points="600,530 900,530 1150,330"/>
+<text class="label" x="850" y="230" text-anchor="middle" font-size="44" fill="#2f7d3f">面积都是 12 平方厘米</text>
+</g>
+
+<g class="vl" data-from="half" data-until="half">
+<polygon class="tri" points="600,530 900,530 700,330"/>
+<polygon class="tri alt" points="900,530 1000,330 700,330"/>
+<text class="label" x="720" y="480" text-anchor="middle" font-size="32" fill="#9a4a12">三角形 12</text>
+<text class="label" x="850" y="230" text-anchor="middle" font-size="40" fill="#422a68">平行四边形 6 × 4 = 24</text>
+</g>
+
+<g class="vl" data-from="counter" data-until="counter">
+<line class="rail" x1="480" y1="230" x2="1220" y2="230"/>
+<polygon class="tri" points="600,530 900,530 750,230"/>
+<line class="height-line" x1="750" y1="230" x2="750" y2="530"/>
+<text class="label" x="765" y="400" font-size="36" fill="#172033">高 6 厘米</text>
+<text class="label" x="850" y="180" text-anchor="middle" font-size="44" fill="#c0392b">6 × 6 ÷ 2 = 18，变大了</text>
+</g>
+
+<g class="vl rise" data-from="recap" data-until="recap" data-delay=".3">
+<rect x="440" y="110" width="800" height="140" rx="24" fill="#fffaf0" stroke="#5b3a8c" stroke-width="5"/>
+<text x="480" y="195" font-size="40" fill="#422a68">① 底相等、高也相等 → 面积相等</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="2.5">
+<rect x="440" y="275" width="800" height="140" rx="24" fill="#fffaf0" stroke="#1f5fa8" stroke-width="5"/>
+<text x="480" y="360" font-size="40" fill="#1f5fa8">② 形状可以很不一样</text>
+</g>
+<g class="vl rise" data-from="recap" data-until="recap" data-delay="4.5">
+<rect x="440" y="440" width="800" height="140" rx="24" fill="#fffaf0" stroke="#2f7d3f" stroke-width="5"/>
+<text x="480" y="525" font-size="40" fill="#2f7d3f">③ 三角形是等底等高平行四边形的一半</text>
+</g>
+</svg>
+<button class="video-start" type="button" data-video-start aria-label="播放动画视频"><span>▶ 播放动画视频</span></button>
+</div>
+<p class="video-caption" data-video-caption aria-live="polite"></p>
+<div class="video-prompt" data-video-prompt="outside-area" hidden>
+<article class="quiz-card" data-quiz data-quiz-id="video-outside-area" data-checkpoint data-checkpoint-id="video-outside-area">
+<p class="quiz-prompt">视频暂停了：顶点沿着上面的线滑到底的外面，三角形的面积会怎样？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="三角形看起来变长了，可是底还是 6 厘米，顶点还在上面那条线上。高变了吗？">会变大</button>
+<button class="choice" type="button" data-choice data-hint="三角形看起来变瘦了，可是底和高都没有变短。再想想面积公式里用到什么。">会变小</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！底还是 6 厘米，顶点还在上面的线上，高还是 4 厘米，所以面积还是 6 × 4 ÷ 2 = 12 平方厘米。">不会变</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+<button class="primary-button spaced-top" type="button" data-video-continue hidden>继续播放 ▶</button>
+</article>
+</div>
+<div class="video-controls">
+<button class="primary-button" type="button" data-video-play>▶ 播放</button>
+<button class="secondary-button" type="button" data-video-prev>◀ 上一幕</button>
+<button class="secondary-button" type="button" data-video-next>下一幕 ▶</button>
+<input type="range" min="0" max="108" step="0.1" value="0" data-video-seek aria-label="视频进度">
+<span class="video-time" data-video-time>0:00 / 1:48</span>
+<label>速度 <select data-video-speed><option value="0.75">慢一点</option><option value="1" selected>正常</option><option value="1.25">快一点</option></select></label>
+<button class="secondary-button" type="button" data-video-voice aria-pressed="true">🔊 朗读：开</button>
+</div>
+<p class="video-voice-note" data-video-voice-note></p>
+<ol class="video-chapters" data-video-chapters aria-label="视频章节"></ol>
+<details class="video-transcript">
+<summary>视频文字稿（不看动画也能读）</summary>
+<ol data-video-shots>
+<li data-shot="intro" data-duration="7" data-chapter="开场" data-pose="wave">嗨！我是小松鼠果果。今天的三角形会变魔术：顶点滑来滑去，形状一直在变。</li>
+<li data-shot="setup" data-duration="10" data-pose="point">下面这条线上画一条底，长 6 厘米。上面再画一条和它平行的线，两条线之间相距 4 厘米。</li>
+<li data-shot="first" data-duration="9" data-pose="point">把顶点放在上面的线上，围成一个三角形：底 6 厘米，高 4 厘米，面积 = 6 × 4 ÷ 2 = 12 平方厘米。</li>
+<li data-shot="slide" data-duration="10" data-chapter="移一移" data-pose="point">把顶点沿着上面的线往右滑。三角形变歪了，形状和原来完全不一样了。</li>
+<li data-shot="same-h" data-duration="10" data-pose="think">量一量高：顶点还在上面的线上，高还是两条平行线之间的距离，4 厘米。</li>
+<li data-shot="same-area" data-duration="8" data-pose="cheer">底没变，高没变，面积还是 6 × 4 ÷ 2 = 12 平方厘米！</li>
+<li data-shot="ask" data-duration="6" data-chapter="移到外面" data-pose="think" data-prompt="outside-area">再往右滑，顶点跑到底的外面去了。暂停想一想：面积会变吗？</li>
+<li data-shot="outside" data-duration="12" data-pose="point">不会变！这时高要画在三角形外面：把底延长成虚线，从顶点往下画垂直线。高还是 4 厘米，面积还是 12 平方厘米。</li>
+<li data-shot="many" data-duration="9" data-chapter="等底等高" data-pose="cheer">顶点在上面的线上随便放，这些三角形都等底等高，面积都相等。</li>
+<li data-shot="half" data-duration="10" data-pose="point">再拼上一个一样的三角形，就是和它等底等高的平行四边形，面积 6 × 4 = 24 平方厘米。三角形总是它的一半。</li>
+<li data-shot="counter" data-duration="9" data-pose="surprised">要是把顶点移到更高的线上，高变成 6 厘米，面积就是 6 × 6 ÷ 2 = 18 平方厘米，变大了。</li>
+<li data-shot="recap" data-duration="8" data-chapter="小结" data-pose="wave">记住：等底等高的三角形，形状可以不同，面积一定相等。下次见！</li>
+</ol>
+</details>
+</figure>
+<p class="source-note">动画由本页代码实时绘制，不联网、不上传。可以拖动进度条、点章节重看某一段；选“慢一点”，或用“朗读”（设备有离线中文语音时可用）。</p>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">03 · 讲解</span>
+<h2>什么变了，什么没变</h2>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 320 150" role="img" aria-label="两条平行虚线之间，三个三角形共用下面同一条底，顶点都在上面那条线上：一号顶点在底的左边上方，二号在右边上方，三号跑到底的右端外面。每个三角形的高都是两条平行线之间的距离；三号的高画在三角形外面，底用虚线延长。">
+<line class="height-line" x1="10" y1="40" x2="310" y2="40"/>
+<line class="height-line" x1="10" y1="100" x2="310" y2="100"/>
+<polygon class="tri" style="fill-opacity:.55" points="100,100 190,100 120,40"/>
+<polygon class="tri alt" style="fill-opacity:.55" points="100,100 190,100 175,40"/>
+<polygon class="tri third" style="fill-opacity:.55" points="100,100 190,100 270,40"/>
+<line class="side side-a" x1="100" y1="100" x2="190" y2="100"/>
+<line x1="190" y1="100" x2="270" y2="100" stroke="#172033" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="270" y1="40" x2="270" y2="100" stroke="#172033" stroke-width="2" stroke-dasharray="5 4"/>
+<path class="right-mark" d="M262,100 V92 H270"/>
+<text x="120" y="32" text-anchor="middle" font-size="13">①</text>
+<text x="175" y="32" text-anchor="middle" font-size="13">②</text>
+<text x="270" y="32" text-anchor="middle" font-size="13">③</text>
+<text x="145" y="118" text-anchor="middle" font-size="12">同一条底</text>
+<text x="292" y="75" text-anchor="middle" font-size="12">高</text>
+</svg>
+<figcaption>三个三角形：底是同一条，顶点都在上面的平行线上。</figcaption>
+</figure>
+<ol class="step-list">
+<li><strong>底没变</strong>：三个三角形用的是同一条底。</li>
+<li><strong>高没变</strong>：顶点都在上面那条平行线上，从顶点垂直画到底（或底的延长线），长度都等于两条平行线之间的距离。</li>
+<li><strong>面积没变</strong>：面积 = 底 × 高 ÷ 2，底和高都一样，面积就一样。底相等、高也相等，叫<strong>等底等高</strong>。</li>
+</ol>
+<div class="geo-row">
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 200 120" role="img" aria-label="一个三角形和一个完全一样的三角形拼成平行四边形，平行四边形和三角形的底相同、高也相同。">
+<polygon class="tri" points="20,100 120,100 60,30"/>
+<polygon class="tri alt" points="120,100 160,30 60,30"/>
+<line class="height-line" x1="60" y1="30" x2="60" y2="100"/>
+<text x="70" y="115" text-anchor="middle" font-size="12">底</text>
+<text x="52" y="72" text-anchor="end" font-size="12">高</text>
+</svg>
+<figcaption>三角形是和它等底等高的平行四边形的一半。</figcaption>
+</figure>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 200 120" role="img" aria-label="一个钝角三角形，顶点在底的右端外面上方。底用虚线延长，从顶点垂直画到延长线上的虚线是高，在三角形外面。">
+<polygon class="tri" points="20,100 110,100 160,30"/>
+<line class="side side-a" x1="20" y1="100" x2="110" y2="100"/>
+<line x1="110" y1="100" x2="160" y2="100" stroke="#172033" stroke-width="2" stroke-dasharray="5 4"/>
+<line class="height-line" x1="160" y1="30" x2="160" y2="100"/>
+<path class="right-mark" d="M150,100 V90 H160"/>
+<text x="65" y="115" text-anchor="middle" font-size="12">底</text>
+<text x="135" y="115" text-anchor="middle" font-size="11">底延长</text>
+<text x="168" y="70" font-size="12">高</text>
+</svg>
+<figcaption>钝角三角形：高在外面，先把底延长。</figcaption>
+</figure>
+</div>
+<p class="callout">要画一个和某个三角形面积相等、形状不同的三角形：底不动，过顶点画一条和底平行的线，把顶点换到这条线上的别处。反过来，面积相等的三角形不一定等底等高：底 4 厘米、高 6 厘米和底 6 厘米、高 4 厘米的三角形，面积都是 12 平方厘米。</p>
+<p class="callout success"><strong>两千年前的说法：</strong>我国古代数学书《九章算术》里求三角形面积的方法叫“半广以乘正从”。“广”指底，“正从”指高，意思是用底的一半乘高，和底 × 高 ÷ 2 是一回事。沪教版新版五年级上册的“智慧小站”（p.49）也介绍了它。</p>
+</section>
+
+<section class="lesson-section" id="lab"><span class="section-kicker">04 · 实验台</span>
+<h2>让顶点滑一滑</h2>
+<p>顶点只能在上面那条虚线上滑。滑一滑，看形状和面积；再改一改高，比一比。一格代表 1 厘米。</p>
+<div class="geo-lab" data-area-lab data-mode="slide" data-checkpoint data-checkpoint-id="slide-lab">
+<svg class="geo-svg" data-area-svg role="img" aria-label="等底等高实验台"></svg>
+<div class="lab-row"><label for="t6-apex">顶点：<output data-area-output="apex">正对底上离左端 2 厘米的地方</output></label><input id="t6-apex" type="range" min="-3" max="9" step="1" value="2" data-area-input="apex"></div>
+<div class="lab-row"><label for="t6-height">高（两条平行线的距离）：<output data-area-output="height">4</output> 厘米</label><input id="t6-height" type="range" min="2" max="8" step="1" value="4" data-area-input="height"></div>
+<div class="lab-row"><label for="t6-base">底：<output data-area-output="base">6</output> 厘米</label><input id="t6-base" type="range" min="2" max="10" step="1" value="6" data-area-input="base"></div>
+<p class="lab-readout" data-lab-feedback aria-live="polite"></p>
+<ul class="lab-goals">
+<li data-goal="positions">把顶点移到至少 3 个不同的位置</li>
+<li data-goal="outside">把顶点移到底的外面，看高画在哪里</li>
+<li data-goal="change-height">改一次高，看看面积变不变</li>
+</ul>
+<button class="primary-button" type="button" data-complete-checkpoint data-completed-label="已完成滑顶点实验 ✓" disabled aria-disabled="true">完成滑顶点实验</button>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">05 · 找一找</span>
+<h2>比一比面积</h2>
+<div class="quiz-list">
+<article class="quiz-card" data-quiz data-quiz-id="three-triangles" data-checkpoint data-checkpoint-id="quiz-three-triangles">
+<p class="quiz-prompt">两条平行线之间，三个三角形共用一条底（见下图）。它们的面积相比怎样？</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 300 130" role="img" aria-label="两条平行虚线之间，三个三角形共用下面同一条底。一号又高又尖，顶点在底的左端外面上方；二号顶点在底的正上方；三号又长又斜，顶点在底的右端外面上方。">
+<line class="height-line" x1="10" y1="30" x2="290" y2="30"/>
+<line class="height-line" x1="10" y1="100" x2="290" y2="100"/>
+<polygon class="tri" style="fill-opacity:.55" points="110,100 180,100 60,30"/>
+<polygon class="tri alt" style="fill-opacity:.55" points="110,100 180,100 150,30"/>
+<polygon class="tri third" style="fill-opacity:.55" points="110,100 180,100 270,30"/>
+<text x="60" y="22" text-anchor="middle" font-size="13">①</text>
+<text x="150" y="22" text-anchor="middle" font-size="13">②</text>
+<text x="270" y="22" text-anchor="middle" font-size="13">③</text>
+</svg>
+</figure>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！三个三角形底相同，顶点都在上面的平行线上，高也相同，所以面积一样大。">一样大</button>
+<button class="choice" type="button" data-choice data-hint="①看起来最“高”，可是它的顶点和另外两个在同一条线上，高其实一样。">①最大</button>
+<button class="choice" type="button" data-choice data-hint="③的边最长，可是面积只看底和高，不看斜边有多长。">③最大</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+<article class="quiz-card" data-quiz data-quiz-id="half-parallelogram" data-checkpoint data-checkpoint-id="quiz-half-parallelogram">
+<p class="quiz-prompt">一个平行四边形底 8 厘米、高 3 厘米，面积 24 平方厘米。和它等底等高的三角形，面积是多少？</p>
+<div class="choice-grid three">
+<button class="choice" type="button" data-choice data-hint="三角形是平行四边形的一半，不是两倍。">48 平方厘米</button>
+<button class="choice" type="button" data-choice data-correct="true" data-success="对！三角形是和它等底等高的平行四边形的一半：24 ÷ 2 = 12，也就是 8 × 3 ÷ 2 = 12 平方厘米。">12 平方厘米</button>
+<button class="choice" type="button" data-choice data-hint="底和高一样，可是三角形只占平行四边形的一半，别忘了 ÷ 2。">24 平方厘米</button>
+</div>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</article>
+</div>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">06 · 练习</span>
+<h2>先模仿，再应用</h2>
+<p>每空填一个数，或从下拉框里选。</p>
+<form data-mastery-stage data-milestone-id="practice" data-checkpoint data-checkpoint-id="practice" data-hint="先找底和高：顶点在平行线上滑，高就是两条平行线的距离。面积 = 底 × 高 ÷ 2；等底等高的平行四边形是三角形的 2 倍。" data-success="这组都对了！接下来合上提示，用新题独立检查。">
+<p class="mini-label">A · 模仿：一个三角形底 10 厘米、高 4 厘米</p>
+<div class="exercise"><label for="practice-1">1. 它的面积 = <input class="blank" id="practice-1" name="practice-1" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第1空" data-correct="20"> 平方厘米</label></div>
+<div class="exercise"><label for="practice-2">2. 顶点沿着平行线移到别处，底还是 10 厘米，高还是 <input class="blank" id="practice-2" name="practice-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第2空" data-correct="4"> 厘米</label></div>
+<div class="exercise"><label for="practice-3">3. 这时面积 = <input class="blank" id="practice-3" name="practice-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第3空" data-correct="20"> 平方厘米</label></div>
+<p class="mini-label">B · 应用</p>
+<div class="exercise"><label for="practice-4">4. 和这个三角形等底等高的平行四边形，面积 = <input class="blank" id="practice-4" name="practice-4" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第4空" data-correct="40"> 平方厘米</label></div>
+<div class="exercise"><label for="practice-5">5. 一个钝角三角形，底 6 厘米，画在外面的高是 5 厘米，面积 = <input class="blank" id="practice-5" name="practice-5" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第5空" data-correct="15"> 平方厘米</label></div>
+<div class="exercise"><label for="practice-6">6. 两个三角形面积相等，它们的形状 <select id="practice-6" name="practice-6" required aria-label="练习第6空" data-correct="不一定相同"><option value="">请选择</option><option value="一定相同">一定相同</option><option value="不一定相同">不一定相同</option></select></label></div>
+<p class="mini-label">C · 挑战</p>
+<div class="exercise"><label for="practice-7">7. 一个平行四边形面积是 36 平方厘米，和它等底等高的三角形面积 = <input class="blank" id="practice-7" name="practice-7" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="练习第7空" data-correct="18"> 平方厘米</label></div>
+<button class="primary-button" type="submit">检查练习</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>再给一个线索</summary>
+<p>第 5 题：高画在外面也还是高，照样用底 × 高 ÷ 2。第 6 题：回想视频里滑来滑去的顶点，形状变了吗？面积变了吗？</p>
+</details>
+<details>
+<summary>做完后核对思路</summary>
+<p>七空依次为 20、4、20、40、15、不一定相同、18。10 × 4 ÷ 2 = 20；平行四边形 10 × 4 = 40；6 × 5 ÷ 2 = 15；36 ÷ 2 = 18。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">07 · 独立检查</span>
+<h2>合上提示，再试新题</h2>
+<p>不看上面的讲解，可以在纸上列算式。</p>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 260 120" role="img" aria-label="两条平行虚线之间，三角形甲和三角形乙共用下面同一条底，甲的顶点在左上方，乙的顶点在右上方，都在上面那条线上。">
+<line class="height-line" x1="10" y1="25" x2="250" y2="25"/>
+<line class="height-line" x1="10" y1="100" x2="250" y2="100"/>
+<polygon class="tri" style="fill-opacity:.55" points="90,100 170,100 40,25"/>
+<polygon class="tri alt" style="fill-opacity:.55" points="90,100 170,100 210,25"/>
+<text x="40" y="18" text-anchor="middle" font-size="13">甲</text>
+<text x="210" y="18" text-anchor="middle" font-size="13">乙</text>
+</svg>
+<figcaption>第 1 题用图。</figcaption>
+</figure>
+<form data-mastery-stage data-milestone-id="independent" data-checkpoint data-checkpoint-id="independent" data-hint="有错的空已经标出。先问自己：底变了吗？高变了吗？再用底 × 高 ÷ 2 算一遍。" data-success="四题都对！最后，把理由讲给陪学者听。">
+<div class="exercise"><label for="independent-1">1. 上图中三角形甲和乙的面积 <select id="independent-1" name="independent-1" required aria-label="独立题第1空" data-correct="相等"><option value="">请选择</option><option value="相等">相等</option><option value="不相等">不相等</option></select></label></div>
+<div class="exercise"><label for="independent-2">2. 一个钝角三角形底 8 厘米，画在外面的高是 6 厘米，面积 = <input class="blank" id="independent-2" name="independent-2" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第2空" data-correct="24"> 平方厘米</label></div>
+<div class="exercise"><label for="independent-3">3. 和一个三角形等底等高的平行四边形面积是 50 平方厘米，这个三角形的面积 = <input class="blank" id="independent-3" name="independent-3" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第3空" data-correct="25"> 平方厘米</label></div>
+<div class="exercise"><label for="independent-4">4. 一个三角形的底 6 厘米不变，高从 4 厘米变成 8 厘米，面积变成 <input class="blank" id="independent-4" name="independent-4" type="text" inputmode="numeric" required autocomplete="off" spellcheck="false" aria-label="独立题第4空" data-correct="24"> 平方厘米</label></div>
+<button class="primary-button" type="submit">检查独立题</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<form class="retrieval-form spaced-top" data-teachback-form data-milestone-id="explanation" data-checkpoint data-checkpoint-id="explanation" data-hint="请先让孩子不看提示讲一遍，再由陪学者按下面两点核对后勾选。" data-success="讲清楚了！今天的拓展目标完成。">
+<div class="callout"><strong>讲给陪学者听：</strong>顶点沿着平行线滑，三角形形状变了，为什么面积不变？什么时候面积才会变？</div>
+<label class="check-row"><input type="checkbox" name="explained">孩子独立讲到两点：① 底没变；顶点在平行线上，高等于两条平行线的距离，也没变，所以底 × 高 ÷ 2 不变；② 底或高变了，面积才会变（比如顶点移到更高的线上）。</label>
+<button class="primary-button" type="submit">陪学者确认</button>
+<p class="feedback" data-feedback aria-live="polite"></p>
+</form>
+<details>
+<summary>做完后核对思路</summary>
+<p>四题依次为 相等、24、25、24。甲乙底相同、顶点在同一条平行线上，等底等高；8 × 6 ÷ 2 = 24；50 ÷ 2 = 25；6 × 8 ÷ 2 = 24，高变成 2 倍，面积也变成 2 倍。</p>
+</details>
+</section>
+
+<section class="lesson-section"><span class="section-kicker">08 · 反馈与下一步</span>
+<h2>错在哪一步，就回到哪一步</h2>
+<ul>
+<li><strong>觉得形状变了面积就变</strong>：回看视频“移一移”一段，盯住底和高的长度。</li>
+<li><strong>高在外面就不会找</strong>：回看视频“移到外面”一段和讲解里钝角三角形的图，先把底延长，再从顶点垂直画下去。</li>
+<li><strong>平行四边形和三角形弄反</strong>：回看视频“等底等高”一段，三角形是平行四边形的一半。</li>
+<li><strong>算错数</strong>：单独再算一遍底 × 高 ÷ 2。</li>
+</ul>
+<p>四题全对并且讲清理由，这节拓展课就完成了。接着可以学另一节拓展课<a href="0007-polygon-angle-sum.html">第 7 课：切成三角形来数</a>。隔两三天，用<a href="../printable/0006-same-base-same-height.html">纸笔版的 C 区新题</a>再检查一次；整个单元的掌握标准见<a href="../reference/triangle-theorems-list.html#mastery">定理清单速查卡</a>。</p>
+<p>有哪里没看懂，回来告诉教学助手：“我在第 6 课，卡在……”，并把你画的图拍照或描述出来。</p>
+<p class="source-note">推荐观看：国家中小学智慧教育平台<a href="https://basic.smartedu.cn/syncClassroom/classActivity?activityId=11262e08-b436-42ad-8c94-fd983c847cf0">“三角形的面积”同步课（人教版五年级上册，旧版）</a>第 2 课时讲到“等底等高的三角形形状可能不同，但是面积一定相等”，可能需要家长账号登录。本课内容与沪教版新版五年级上册 p.48–49 一致。陪学者选读：<a href="https://openstax.org/books/prealgebra-2e/pages/9-4-use-properties-of-rectangles-triangles-and-trapezoids">OpenStax Prealgebra 2e §9.4 三角形面积</a>。核验日期：2026-10-18；动画、情境和题目为原创，英文材料不要求孩子阅读。</p>
+</section>
+</main>
+<footer class="lesson-footer">
+<p>本机只保存活动完成标记；不上传作答。先会解释，再进入下一课。</p><a href="../printable/0006-same-base-same-height.html">打开纸笔版</a> · <a href="../reference/triangle-theorems-list.html">查看定理清单</a> · <a href="0007-polygon-angle-sum.html">下一课：切成三角形来数</a>
+</footer>
+<div class="action-row screen-only">
+<button type="button" class="secondary-button" data-reset-progress>清除本课活动进度</button>
+</div>
+</div>
+</body>
+</html>

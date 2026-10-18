@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纸笔课程 2 · 三根小棒围得成吗｜知径</title>
+<meta name="description" content="三角形任意两边之和大于第三边的独立纸笔课程：视频分镜、判断表格、纸条实验记录、独立检查和答案页，适配 A4 黑白打印。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .paper-page .geo-figure svg { max-width: 26rem; }
+  .judge-table { width: 100%; border-collapse: collapse; }
+  .judge-table th, .judge-table td { padding: .35rem .5rem; border: 1px solid var(--line); text-align: center; }
+  .judge-table td.blank-cell { height: 2.2rem; }
+  .c-list { list-style: none; padding-left: 0; }
+  @media print {
+    .judge-table th, .judge-table td { border-color: #555; }
+    .paper-page .geo-figure svg { max-width: 15cm; }
+  }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+</head>
+<body data-lesson-id="triangle-print-2"><a class="skip-link" href="#worksheet-main">跳到纸笔课程</a>
+<main id="worksheet-main" class="reference-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="../lessons/0001-triangle-stability.html">01 拉不动的三角形</a><a href="../lessons/0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="../lessons/0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="../lessons/0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="../lessons/0005-triangle-area.html">05 两个三角形拼一拼</a><a href="../lessons/0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="../lessons/0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="../reference/triangle-theorems-list.html">定理清单</a>
+</nav>
+<div class="screen-only">
+<p>本材料不看网页也能独立学完第 2 课。共 4 页：学习页、练习页、独立检查、答案。可只打印第 1–3 页，把第 4 页交给陪学者。</p>
+<button type="button" class="primary-button" data-print>打印 A4 材料</button>
+</div>
+<noscript>
+<p>也可用浏览器的打印菜单打印。</p>
+</noscript>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 三角形的定理 · 02 · 学习页 1 / 4</p>
+<h1>三根小棒围得成吗</h1>
+<p>目标：你能判断三根整厘米的小棒能不能围成三角形，并用“两点之间，线段最短”说明道理。</p>
+</header>
+<h2>先热身</h2>
+<p>① 7 + 8 = ____　② 比一比：10 ○ 3 + 7（填 &gt;、= 或 &lt;）　③ 9、4、7 里最长的是 ____。</p>
+<p class="source-note">补救：比较三个数时，先两个两个比，挑出最大的。3 + 7 = 10，和 10 一样大，用“=”。</p>
+<h2>看分镜：果果围小棒</h2>
+<p>这一页就是网页动画视频的内容。照着顺序读，把空填上。</p>
+<ol class="storyboard">
+<li>3 厘米、4 厘米、5 厘米的三根小棒：____（能／不能）围成三角形。</li>
+<li>4 厘米、5 厘米、9 厘米：4 + 5 = ____，正好等于 9，两根只能平躺在 9 厘米那根上，成了一条线，围不成。</li>
+<li>3 厘米、4 厘米、9 厘米：3 + 4 = ____，比 9 短，两头够不着，围不成。</li>
+<li>5 厘米、6 厘米、9 厘米：5 + 6 = ____，比 9 长，两根能抬起来碰到一起，能围成。</li>
+<li>规律：两根较短的加起来，要 ____ 最长的那根，才能围成三角形。</li>
+<li>为什么？从家直着走到学校最近，绕书店走的两段路更远：两点之间，____ 最短。</li>
+</ol>
+<figure class="geo-figure">
+<svg class="geo-svg" viewBox="0 0 500 125" role="img" aria-label="三种情况：5、6、9 厘米围成了三角形；4、5、9 厘米平躺成一条线；3、4、9 厘米两头够不着。">
+<polygon points="15,90 150,90 73.3,42.9" fill="#f6e3c8"/>
+<line class="side side-c" x1="15" y1="90" x2="150" y2="90"/>
+<line class="side side-a" x1="15" y1="90" x2="73.3" y2="42.9"/>
+<line class="side side-b" x1="150" y1="90" x2="73.3" y2="42.9"/>
+<text x="34" y="60" text-anchor="middle">5</text><text x="124" y="60" text-anchor="middle">6</text><text x="82" y="110" text-anchor="middle">9</text>
+<line class="side side-c" x1="182" y1="90" x2="317" y2="90"/>
+<line class="side side-a" x1="182" y1="78" x2="241" y2="78"/>
+<line class="side side-b" x1="243" y1="78" x2="317" y2="78"/>
+<text x="212" y="66" text-anchor="middle">4</text><text x="279" y="66" text-anchor="middle">5</text><text x="249" y="110" text-anchor="middle">9</text>
+<line class="side side-c" x1="350" y1="90" x2="485" y2="90"/>
+<line class="side side-a" x1="350" y1="90" x2="384.5" y2="61.1"/>
+<line class="side side-b" x1="485" y1="90" x2="439" y2="51.4"/>
+<line x1="384.5" y1="61.1" x2="439" y2="51.4" stroke="#172033" stroke-width="2.5" stroke-dasharray="5 4"/>
+<text x="357" y="68" text-anchor="middle">3</text><text x="475" y="60" text-anchor="middle">4</text><text x="417" y="110" text-anchor="middle">9</text>
+</svg>
+<figcaption>能围成　·　平躺成一条线（围不成）　·　两头够不着（围不成）</figcaption>
+</figure>
+<p><strong>三步判断：</strong>① 先找最长的一根；② 另外两根加起来；③ 比一比：<strong>大于</strong>才能围成，等于、小于都围不成。</p>
+<footer>下一页是练习。预计 12–15 分钟，可分两次完成。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 02 · 练习页 2 / 4</p>
+<h1>围得成，还是围不成</h1>
+</header>
+<h2>A · 模仿：照三步填表</h2>
+<table class="judge-table">
+<thead><tr><th scope="col">小棒（厘米）</th><th scope="col">最长的</th><th scope="col">另外两根相加</th><th scope="col">比一比（&gt; = &lt;）</th><th scope="col">能不能围成</th></tr></thead>
+<tbody>
+<tr><td>4、6、8</td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+<tr><td>2、3、5</td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+<tr><td>3、4、10</td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+<tr><td>6、6、6</td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+<tr><td>5、8、12</td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+</tbody>
+</table>
+<h2>B · 应用</h2>
+<ol>
+<li>小林说：“2、3、6 厘米能围成，因为 2 + 6 = 8，比 3 长。”他错在哪里？正确的判断是什么？
+<div class="write-line"></div><div class="write-line"></div></li>
+<li>家、书店、学校不在一条直线上。从家去学校，直着走和绕书店走，哪条路近？这和三角形的三边有什么关系？
+<div class="write-line"></div><div class="write-line"></div></li>
+<li>（拓展）已有 3 厘米和 5 厘米两根小棒，第三根（整厘米）可以是哪些长度？全部写出来：____________</li>
+</ol>
+<h2>居家小实验（可选，成人协助）</h2>
+<p>请成人用硬纸剪出四组纸条（单位：厘米）。先猜，再围，记下结果。剪刀由成人使用。</p>
+<table class="judge-table">
+<thead><tr><th scope="col">纸条（厘米）</th><th scope="col">5、6、7</th><th scope="col">3、5、8</th><th scope="col">2、4、9</th><th scope="col">6、6、10</th></tr></thead>
+<tbody>
+<tr><th scope="row">我猜</th><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+<tr><th scope="row">围的结果</th><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td><td class="blank-cell"></td></tr>
+</tbody>
+</table>
+<footer>下一页是独立检查：不看第 1–2 页，答案另页。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 02 · 独立检查 3 / 4</p>
+<h1>C 区 · 自己完成</h1>
+<p>不看前面的讲解和答案。能围成写“能”，围不成写“不能”，并写出你比较的算式。</p>
+</header>
+<ol class="c-list">
+<li><strong>C1.</strong> 6、8、13 厘米：____　算式：________________</li>
+<li><strong>C2.</strong> 5、7、12 厘米：____　算式：________________</li>
+<li><strong>C3.</strong> 2、9、10 厘米：____　算式：________________</li>
+<li><strong>C4.</strong> 已有 5 厘米和 6 厘米两根小棒，第三根最长可以是 ____ 厘米（整厘米）。</li>
+</ol>
+<h2>讲给陪学者听</h2>
+<p>4 厘米、5 厘米、9 厘米的三根小棒为什么围不成三角形？用家、书店、学校说说：为什么三角形两条边加起来要比第三条边长？</p>
+<p>□ 陪学者确认：孩子没看提示，讲到“4 + 5 = 9，相等时只能平躺成一条线”，并讲到“直着走最近，绕路的两段更长”。</p>
+<h2>反馈与下一步</h2>
+<p>本课：C1–C4 全对，并且讲清楚，就可以进入第 3 课。有错时先看是“没先找最长的”“把相等当成能围成”还是“加错了”，回到第 1 页对应的分镜补救，再换一组新数检查。</p>
+<p>全单元：学完第 5 课隔两三天，完成第 1–5 课纸笔版的 C 区，掌握标准见定理清单。</p>
+<footer>说不清的地方，回来告诉教学助手你的算式和想法。看过答案后再做的题不算独立掌握。</footer>
+</section>
+
+<section class="paper-page">
+<header>
+<p class="eyebrow">知径 · 02 · 答案页 4 / 4 · 可单独保管</p>
+<h1>答案与解释</h1>
+</header>
+<h2>热身与分镜</h2>
+<p>热身：① 15　② =　③ 9。</p>
+<p>分镜：① 能（3 + 4 = 7 &gt; 5）　② 9　③ 7　④ 11　⑤ 大于　⑥ 线段。</p>
+<h2>A · 模仿</h2>
+<table class="judge-table">
+<thead><tr><th scope="col">小棒（厘米）</th><th scope="col">最长的</th><th scope="col">另外两根相加</th><th scope="col">比一比</th><th scope="col">能不能围成</th></tr></thead>
+<tbody>
+<tr><td>4、6、8</td><td>8</td><td>4 + 6 = 10</td><td>10 &gt; 8</td><td>能</td></tr>
+<tr><td>2、3、5</td><td>5</td><td>2 + 3 = 5</td><td>5 = 5</td><td>不能（平躺）</td></tr>
+<tr><td>3、4、10</td><td>10</td><td>3 + 4 = 7</td><td>7 &lt; 10</td><td>不能（够不着）</td></tr>
+<tr><td>6、6、6</td><td>6</td><td>6 + 6 = 12</td><td>12 &gt; 6</td><td>能</td></tr>
+<tr><td>5、8、12</td><td>12</td><td>5 + 8 = 13</td><td>13 &gt; 12</td><td>能</td></tr>
+</tbody>
+</table>
+<h2>B · 应用</h2>
+<p>1. 他没有用两根较短的比。最长的是 6，要算 2 + 3 = 5，5 比 6 短，围不成。</p>
+<p>2. 直着走近。家、书店、学校是三角形的三个顶点，直着走的路是一条边，绕书店走的是另外两条边，两边之和大于第三边（两点之间，线段最短）。接受孩子自己的说法。</p>
+<p>3. 3、4、5、6、7 厘米。第三根最长时要比 3 + 5 = 8 短，最多 7；第三根很短时，它和 3 加起来要比 5 长，至少 3（2 + 3 = 5，相等，不行）。</p>
+<p>居家实验：5、6、7 能；3、5、8 不能（相等，平躺）；2、4、9 不能（够不着）；6、6、10 能。</p>
+<h2>C · 独立检查</h2>
+<p>C1 能：6 + 8 = 14 &gt; 13。C2 不能：5 + 7 = 12，等于 12。C3 能：2 + 9 = 11 &gt; 10。C4 10 厘米：第三根最长时要比 5 + 6 = 11 短；11 厘米正好相等，不行。</p>
+<p>口头解释核对要点：讲到“相等时平躺成一条线”和“直走最近、绕路更长”即可，措辞不限。</p>
+<h2>怎样用错误帮助下一步</h2>
+<p>没先找最长的：把三个数排一排，圈出最大的再算。把相等当成能围成：回看分镜第 2 格，想一想平躺的样子。加错了：重新加一次再比。补救后换一组新数检查。</p>
+<footer>概念依据：《义务教育数学课程标准（2022 年版）》第三学段“知道三角形任意两边之和大于第三边”，教学提示用“两点间线段最短”说明；人教版四年级下册 p.60。核验：2026-10-18。情境与题目为原创。<br>网页对应：<a href="../lessons/0002-two-sides-longer.html">第 2 课</a> · <a href="../reference/triangle-theorems-list.html">定理清单</a>
+</footer>
+</section>
+</main>
+</body>
+</html>
