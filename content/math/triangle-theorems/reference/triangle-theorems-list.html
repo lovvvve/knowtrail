@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三角形的七条规律 · 定理清单与术语｜知径</title>
+<meta name="description" content="小学要学、要会用的七条三角形规律：稳定性、两边之和大于第三边、内角和 180°、等腰与等边三角形的角、面积公式、等底等高、多边形内角和；附初中再学的内容、术语表和单元掌握标准，适配 A4 黑白打印。">
+<link rel="stylesheet" href="../assets/course.css">
+<style>
+  .law-list { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: law; }
+  .law { display: grid; grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr); gap: .3rem .9rem; align-items: start; padding: .8rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; counter-increment: law; }
+  .law svg { width: 100%; max-width: 9.5rem; height: auto; grid-row: span 3; overflow: visible; }
+  .law h3 { margin: 0; font-size: 1.05rem; }
+  .law h3::before { content: counter(law) " · "; color: var(--primary); }
+  .law p { margin: 0; font-size: .95rem; }
+  .law .how { color: var(--muted); }
+  .law .meta { display: flex; flex-wrap: wrap; gap: .3rem .6rem; align-items: center; font-size: .9rem; }
+  .law svg text { font-size: 13px; }
+  .later-box { margin-top: .9rem; }
+  .glossary dt { font-weight: 800; margin-top: .45rem; }
+  .glossary dd { margin: 0 0 0 1rem; }
+  .glossary .avoid { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 30rem) {
+    .law { grid-template-columns: 1fr; }
+    .law svg { grid-row: auto; max-width: 12rem; }
+  }
+  @media print {
+    .law-list { grid-template-columns: 1fr 1fr; gap: .35rem; }
+    .law { padding: .35rem .45rem; border-color: #555; break-inside: avoid; grid-template-columns: 5.6rem 1fr; gap: .1rem .5rem; }
+    .law svg { max-width: 5.6rem; }
+    .law p, .law .meta { font-size: 9pt; line-height: 1.4; }
+    .law h3 { font-size: 10.5pt; }
+    .glossary { columns: 2; column-gap: 1.2rem; font-size: 9.5pt; }
+    .glossary dt { break-after: avoid; margin-top: .2rem; }
+    .glossary dd { break-inside: avoid; }
+  }
+</style>
+<script src="../../powers-and-scientific-notation/assets/lesson.js" defer></script>
+</head>
+<body data-lesson-id="triangle-reference"><a class="skip-link" href="#reference-main">跳到速查内容</a>
+<main id="reference-main" class="reference-shell">
+<nav class="course-nav" aria-label="单元课程"><a href="../lessons/0001-triangle-stability.html">01 拉不动的三角形</a><a href="../lessons/0002-two-sides-longer.html">02 三根小棒围得成吗</a><a href="../lessons/0003-angle-sum-180.html">03 三个角拼成一条直线</a><a href="../lessons/0004-isosceles-equilateral-angles.html">04 对折看底角</a><a href="../lessons/0005-triangle-area.html">05 两个三角形拼一拼</a><a href="../lessons/0006-same-base-same-height.html">06 形状变了，面积没变</a><a href="../lessons/0007-polygon-angle-sum.html">07 切成三角形来数</a><a href="triangle-theorems-list.html" aria-current="page">定理清单</a>
+</nav>
+<div class="screen-only">
+<button type="button" class="primary-button" data-print>打印定理清单</button>
+<p>学完对应课程后再查。先自己说一说每条规律，再对照。图是示意图，不按比例。</p>
+</div>
+
+<section class="paper-page">
+<p class="eyebrow">知径 · 数学 · 三角形的定理 · 速查 1 / 2</p>
+<h1>小学要会的七条三角形规律</h1>
+<p>小学课本里，这些结论多叫“特性”“性质”“规律”或“公式”，靠<strong>动手操作、测量和说明道理</strong>得到；到了初中，其中几条会作为<strong>定理</strong>正式证明。第 1–5 条是主线，第 6、7 条是拓展。</p>
+
+<ol class="law-list">
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="左边一个三角形框架，标着拉不动；右边一个正方形框架被推成歪歪的平行四边形，标着一拉就变形。">
+<polygon class="tri" points="15,100 85,100 50,30"/>
+<polygon class="tri alt" points="120,100 180,100 180,40 120,40"/>
+<polygon class="tri ghost" points="120,100 180,100 210,48 150,48"/>
+<path d="M165,28 H200" stroke="#172033" stroke-width="3" marker-end="url(#ref-arrow)"/>
+<defs><marker id="ref-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#172033"/></marker></defs>
+<text x="50" y="118" text-anchor="middle">拉不动</text>
+<text x="165" y="118" text-anchor="middle">一拉就变形</text>
+</svg>
+<h3>三角形具有稳定性</h3>
+<p>三条边的长度确定了，三角形的形状和大小就确定了，拉不动。四边形四条边不变，角却能变，一拉就歪。给四边形加一根斜杆，分成两个三角形，就不变形了。</p>
+<p class="meta"><span class="tag core">基础</span><a href="../lessons/0001-triangle-stability.html">第 1 课</a><span class="how">稳定说的是形状不变，不是材料更硬。</span></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="左边三根小棒 3、4、5 厘米围成一个三角形；右边 2 厘米和 3 厘米的小棒平躺在 5 厘米的小棒上，围不成。">
+<line class="side side-a" x1="15" y1="100" x2="87" y2="100"/>
+<line class="side side-b" x1="15" y1="100" x2="15" y2="46"/>
+<line class="side side-c" x1="15" y1="46" x2="87" y2="100"/>
+<text x="51" y="116" text-anchor="middle">4</text>
+<text x="4" y="78" text-anchor="middle">3</text>
+<text x="58" y="66" text-anchor="middle">5</text>
+<line class="side side-c" x1="120" y1="100" x2="210" y2="100"/>
+<line class="side side-a" x1="120" y1="88" x2="156" y2="88"/>
+<line class="side side-b" x1="157" y1="88" x2="210" y2="88"/>
+<text x="138" y="80" text-anchor="middle">2</text>
+<text x="184" y="80" text-anchor="middle">3</text>
+<text x="165" y="116" text-anchor="middle">5（平躺）</text>
+</svg>
+<h3>任意两边之和大于第三边</h3>
+<p>判断三根小棒：两根较短的加起来，<strong>大于</strong>最长的才能围成；等于会平躺成一条线，小于两头够不着。道理：两点之间，线段最短。</p>
+<p class="meta"><span class="tag core">核心</span><a href="../lessons/0002-two-sides-longer.html">第 2 课</a><span class="how">3 + 4 > 5 能；2 + 3 = 5 不能。</span></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="左边一个三角形，三个角分别画一条、两条、三条弧；右边三个角拼在一起，正好拼成一条直线，也就是一个平角。">
+<polygon class="tri" points="10,100 110,100 40,30"/>
+<path class="arc angle-1" d="M26,100 A16,16 0 0 0 16.3,85.3"/>
+<path class="arc angle-2" d="M98.7,88.7 A16,16 0 0 0 94,100"/>
+<path class="arc angle-2" d="M94.4,84.4 A22,22 0 0 0 88,100"/>
+<path class="arc angle-3" d="M34.5,42.9 A14,14 0 0 0 49.9,39.9"/>
+<path class="arc angle-3" d="M32.5,47.5 A19,19 0 0 0 53.4,43.4"/>
+<path class="arc angle-3" d="M30.5,52.1 A24,24 0 0 0 57,47"/>
+<line x1="130" y1="100" x2="215" y2="100" stroke="#172033" stroke-width="3"/>
+<path class="wedge-1" stroke-width="2" d="M172,100 L202,100 A30,30 0 0 0 183.8,72.4 Z"/>
+<path class="wedge-3" stroke-width="2" d="M172,100 L183.8,72.4 A30,30 0 0 0 150.8,78.8 Z"/>
+<path class="wedge-2" stroke-width="2" d="M172,100 L150.8,78.8 A30,30 0 0 0 142,100 Z"/>
+<text x="191" y="94" text-anchor="middle">1</text>
+<text x="170" y="84" text-anchor="middle">3</text>
+<text x="152" y="95" text-anchor="middle">2</text>
+<text x="172" y="116" text-anchor="middle">平角 180°</text>
+</svg>
+<h3>三角形的内角和是 180°</h3>
+<p>把三个角撕下来拼在一起，正好拼成一个平角（两个直角）。不管三角形多大、什么形状都一样。已知两个角，就能求第三个角。</p>
+<p class="meta"><span class="tag core">核心</span><a href="../lessons/0003-angle-sum-180.html">第 3 课</a><span class="how">所以一个三角形最多一个直角或钝角。</span></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 128" role="img" aria-label="左边一个等腰三角形，两条腰上各有一条短线表示相等，两个底角画着一样的弧；右边一个等边三角形，三条边各有一条短线，三个角都标着 60 度。">
+<polygon class="tri" points="10,105 100,105 55,50"/>
+<line class="tick" x1="27.9" y1="73.7" x2="37.1" y2="81.3"/>
+<line class="tick" x1="72.9" y1="81.3" x2="82.1" y2="73.7"/>
+<path class="arc angle-2" d="M26,105 A16,16 0 0 0 20.1,92.6"/>
+<path class="arc angle-2" d="M89.9,92.6 A16,16 0 0 0 84,105"/>
+<text x="55" y="42" text-anchor="middle">顶角</text>
+<text x="55" y="124" text-anchor="middle">底角相等</text>
+<polygon class="tri alt" points="125,105 205,105 165,35.7"/>
+<line class="tick" x1="139.8" y1="67.4" x2="150.2" y2="73.4"/>
+<line class="tick" x1="179.8" y1="73.4" x2="190.2" y2="67.4"/>
+<line class="tick" x1="165" y1="99" x2="165" y2="111"/>
+<text x="151" y="99" text-anchor="middle">60°</text>
+<text x="179" y="99" text-anchor="middle">60°</text>
+<text x="165" y="70" text-anchor="middle">60°</text>
+</svg>
+<h3>等腰三角形两个底角相等；等边三角形三个角都是 60°</h3>
+<p>等腰三角形沿顶角对折，两个底角正好重合。等边三角形三个角一样大：180° ÷ 3 = 60°。等边三角形也是等腰三角形。</p>
+<p class="meta"><span class="tag core">核心</span><a href="../lessons/0004-isosceles-equilateral-angles.html">第 4 课</a><span class="how">底角 =（180° − 顶角）÷ 2。</span></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="一个三角形，从顶点向底边画一条虚线表示高，旁边用虚线画出另一个完全一样的三角形，两个合起来是一个平行四边形。">
+<polygon class="tri" points="20,100 120,100 50,30"/>
+<polygon class="tri ghost" points="120,100 150,30 50,30"/>
+<line class="height-line" x1="50" y1="30" x2="50" y2="100"/>
+<path class="right-mark" d="M50,88 H62 V100"/>
+<text x="70" y="116" text-anchor="middle">底</text>
+<text x="56" y="72">高</text>
+<text x="185" y="70" text-anchor="middle">拼成</text>
+<text x="185" y="86" text-anchor="middle">平行四边形</text>
+</svg>
+<h3>三角形面积 = 底 × 高 ÷ 2</h3>
+<p>两个完全一样的三角形能拼成一个平行四边形，它的底和高就是三角形的底和高。底 × 高是拼成图形的面积，三角形只占一半，所以要 ÷ 2。</p>
+<p class="meta"><span class="tag core">核心</span><a href="../lessons/0005-triangle-area.html">第 5 课</a><span class="how">高要和底垂直，从对面的顶点画过来。</span></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="两条平行的虚线之间，三个三角形共用同一条底，顶点都在上面那条线上，形状不同。">
+<line class="height-line" x1="5" y1="25" x2="215" y2="25"/>
+<line class="height-line" x1="5" y1="100" x2="215" y2="100"/>
+<polygon class="tri" style="fill-opacity:.55" points="60,100 130,100 40,25"/>
+<polygon class="tri alt" style="fill-opacity:.55" points="60,100 130,100 95,25"/>
+<polygon class="tri third" style="fill-opacity:.55" points="60,100 130,100 190,25"/>
+<text x="95" y="116" text-anchor="middle">同一条底</text>
+</svg>
+<h3>等底等高的三角形面积相等</h3>
+<p>顶点沿着和底平行的线移动，底和高都没变，面积就不变，形状却可以很不一样。三角形面积是和它等底等高的平行四边形的一半。</p>
+<p class="meta"><span class="tag stretch">拓展</span><a href="../lessons/0006-same-base-same-height.html">第 6 课</a></p>
+</li>
+
+<li class="law">
+<svg viewBox="0 0 220 120" role="img" aria-label="一个五边形，从最上面的顶点画出两条对角线，分成三个三角形。">
+<polygon class="tri" points="60,15 107.6,49.5 89.4,105.5 30.6,105.5 12.4,49.5"/>
+<polygon class="tri alt" points="60,15 89.4,105.5 30.6,105.5"/>
+<line x1="60" y1="15" x2="89.4" y2="105.5" stroke="#172033" stroke-width="3"/>
+<line x1="60" y1="15" x2="30.6" y2="105.5" stroke="#172033" stroke-width="3"/>
+<text x="165" y="50" text-anchor="middle">5 − 2 = 3 个</text>
+<text x="165" y="72" text-anchor="middle">3 × 180°</text>
+<text x="165" y="94" text-anchor="middle">= 540°</text>
+</svg>
+<h3>多边形内角和 =（边数 − 2）× 180°</h3>
+<p>从一个顶点出发画对角线，能把多边形分成（边数 − 2）个三角形。四边形 360°，五边形 540°，六边形 720°。</p>
+<p class="meta"><span class="tag stretch">拓展</span><a href="../lessons/0007-polygon-angle-sum.html">第 7 课</a><span class="how">只讲每个角都小于 180° 的多边形。</span></p>
+</li>
+</ol>
+
+<div class="callout later-box"><strong>初中再学</strong>（本单元不开课）：三角形外角的性质、三角形全等的判定、勾股定理，以及三边关系和内角和的证明。“两边之差小于第三边”在小学只是拓展问题。</div>
+</section>
+
+<section class="paper-page">
+<p class="eyebrow">知径 · 三角形的定理 · 速查 2 / 2</p>
+<h2>一看就会用</h2>
+<div class="table-scroll"><table class="theorem-table">
+<thead><tr><th scope="col">要做什么</th><th scope="col">怎么做</th><th scope="col">例子</th></tr></thead>
+<tbody>
+<tr><td>三根小棒能不能围成</td><td>两根较短的相加，和最长的比：大于才能</td><td>4、5、8：4 + 5 = 9 > 8，能；4、5、9：4 + 5 = 9，不能</td></tr>
+<tr><td>求第三个角</td><td>180° 减去已知的两个角</td><td>180° − 50° − 70° = 60°</td></tr>
+<tr><td>直角三角形的另一个锐角</td><td>90° 减去已知的锐角</td><td>90° − 35° = 55°</td></tr>
+<tr><td>等腰三角形的底角</td><td>（180° − 顶角）÷ 2</td><td>（180° − 40°）÷ 2 = 70°</td></tr>
+<tr><td>等腰三角形的顶角</td><td>180° − 底角 × 2</td><td>180° − 65° × 2 = 50°</td></tr>
+<tr><td>三角形面积</td><td>底 × 高 ÷ 2，单位平方厘米</td><td>底 8 厘米、高 5 厘米：8 × 5 ÷ 2 = 20 平方厘米</td></tr>
+<tr><td>多边形内角和</td><td>（边数 − 2）× 180°</td><td>六边形：（6 − 2）× 180° = 720°</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="glossary">术语表</h2>
+<dl class="glossary">
+<dt>三角形</dt><dd>由三条线段围成的图形，每相邻两条线段的端点相连。有三条边、三个角、三个顶点。</dd>
+<dt>锐角三角形 · 直角三角形 · 钝角三角形</dt><dd>按最大的角分：三个角都是锐角；有一个直角；有一个钝角。</dd>
+<dt>等腰三角形</dt><dd>两条边相等的三角形。相等的两条边叫腰，另一条边叫底；两腰的夹角叫顶角，底边两端的角叫底角。<span class="avoid">底角不一定在“下面”。</span></dd>
+<dt>等边三角形</dt><dd>三条边都相等的三角形，又叫正三角形。它也是等腰三角形。</dd>
+<dt>稳定性</dt><dd>三条边长度确定后，三角形的形状不能改变的特性。<span class="avoid">不说“三角形更硬、更结实”。</span></dd>
+<dt>平角</dt><dd>两条边成一条直线的角，等于两个直角，是 180°。直角是 90°。</dd>
+<dt>内角和</dt><dd>一个图形里面所有角的度数加起来的和。</dd>
+<dt>底和高</dt><dd>从一个顶点向它的对边画垂直线段，这条线段是高，那条对边是对应的底。每个三角形有三组底和高。</dd>
+<dt>平方厘米</dt><dd>边长 1 厘米的正方形的面积，是面积单位。</dd>
+<dt>等底等高</dt><dd>底的长度相等，高也相等。</dd>
+<dt>多边形 · 对角线</dt><dd>由几条线段首尾相连围成的图形；连接两个不相邻顶点的线段叫对角线。</dd>
+</dl>
+
+<h2 id="mastery">掌握标准</h2>
+<ul>
+<li>每课：独立检查题不看提示全部正确，并把本课的口头解释讲给陪学者听。</li>
+<li>主线（第 1–5 课）：学完第 5 课隔 2–3 天，完成第 1–5 课纸笔版的 C 区，共 20 题至少 18 题正确，并完成五次口头解释：稳定性、三边关系、内角和、等腰三角形的底角、面积为什么 ÷ 2。</li>
+<li>拓展（第 6、7 课）：各自 C 区 4 题全对即记为完成，不作为单元门槛。</li>
+<li>看完视频、点完按钮不等于掌握；以独立作答和讲解为证据。</li>
+</ul>
+<p class="source-note">依据《义务教育数学课程标准（2022 年版）》、人教版四年级下册和五年级上册、沪教版新版三年级上册和五年级上册电子教材，核验日期 2026-10-18，详见<a href="../RESOURCES.md">资源清单</a>。图形、例子与题目为原创。</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,116 @@
+@import url("../../multi-digit-multiplication/assets/course.css");
+
+:root {
+  --primary: #5b3a8c;
+  --primary-dark: #422a68;
+  --accent: #9a4a12;
+  --focus: #422a68;
+  --surface-soft: #f2eefa;
+  /* Figure palette. Colour is never the only cue: sides also carry tick marks,
+     angles carry one, two or three arcs (the usual school convention). */
+  --side-a: #1f5fa8;
+  --side-b: #a35400;
+  --side-c: #2f7d3f;
+  --angle-1: #c0392b;
+  --angle-2: #1f5fa8;
+  --angle-3: #2f7d3f;
+  --fill-1: #f6e3c8;
+  --fill-2: #d9e9f7;
+  --fill-3: #dcefdc;
+  --grid-line: #c9cfdb;
+  --stick-wood: #c98b4a;
+}
+body { background: #f6f4ef; }
+.lesson-header { background: linear-gradient(140deg, #2e1f4d, #5b3a8c 62%, #8a5aa8); }
+
+/* Static figures inside lessons, reference cards and paper pages. */
+.geo-figure { margin: .8rem 0; }
+.geo-figure svg, .geo-svg { display: block; width: 100%; max-width: 30rem; height: auto; overflow: visible; }
+.geo-figure figcaption { margin-top: .3rem; color: var(--muted); font-size: .92rem; }
+.geo-row { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: flex-end; }
+.geo-row > .geo-figure { flex: 1 1 11rem; margin: 0; }
+.geo-row > .geo-figure svg { max-width: 14rem; }
+.geo-svg text, .geo-figure text { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif; font-weight: 750; fill: var(--ink); }
+.tri { fill: var(--fill-1); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.tri.alt { fill: var(--fill-2); }
+.tri.third { fill: var(--fill-3); }
+.tri.ghost { fill: none; stroke: #8a93a6; stroke-dasharray: 8 6; }
+.side-a { stroke: var(--side-a); }
+.side-b { stroke: var(--side-b); }
+.side-c { stroke: var(--side-c); }
+.side { fill: none; stroke-width: 6; stroke-linecap: round; }
+.tick { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.angle-1 { stroke: var(--angle-1); }
+.angle-2 { stroke: var(--angle-2); }
+.angle-3 { stroke: var(--angle-3); }
+.arc { fill: none; stroke-width: 3; }
+.wedge-1 { fill: #f3c1b9; stroke: var(--angle-1); }
+.wedge-2 { fill: #bcd3ee; stroke: var(--angle-2); }
+.wedge-3 { fill: #bfe0c5; stroke: var(--angle-3); }
+.height-line { stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.right-mark { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.grid-line { stroke: var(--grid-line); stroke-width: 1; }
+.dot { fill: var(--ink); }
+.label-halo { paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+
+/* Interactive labs (one per lesson, markup contract in assets/*-lab.js). */
+.geo-lab { margin-top: .8rem; padding: 1rem; background: #fff; border: 2px solid var(--line); border-radius: 16px; }
+.geo-lab .geo-svg { max-width: 34rem; margin-inline: auto; touch-action: manipulation; }
+.lab-row { display: grid; gap: .3rem; margin-top: .8rem; }
+.lab-row label { font-weight: 800; }
+.lab-row output { color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+.lab-row input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--primary); }
+.lab-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.lab-buttons button { min-height: 44px; }
+.lab-buttons button[aria-pressed="true"] { border-color: var(--primary); background: var(--surface-soft); }
+.lab-readout { min-height: 3.2em; margin: .8rem 0 0; padding: .7rem .9rem; background: var(--surface-soft); border-radius: 10px; font-weight: 700; }
+.lab-goals { margin: .8rem 0 0; padding-left: 0; list-style: none; }
+.lab-goals li { display: flex; gap: .45rem; align-items: baseline; min-height: 1.9rem; }
+.lab-goals li::before { content: "○"; flex: none; width: 1.2em; font-weight: 900; color: var(--muted); }
+.lab-goals li.is-done::before { content: "✓"; color: var(--success); }
+.lab-log { width: 100%; margin-top: .8rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lab-log th, .lab-log td { padding: .35rem .5rem; border: 1px solid var(--line); text-align: center; }
+.lab-log th { background: var(--surface-soft); }
+.number-stepper { display: inline-flex; align-items: center; gap: .3rem; }
+.number-stepper button { min-width: 44px; min-height: 44px; padding: 0; font-size: 1.3rem; }
+.number-stepper output { min-width: 3.2em; text-align: center; font-size: 1.15rem; font-weight: 800; }
+.stick-inputs { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-top: .8rem; }
+.stick-inputs > div { display: grid; gap: .2rem; padding: .5rem .7rem; border: 2px solid var(--line); border-radius: 12px; }
+.stick-inputs .stick-name { font-weight: 800; }
+.stick-inputs .stick-name.a { color: var(--side-a); }
+.stick-inputs .stick-name.b { color: var(--side-b); }
+.stick-inputs .stick-name.c { color: var(--side-c); }
+
+/* Answer choices that show a small figure. */
+.choice .geo-svg, .choice svg.geo-svg { width: 7.5rem; max-width: 100%; margin: 0 auto; }
+.choice.figure-choice { flex-direction: column; gap: .35rem; }
+.choice-grid.figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+
+/* Glossary and theorem table on the reference card. */
+.theorem-table { width: 100%; border-collapse: collapse; margin-top: .6rem; }
+.theorem-table th, .theorem-table td { padding: .5rem .6rem; border: 1px solid var(--line); vertical-align: top; text-align: left; }
+.theorem-table th { background: var(--surface-soft); }
+.theorem-table .tag { display: inline-block; padding: 0 .45em; border: 1.5px solid currentColor; border-radius: 999px; font-size: .82rem; font-weight: 800; white-space: nowrap; }
+.tag.core { color: var(--success); }
+.tag.stretch { color: var(--accent); }
+.tag.later { color: var(--muted); }
+.table-scroll { overflow-x: auto; }
+
+/* Squirrel guide on geometry stages: a soft classroom backdrop. */
+.vstage .board { fill: #23493a; stroke: #7d4a1c; stroke-width: 14; }
+.vstage .chalk-line { fill: none; stroke: #fdfbf3; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.vstage .chalk-text { fill: #fdfbf3; font-weight: 850; }
+.vstage .label { font-weight: 850; paint-order: stroke; stroke: #fffdf6; stroke-width: 10px; stroke-linejoin: round; }
+.vstage .morph { transition: transform 1.2s cubic-bezier(.4, 0, .2, 1), d 1.2s cubic-bezier(.4, 0, .2, 1); }
+
+@media print {
+  .geo-lab { border-color: #555; }
+  .tri { fill: #fff; }
+  .tri.alt { fill: #eee; }
+  .tri.third { fill: #ddd; }
+  .wedge-1, .wedge-2, .wedge-3 { fill: #fff; }
+  .geo-figure svg { max-width: 22rem; }
+  .theorem-table th { background: #fff; }
+  .theorem-table th, .theorem-table td { border-color: #555; padding: .3rem .4rem; }
+  .table-scroll { overflow: visible; }
+}
