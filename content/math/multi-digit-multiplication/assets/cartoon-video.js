@@ -171,9 +171,19 @@
 
     const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
     let voice = null;
-    let voiceOn = false;
+    // Narration is on by default; it only sounds once the learner presses play
+    // and a usable on-device voice exists. The button label follows this state,
+    // so the markup's initial label does not matter.
+    let voiceOn = true;
     let speaking = false;
     let utterance = null;
+
+    const syncVoiceUi = () => {
+      if (!voiceButton) return;
+      const on = voiceOn && Boolean(voice);
+      voiceButton.setAttribute("aria-pressed", String(on));
+      voiceButton.textContent = on ? "🔊 朗读：开" : "🔈 朗读：关";
+    };
 
     // Only on-device voices: narration text must not leave the device.
     const pickVoice = () => {
@@ -182,9 +192,10 @@
       voice = voices.find((item) => /CN|Hans/i.test(item.lang)) || voices[0] || null;
       if (!voiceButton) return;
       voiceButton.disabled = !voice;
+      syncVoiceUi();
       if (voiceNote) {
         voiceNote.textContent = voice
-          ? "朗读使用本机中文语音，不联网。"
+          ? "朗读默认开启，使用本机中文语音，不联网；不需要时点“朗读”关掉。"
           : "这台设备没有可离线使用的中文语音，请看字幕。";
       }
     };
@@ -400,8 +411,7 @@
       synth?.addEventListener?.("voiceschanged", pickVoice);
       voiceButton.addEventListener("click", () => {
         voiceOn = !voiceOn;
-        voiceButton.setAttribute("aria-pressed", String(voiceOn));
-        voiceButton.textContent = voiceOn ? "🔊 朗读：开" : "🔈 朗读：关";
+        syncVoiceUi();
         if (voiceOn) speak(current.caption);
         else stopSpeech();
       });
